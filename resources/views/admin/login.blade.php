@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Super Admin - LAZISNU Magetan</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
     <link rel="stylesheet" href="{{ asset('front/plugins/bootstrap/css/bootstrap.min.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -276,6 +277,17 @@
                 inset 0 2px 10px rgba(255, 255, 255, 0.95);
         }
 
+        /* Logo besar (logo1.png transparan) di atas panel form yang terang */
+        .logo-login {
+            display: block;
+            width: auto;
+            height: 110px;
+            max-width: 100%;
+            margin: 0 auto 12px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 77, 38, 0.18));
+        }
+
         .judul-login {
             font-weight: 800;
             font-size: 1.48rem;
@@ -411,6 +423,7 @@
             .panel-islami { padding: 26px 20px; }
             .panel-form { padding: 28px 20px; margin: 10px; }
             .arab-qurani { font-size: 1.36rem; }
+            .logo-login { height: 90px; }
             .lentera-kiri-2, .lentera-kanan-2 { display: none; }
         }
     </style>
@@ -508,6 +521,7 @@
                     <div class="col-md-6 d-flex">
                         <div class="panel-form w-100 d-flex flex-column justify-content-center">
                             <div class="text-center">
+                                <img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU" class="logo-login">
                                 <div class="judul-login">SUPER ADMIN LAZISNU</div>
                                 <div class="subjudul-login">PCNU Kabupaten Magetan</div>
                                 <div class="garis-pemisah-nu"></div>

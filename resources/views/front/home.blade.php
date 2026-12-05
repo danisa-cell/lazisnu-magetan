@@ -61,8 +61,6 @@
     .kotak article{background:#fff;color:var(--ht);border-radius:16px;overflow:hidden;box-shadow:var(--bayang);text-align:left}
     .kotak img{width:100%;height:180px;object-fit:cover}
     .kotak .badan{padding:16px}
-    details.tanya{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:var(--bayang);color:var(--ht)}
-    details.tanya summary{font-weight:700;cursor:pointer}
     .gold-ribbon{background:linear-gradient(90deg,#ffd54a,#ffb300);color:var(--ht);font-weight:800;padding:7px 22px;border-radius:30px;display:inline-block;box-shadow:0 6px 14px rgba(255,179,0,.35)}
     #katalog-donasi,#form-donatur{background:#f4f9f6!important}
     #kalkulator-zakat{background:#fff}
@@ -118,12 +116,14 @@
     .layanan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
     .layanan span{border:1px solid rgba(255,193,7,.5);background:rgba(255,255,255,.07);border-radius:30px;padding:6px 14px;font-size:.8rem;font-weight:700}
 
-    /* ===== Latar gradasi hitam hijau ===== */
-    .malam,#katalog-donasi,#kalkulator-zakat,#form-donatur,#pengurus,#berita,#galeri,#faq,#faq-section{
+    /* ===== Latar gradasi hitam hijau =====
+       Catatan: #faq-section (FAQ publik) sengaja TIDAK dimasukkan karena punya gaya sendiri
+       di front/faq-public.blade.php. Section media sosial memakai id #media-sosial. */
+    .malam,#katalog-donasi,#kalkulator-zakat,#form-donatur,#pengurus,#berita,#galeri,#media-sosial{
         position:relative;overflow:hidden;border:0!important;
         background:linear-gradient(135deg,#020604,#062a1a,#0a5c36,#041a10,#010302)!important;
         background-size:300% 300%!important;animation:aurora 16s ease infinite}
-    #kalkulator-zakat,#berita,#faq-section{animation-delay:-8s}
+    #kalkulator-zakat,#berita,#media-sosial{animation-delay:-8s}
     .malam:before,#katalog-donasi:before,#kalkulator-zakat:before,#form-donatur:before{
         content:"";position:absolute;inset:0;pointer-events:none;
         background:radial-gradient(circle at 12% 20%,rgba(18,210,122,.22),transparent 32%),radial-gradient(circle at 88% 75%,rgba(255,193,7,.16),transparent 30%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffc107' stroke-opacity='.09'%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Cpath d='M40 12l28 28-28 28-28-28z'/%3E%3C/g%3E%3C/svg%3E")}
@@ -142,7 +142,7 @@
     #katalog-donasi .filter-btn{border-radius:30px;border:1px solid #ffc107!important;color:#ffe08a!important;background:transparent!important}
     #katalog-donasi .filter-btn.active,#katalog-donasi .filter-btn:hover{background:#ffc107!important;color:#0f1713!important}
     #kalkulator-zakat .card{background:#f7fbf9!important;box-shadow:0 0 40px rgba(18,210,122,.25)!important}
-    #faq-section h5{color:#ffc107!important}
+    #media-sosial h5{color:#ffc107!important}
     .bintang-naik{position:fixed;bottom:-20px;color:#ffc107;pointer-events:none;z-index:50;opacity:0;animation:terbang linear infinite}
 
     @keyframes aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -805,7 +805,7 @@
     @endif
 @endforeach
 
-<!-- 6. TESTIMONI & MEDIA SOSIAL -->
+<!-- 6. TESTIMONI -->
 <section class="section py-5 bg-nu-dark text-white" id="testimoni">
     <div class="container text-center">
         <h3 class="text-white font-weight-bold mb-3">Testimonial</h3>
@@ -825,18 +825,11 @@
     </div>
 </section>
 
-@if($konten->has('faq'))
-<section class="py-5" id="faq" style="background:#f4f9f6">
-    <div class="wrap" style="max-width:820px">
-        <div class="judul-lz"><div class="gold-ribbon">PERTANYAAN UMUM</div></div>
-        @foreach($konten['faq'] as $f)
-            <details class="tanya"><summary>{{ $f->title }}</summary><p class="mb-0 mt-2">{{ $f->body }}</p></details>
-        @endforeach
-    </div>
-</section>
-@endif
+<!-- 7. FAQ PUBLIK (daftar FAQ + form tanya langsung, terhubung ke dashboard admin) -->
+@include('front.faq-public')
 
-<section class="py-4 bg-white border-bottom" id="faq-section">
+<!-- 8. MEDIA SOSIAL -->
+<section class="py-4 bg-white border-bottom" id="media-sosial">
     <div class="container text-center">
         <h5 class="font-weight-bold text-nu mb-3">Media Sosial & Kanal Resmi NU CARE - LAZISNU Magetan</h5>
         <div class="d-flex flex-wrap justify-content-center" style="gap: 10px;">

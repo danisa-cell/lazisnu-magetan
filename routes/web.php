@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\SuperAdminController;
+use App\Http\Controllers\FaqQuestionController;
 use App\Http\Controllers\FrontController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -8,6 +10,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontController::class, 'index'])->name('home');
 Route::post('/donasi/simpan', [FrontController::class, 'storeDonation'])->name('donation.store');
+
+// Pengunjung mengirim pertanyaan dari form FAQ di website
+Route::post('/faq/tanya', [FaqQuestionController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('faq.ask');
 
 // Halaman Login Super Admin
 Route::get('/admin/login', function () {
@@ -22,7 +29,7 @@ Route::post('/admin/login', function (Request $request) {
 
     if (Auth::attempt($credentials, $request->boolean('remember'))) {
         $request->session()->regenerate();
-        if (auth()->user()->role === 'superadmin') {
+        if ($request->user()->role === 'superadmin') {
             return redirect()->route('admin.dashboard');
         }
         Auth::logout();
@@ -50,4 +57,13 @@ Route::middleware(['auth', 'superadmin'])
         Route::delete('/programs/{program}', [SuperAdminController::class, 'destroyProgram'])->name('programs.destroy');
         Route::post('/settings', [SuperAdminController::class, 'updateSetting'])->name('settings.update');
         Route::patch('/donations/{donation}/verify', [SuperAdminController::class, 'verifyDonation'])->name('donations.verify');
+
+        // Company Profile: profil, pengurus, berita, galeri, testimoni, FAQ
+        Route::post('/contents', [ContentController::class, 'store'])->name('contents.store');
+        Route::put('/contents/{content}', [ContentController::class, 'update'])->name('contents.update');
+        Route::delete('/contents/{content}', [ContentController::class, 'destroy'])->name('contents.destroy');
+
+        // FAQ: pertanyaan masuk dari pengunjung website, dijawab oleh super admin
+        Route::post('/faq-questions/{faqQuestion}/answer', [FaqQuestionController::class, 'answer'])->name('faq-questions.answer');
+        Route::delete('/faq-questions/{faqQuestion}', [FaqQuestionController::class, 'destroy'])->name('faq-questions.destroy');
     });

@@ -6,52 +6,64 @@ use App\Http\Controllers\Controller;
 use App\Models\Content;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ContentController extends Controller
 {
-    private function validated(Request $request): array
+    private const TYPES = ['profil', 'pengurus', 'berita', 'galeri', 'testimoni', 'faq'];
+
+    private function rules(Request $request): array
     {
-        return $request->validate([
-            'type'     => 'required|in:profil,pengurus,berita,galeri,testimoni,faq',
-            'title'    => 'required|string|max:150',
-            'subtitle' => 'nullable|string|max:150',
-            'body'     => 'nullable|string',
-            'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
+        return [
+            'type'     => ['required', Rule::in(self::TYPES)],
+            'title'    => ['required', 'string', 'max:255'],
+            'subtitle' => ['nullable', 'string', 'max:255'],
+            // FAQ wajib punya jawaban
+            'body'     => [Rule::requiredIf($request->input('type') === 'faq'), 'nullable', 'string', 'max:5000'],
+            'image'    => ['nullable', 'image', 'max:2048'],
+        ];
     }
 
     public function store(Request $request)
     {
-        $data = $this->validated($request);
+        $data = $request->validate($this->rules($request));
+
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('contents', 'public');
         }
+
         Content::create($data);
 
-        return back()->with('success', 'Data berhasil ditambahkan.');
+        return redirect(url()->previous() . '#' . $data['type'])->with('success', 'Data berhasil disimpan.');
     }
 
     public function update(Request $request, Content $content)
     {
-        $data = $this->validated($request);
+        $data = $request->validate($this->rules($request));
+
         if ($request->hasFile('image')) {
             if ($content->image) {
                 Storage::disk('public')->delete($content->image);
             }
             $data['image'] = $request->file('image')->store('contents', 'public');
+        } else {
+            unset($data['image']); // pertahankan foto lama
         }
+
         $content->update($data);
 
-        return back()->with('success', 'Data berhasil diperbarui.');
+        return redirect(url()->previous() . '#' . $data['type'])->with('success', 'Data berhasil diperbarui.');
     }
 
     public function destroy(Content $content)
     {
+        $type = $content->type;
+
         if ($content->image) {
             Storage::disk('public')->delete($content->image);
         }
         $content->delete();
 
-        return back()->with('success', 'Data berhasil dihapus.');
+        return redirect(url()->previous() . '#' . $type)->with('success', 'Data berhasil dihapus.');
     }
 }

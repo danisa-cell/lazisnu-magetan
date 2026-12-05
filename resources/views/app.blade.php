@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'NU CARE - LAZISNU PCNU Kabupaten Magetan')</title>
 
+    <!-- Favicon (logo.png = logo bulat) -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}?v=2">
+
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +45,26 @@
             background: linear-gradient(90deg, #00552A 0%, #007A3D 65%, #009148 100%) !important;
             border-bottom: 3px solid var(--nu-amber);
         }
+
+        /* ===== LOGO NAVBAR: logo1.png (transparan) tanpa kotak putih, dibuat putih agar jelas di atas hijau ===== */
+        .brand-logo-plate {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            padding: 0;
+        }
+        .brand-logo-plate img {
+            height: 64px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+        }
+        @media (max-width: 575.98px) {
+            .brand-logo-plate img { height: 48px; }
+        }
+
         .main-nav-nu .navbar-nav .nav-link {
             color: #FFFFFF !important;
             font-weight: 600;
@@ -233,12 +257,12 @@
         <nav class="navbar navbar-expand-xl navbar-dark main-nav-nu shadow-sm py-2" id="navbar">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center py-1" href="{{ route('home') }}">
-                    <div class="mr-2 d-flex align-items-center justify-content-center rounded-circle bg-white text-nu font-weight-bold border" style="width: 40px; height: 40px; font-size: 0.95rem;">
-                        NU
-                    </div>
+                    <span class="brand-logo-plate mr-2">
+                        <img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU Magetan">
+                    </span>
                     <div style="line-height: 1.15;">
-                        <span class="font-weight-bold text-white d-block" style="font-size: 1rem;">LAZISNU</span>
-                        <small class="text-warning font-weight-semibold" style="font-size: 0.7rem;">NU Care - Lazisnu PCNU Magetan</small>
+                        <span class="font-weight-bold text-white d-block" style="font-size: 1.05rem;">LAZISNU</span>
+                        <small class="text-warning font-weight-semibold" style="font-size: 0.72rem;">NU Care - Lazisnu PCNU Magetan</small>
                     </div>
                 </a>
 
@@ -361,6 +385,8 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 mr-auto col-sm-6 mb-4">
+                    <img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU Magetan"
+                         style="height: 70px; width: auto; display: block; margin-bottom: 12px;">
                     <h5 class="text-nu font-weight-bold mb-2">NU CARE - LAZISNU PCNU MAGETAN</h5>
                     <span class="badge bg-nu-soft text-nu px-3 py-1 mb-3 font-weight-bold">
                         AMANAH • PROFESIONAL • TRANSPARAN • BERDAYA GUNA
@@ -398,4 +424,32 @@
             <div class="footer-btm py-3 mt-3 border-top">
                 <div class="row align-items-center">
                     <div class="col-lg-8">
-                        <div
+                        <div class="small text-muted">
+                            &copy; {{ date('Y') }} NU CARE - LAZISNU PCNU Kabupaten Magetan. Seluruh hak cipta dilindungi.
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-lg-right mt-2 mt-lg-0">
+                        <a href="#top" class="text-nu font-weight-bold small">
+                            <i class="icofont-simple-up mr-1"></i> Kembali ke atas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tombol WhatsApp Melayang -->
+    <a href="https://wa.me/6281333693523" target="_blank" class="floating-wa">
+        <i class="icofont-whatsapp"></i> Hubungi Kami
+    </a>
+
+    <!-- JS Template Novena -->
+    <script src="{{ asset('front/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('front/plugins/bootstrap/js/popper.min.js') }}"></script>
+    <script src="{{ asset('front/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('front/plugins/slick-carousel/slick/slick.min.js') }}"></script>
+    <script src="{{ asset('front/js/script.js') }}"></script>
+
+    @stack('scripts')
+</body>
+</html>
