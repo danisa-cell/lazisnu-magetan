@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontController::class, 'index'])->name('home');
-Route::post('/donasi/simpan', [FrontController::class, 'storeDonation'])->name('donation.store');
+Route::post('/donasi/simpan', [FrontController::class, 'storeDonation'])
+    ->middleware('throttle:10,1') // dibatasi karena sekarang bisa upload bukti transfer
+    ->name('donation.store');
 
 // Pengunjung mengirim pertanyaan dari form FAQ di website
 Route::post('/faq/tanya', [FaqQuestionController::class, 'store'])
@@ -57,6 +59,7 @@ Route::middleware(['auth', 'superadmin'])
         Route::delete('/programs/{program}', [SuperAdminController::class, 'destroyProgram'])->name('programs.destroy');
         Route::post('/settings', [SuperAdminController::class, 'updateSetting'])->name('settings.update');
         Route::patch('/donations/{donation}/verify', [SuperAdminController::class, 'verifyDonation'])->name('donations.verify');
+        Route::patch('/donations/{donation}/reject', [SuperAdminController::class, 'rejectDonation'])->name('donations.reject');
 
         // Company Profile: profil, pengurus, berita, galeri, testimoni, FAQ
         Route::post('/contents', [ContentController::class, 'store'])->name('contents.store');

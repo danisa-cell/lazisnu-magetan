@@ -10,23 +10,29 @@ use Illuminate\Validation\Rule;
 
 class ContentController extends Controller
 {
-    private const TYPES = ['profil', 'pengurus', 'berita', 'galeri', 'testimoni', 'faq'];
+    private const TYPES = ['profil', 'struktur', 'pengurus', 'berita', 'galeri', 'testimoni', 'faq'];
 
     private function rules(Request $request): array
     {
+        // Gambar bagan struktur biasanya lebih besar dari foto biasa
+        $maxImage = $request->input('type') === 'struktur' ? 4096 : 2048;
+
         return [
-            'type'     => ['required', Rule::in(self::TYPES)],
-            'title'    => ['required', 'string', 'max:255'],
-            'subtitle' => ['nullable', 'string', 'max:255'],
+            'type'       => ['required', Rule::in(self::TYPES)],
+            'title'      => ['required', 'string', 'max:255'],
+            'subtitle'   => ['nullable', 'string', 'max:255'],
             // FAQ wajib punya jawaban
-            'body'     => [Rule::requiredIf($request->input('type') === 'faq'), 'nullable', 'string', 'max:5000'],
-            'image'    => ['nullable', 'image', 'max:2048'],
+            'body'       => [Rule::requiredIf($request->input('type') === 'faq'), 'nullable', 'string', 'max:5000'],
+            'image'      => ['nullable', 'image', 'max:' . $maxImage],
+            // Urutan jabatan (dipakai untuk pengurus): angka kecil tampil lebih dulu
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ];
     }
 
     public function store(Request $request)
     {
         $data = $request->validate($this->rules($request));
+        $data['sort_order'] = $data['sort_order'] ?? 0;
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('contents', 'public');
@@ -40,6 +46,11 @@ class ContentController extends Controller
     public function update(Request $request, Content $content)
     {
         $data = $request->validate($this->rules($request));
+
+        // Urutan hanya diubah bila memang dikirim dari form (form pengurus)
+        if (array_key_exists('sort_order', $data)) {
+            $data['sort_order'] = $data['sort_order'] ?? 0;
+        }
 
         if ($request->hasFile('image')) {
             if ($content->image) {

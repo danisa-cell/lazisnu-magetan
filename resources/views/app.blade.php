@@ -31,6 +31,9 @@
         }
         html {
             scroll-behavior: smooth;
+            /* Skala tampilan 90% supaya di zoom browser 100% terlihat pas.
+               Ubah angkanya jika perlu: 0.85 = lebih kecil, 0.95 = lebih besar. */
+            zoom: 0.9;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -297,15 +300,36 @@
                                         <small>Amanah, profesional, transparan & berdaya guna</small>
                                     </div>
                                 </a>
-                                <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#program-khas">
+                                <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#struktur-organisasi">
                                     <span class="badge-kotak">03</span>
+                                    <div>
+                                        <strong>Struktur Organisasi</strong>
+                                        <small>Bagan dan susunan pengurus LAZISNU</small>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#program-khas">
+                                    <span class="badge-kotak">04</span>
                                     <div>
                                         <strong>Layanan & Jemput Zakat</strong>
                                         <small>Koin NU, jemput ZIS & konsultasi zakat</small>
                                     </div>
                                 </a>
+                                <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#berita">
+                                    <span class="badge-kotak">05</span>
+                                    <div>
+                                        <strong>Berita & Kegiatan</strong>
+                                        <small>Kabar terbaru kegiatan LAZISNU Magetan</small>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#galeri">
+                                    <span class="badge-kotak">06</span>
+                                    <div>
+                                        <strong>Galeri Dokumentasi</strong>
+                                        <small>Foto kegiatan dan penyaluran donasi</small>
+                                    </div>
+                                </a>
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#testimoni">
-                                    <span class="badge-kotak">04</span>
+                                    <span class="badge-kotak">07</span>
                                     <div>
                                         <strong>Lini Masa & Testimoni</strong>
                                         <small>Kepercayaan muzaki dan donatur Magetan</small>
