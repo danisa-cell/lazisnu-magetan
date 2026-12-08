@@ -366,6 +366,27 @@
 
     @media(max-width:991px){.hero-grid{grid-template-columns:1fr}.angka,.asnaf{grid-template-columns:repeat(2,1fr)}.kotak{grid-template-columns:1fr}.hero-lz h1{font-size:2rem}.lentera,.bulan{display:none}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.muncul{opacity:1;transform:none}}
+
+    /* ===== HERO SLIDER ===== */
+    .hs-track{display:grid}
+    .hs-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+    .hs-slide.aktif{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease,visibility 0s}
+    .hs-slide:not(.aktif) *{animation-play-state:paused!important}
+    .hs-slide .waktu i{animation:none;width:0}
+    .hs-slide.aktif .waktu i{animation:jalan var(--hs-dur,8s) linear 1 forwards}
+    .hs-paused .hs-slide.aktif .waktu i{animation-play-state:paused}
+    .dalam .hs-ayat{border-top:1px solid rgba(255,193,7,.35);padding-top:8px}
+    .dalam .hs-arti{color:#d9efe3;min-height:58px;margin:4px 0 8px;font-size:.88rem;line-height:1.7}
+    .dalam .hs-sumber{display:block;color:#ffc107;letter-spacing:.5px}
+    .hs-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+    .hs-nav{width:42px;height:42px;padding:0;border-radius:50%;border:2px solid var(--kn);background:rgba(0,0,0,.25);color:var(--kn);font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+    .hs-nav:hover{background:var(--kn);color:var(--ht)}
+    .hs-dots{display:flex;align-items:center;gap:8px}
+    .hs-dot{position:relative;width:10px;height:10px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s,background .25s}
+    .hs-dot:after{content:"";position:absolute;inset:-10px}
+    .hs-dot.aktif{width:30px;background:var(--kn)}
+    .hs-single .hs-ctrl,.hs-single .waktu{display:none}
+    @media(max-width:575px){.hs-ctrl{margin-top:20px;gap:10px}.hs-nav{width:38px;height:38px}}
 </style>
 @endpush
 
@@ -403,7 +424,50 @@
         ? asset('storage/' . $pengaturan->hero_image)
         : (file_exists(public_path('images/zakat.png')) ? asset('images/zakat.png') : null);
 @endphp
-<section class="hero-lz">
+@php
+    $heroList = collect($heroSlides ?? [])->map(fn ($s) => [
+        'theme'  => $s->theme,
+        'tag'    => $s->tag,
+        'title'  => $s->title,
+        'h1'     => $s->headline_1,
+        'h2'     => $s->headline_2,
+        'desc'   => $s->description,
+        'badge'  => $s->badge,
+        'arab'   => $s->arabic,
+        'arti'   => $s->translation,
+        'sumber' => $s->source,
+        'img'    => $s->image ? asset('storage/' . $s->image) : null,
+        'b1'     => $s->btn1_text,
+        'jenis'  => $s->jenis_checkbox,
+        'b2'     => $s->btn2_text,
+        'l2'     => $s->btn2_link ?: '#kalkulator-zakat',
+        'chips'  => $s->chip_list,
+    ])->values();
+
+    // Belum ada slide di database: tampilkan slide Zakat Fitrah bawaan
+    if ($heroList->isEmpty()) {
+        $heroList = collect([[
+            'theme'  => 'zakat',
+            'tag'    => 'TUNAIKAN',
+            'title'  => 'Zakat Fitrah',
+            'h1'     => 'Sucikan Harta,',
+            'h2'     => 'Kuatkan Umat',
+            'desc'   => 'NU CARE - LAZISNU PCNU Kabupaten Magetan. Lembaga Amil Zakat, Infak, dan Sedekah Nahdlatul Ulama (SK Menteri Agama Nomor 65 Tahun 2005). Amanah, profesional, transparan, dan berdaya guna.',
+            'badge'  => 'Beras **2,5 kg** per jiwa',
+            'arab'   => 'خُذْ مِنْ اَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيْهِمْ بِهَا',
+            'arti'   => 'Ambillah zakat dari harta mereka untuk membersihkan dan menyucikan mereka.',
+            'sumber' => 'QS. At-Taubah: 103',
+            'img'    => $heroUrl,
+            'b1'     => 'Tunaikan Zakat',
+            'jenis'  => 'cbZakatMal',
+            'b2'     => 'Hitung Zakat',
+            'l2'     => '#kalkulator-zakat',
+            'chips'  => ['Koin NU', 'Jemput ZIS', 'Konsultasi Zakat'],
+        ]]);
+    }
+    $jumlahSlide = $heroList->count();
+@endphp
+<section class="hero-lz {{ $jumlahSlide < 2 ? 'hs-single' : '' }}" aria-roledescription="carousel" aria-label="Banner utama">
     <div class="pola"></div>
     <div class="bulan"></div>
     <div class="lentera" style="left:4%"></div>
@@ -411,34 +475,56 @@
     <span class="bintang" style="top:12%;left:30%">✦</span>
     <span class="bintang" style="top:22%;right:24%;font-size:22px;animation-delay:-1s">✦</span>
     <span class="bintang" style="bottom:22%;left:46%;animation-delay:-1.6s">✦</span>
-    <div class="wrap hero-grid">
-        <div>
-            <div class="arab bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-            <h1>Sucikan Harta,<br><span>Kuatkan Umat</span></h1>
-            <p><strong>NU CARE - LAZISNU PCNU Kabupaten Magetan.</strong> Lembaga Amil Zakat, Infak, dan Sedekah Nahdlatul Ulama (SK Menteri Agama Nomor 65 Tahun 2005). Amanah, profesional, transparan, dan berdaya guna.</p>
-            <div class="aksi">
-                <a href="#form-donatur" class="tbl isi" id="tombol-zakat">Tunaikan Zakat</a>
-                <a href="#kalkulator-zakat" class="tbl">Hitung Zakat</a>
-                <a href="#katalog-donasi" class="tbl">Program Donasi</a>
-            </div>
-        </div>
-        <div class="mihrab">
-            <div class="cincin"></div>
-            <div class="dalam">
-                <div class="pola"></div>
-                <div class="kop"><small>TUNAIKAN</small><strong>Zakat Fitrah</strong></div>
-                @if($heroUrl)
-                    <img class="foto3d" src="{{ $heroUrl }}" alt="Zakat">
-                @endif
-                <div class="takaran">Beras <b>2,5 kg</b> per jiwa</div>
-                <div class="ganti" id="ayat-kotak">
-                    <div class="arab" id="ayat">خُذْ مِنْ اَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيْهِمْ بِهَا</div>
-                    <p id="arti">Ambillah zakat dari harta mereka untuk membersihkan dan menyucikan mereka.</p>
-                    <strong id="surat">QS. At-Taubah: 103</strong>
+
+    <div class="wrap hs" id="heroSlider" style="--hs-dur:8s">
+        <div class="hs-track">
+            @foreach($heroList as $i => $s)
+            <div class="hs-slide hero-grid {{ $i === 0 ? 'aktif' : '' }}" data-tema="{{ $s['theme'] }}" aria-hidden="{{ $i === 0 ? 'false' : 'true' }}" role="group" aria-label="Slide {{ $i + 1 }} dari {{ $jumlahSlide }}">
+                <div>
+                    <div class="arab bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                    <h1>{{ $s['h1'] }}@if($s['h2'])<br><span>{{ $s['h2'] }}</span>@endif</h1>
+                    <p>{{ $s['desc'] }}</p>
+                    <div class="aksi">
+                        <a href="#form-donatur" class="tbl isi js-tombol-utama" data-jenis="{{ $s['jenis'] }}">{{ $s['b1'] }}</a>
+                        @if($s['b2'])<a href="{{ $s['l2'] }}" class="tbl">{{ $s['b2'] }}</a>@endif
+                    </div>
                 </div>
-                <div class="waktu"><i></i></div>
-                <div class="layanan"><span>Koin NU</span><span>Jemput ZIS</span><span>Konsultasi Zakat</span></div>
+                <div class="mihrab">
+                    <div class="cincin"></div>
+                    <div class="dalam">
+                        <div class="pola"></div>
+                        <div class="kop">@if($s['tag'])<small>{{ $s['tag'] }}</small>@endif<strong>{{ $s['title'] }}</strong></div>
+                        @if($s['img'])
+                            <img class="foto3d" src="{{ $s['img'] }}" alt="{{ $s['title'] }}" @if($i > 0) loading="lazy" @endif>
+                        @endif
+                        @if($s['badge'])
+                            <div class="takaran">{!! preg_replace('/\*\*(.+?)\*\*/', '<b>$1</b>', e($s['badge'])) !!}</div>
+                        @endif
+                        @if($s['arab'])
+                            <div class="hs-ayat">
+                                <div class="arab">{{ $s['arab'] }}</div>
+                                @if($s['arti'])<div class="hs-arti">{{ $s['arti'] }}</div>@endif
+                                @if($s['sumber'])<strong class="hs-sumber">{{ $s['sumber'] }}</strong>@endif
+                            </div>
+                        @endif
+                        <div class="waktu"><i></i></div>
+                        @if(!empty($s['chips']))
+                            <div class="layanan">@foreach($s['chips'] as $c)<span>{{ $c }}</span>@endforeach</div>
+                        @endif
+                    </div>
+                </div>
             </div>
+            @endforeach
+        </div>
+
+        <div class="hs-ctrl">
+            <button type="button" class="hs-nav" data-arah="-1" aria-label="Slide sebelumnya">&lsaquo;</button>
+            <div class="hs-dots">
+                @foreach($heroList as $i => $s)
+                    <button type="button" class="hs-dot {{ $i === 0 ? 'aktif' : '' }}" data-ke="{{ $i }}" aria-label="Ke slide {{ $i + 1 }}"></button>
+                @endforeach
+            </div>
+            <button type="button" class="hs-nav" data-arah="1" aria-label="Slide berikutnya">&rsaquo;</button>
         </div>
     </div>
     <div class="ombak"></div>
@@ -598,440 +684,380 @@
 </section>
 
 <!-- 3. KALKULATOR ZAKAT MULTI-JENIS -->
-<section class="section py-5 bg-white border-top border-bottom" id="kalkulator-zakat">
-    <div class="container">
-        <div class="row justify-content-center text-center mb-3">
-            <div class="col-lg-8">
-                <span class="badge bg-nu-soft text-nu px-3 py-2 mb-2 font-weight-bold">KALKULATOR ZAKAT INTERAKTIF</span>
-                <h2 class="font-weight-bold text-dark">Hitung Kewajiban Zakat Anda</h2>
-                <p class="text-muted small">Pilih jenis zakat di bawah ini untuk menghitung estimasi zakat sesuai ketentuan nishab, haul, dan persentase.</p>
-                <div class="zk-langkah">
-                    <span><b>1</b> Pilih jenis zakat</span>
-                    <span><b>2</b> Isi data harta</span>
-                    <span><b>3</b> Lihat hasil &amp; salurkan</span>
-                </div>
-            </div>
+@php
+    $pesanKonsultasiKz = "Assalamu'alaikum Admin NU CARE - LAZISNU PCNU Magetan. Saya ingin berkonsultasi mengenai perhitungan zakat. Mohon bantuannya. Terima kasih.";
+@endphp
+
+@push('styles')
+<style>
+/* ===== KALKULATOR ZAKAT ===== */
+#kalkulator-zakat{
+    position:relative;padding:72px 0 80px!important;border:0!important;overflow:visible;
+    background:#f3f6f3!important;animation:none!important;color:#1f2937}
+#kalkulator-zakat:before,#kalkulator-zakat:after{display:none!important}
+#kalkulator-zakat .kz-wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+#kalkulator-zakat .kz-head{max-width:620px;margin:0 0 28px}
+#kalkulator-zakat .kz-title{margin:0 0 8px;color:#0f1713;font-size:2rem;font-weight:800;line-height:1.2}
+#kalkulator-zakat .kz-lead{margin:0;color:#52605a;font-size:1rem;line-height:1.7}
+
+#kalkulator-zakat .kz-shell{background:#fff;border:1px solid #dde5df;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,19,.04),0 12px 32px rgba(15,23,19,.06)}
+
+#kalkulator-zakat .kz-tabs{display:flex;gap:0;margin:0;padding:0 12px;overflow-x:auto;background:#fafcfb;border-bottom:1px solid #dde5df;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#kalkulator-zakat .kz-tabs::-webkit-scrollbar{display:none}
+#kalkulator-zakat .kz-tabs .kz-tab{flex:0 0 auto;position:relative;margin:0;padding:16px 16px 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#5b6962;font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
+#kalkulator-zakat .kz-tabs .kz-tab:hover{color:#00351f;background:transparent}
+#kalkulator-zakat .kz-tabs .kz-tab.active{background:transparent;color:#00351f;font-weight:800;border-bottom-color:#007a3d}
+
+#kalkulator-zakat .kz-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+#kalkulator-zakat .kz-panel.d-none{display:none!important}
+#kalkulator-zakat .kz-form{padding:32px 36px 36px}
+#kalkulator-zakat .kz-judul{margin:0 0 6px;color:#0f1713;font-size:1.35rem;font-weight:800;line-height:1.3}
+#kalkulator-zakat .kz-desc{margin:0 0 6px;color:#52605a;font-size:.95rem;line-height:1.7}
+#kalkulator-zakat .kz-info{margin:0 0 26px;color:#007a3d;font-size:.88rem;font-weight:700;line-height:1.6}
+
+#kalkulator-zakat .kz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#kalkulator-zakat .kz-full{grid-column:1/-1}
+#kalkulator-zakat .kz-field label{display:block;margin:0 0 6px;color:#1f2937;font-size:.9rem;font-weight:700}
+#kalkulator-zakat .kz-box{display:flex;align-items:stretch;border:1px solid #c5d0c9;border-radius:8px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+#kalkulator-zakat .kz-box:focus-within{border-color:#007a3d;box-shadow:0 0 0 3px rgba(0,122,61,.14)}
+#kalkulator-zakat .kz-aff{display:flex;align-items:center;padding:0 14px;background:#f3f6f3;color:#3f4f47;font-size:.9rem;font-weight:700;white-space:nowrap}
+#kalkulator-zakat .kz-aff.pre{border-right:1px solid #dde5df}
+#kalkulator-zakat .kz-aff.suf{border-left:1px solid #dde5df}
+#kalkulator-zakat .kz-input{flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0 14px;border:0;border-radius:0;outline:0;box-shadow:none;background:#fff;color:#111827;font-family:inherit;font-size:1rem;font-weight:600}
+#kalkulator-zakat .kz-input::placeholder{color:#9aa6a0;font-weight:500}
+#kalkulator-zakat .kz-input[readonly]{background:#f6f8f7;color:#374151}
+#kalkulator-zakat select.kz-input{cursor:pointer}
+#kalkulator-zakat .kz-field small{display:block;margin-top:6px;color:#6b7872;font-size:.8rem;line-height:1.5}
+
+#kalkulator-zakat .kz-result{display:flex;flex-direction:column;padding:32px 32px 36px;background:#f6f9f7;border-left:1px solid #dde5df}
+#kalkulator-zakat .kz-r-label{display:block;margin:0 0 10px;color:#52605a;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#kalkulator-zakat .kz-amount{display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;background:transparent;color:#00351f;font-family:inherit;font-size:2.4rem;font-weight:800;line-height:1.15;word-break:break-word}
+#kalkulator-zakat .kz-result.kz-text .kz-amount{font-size:1.1rem;font-weight:700;line-height:1.65}
+#kalkulator-zakat .kz-status{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #dde5df;color:#52605a;font-size:.9rem;line-height:1.65}
+#kalkulator-zakat .kz-cta{display:block;width:100%;margin:24px 0 0;padding:14px 18px;border:0;border-radius:8px;background:#ffc107;color:#0f1713;font-family:inherit;font-size:.95rem;font-weight:800;text-align:center;cursor:pointer;transition:background .15s}
+#kalkulator-zakat .kz-cta:hover{background:#f0b400}
+
+#kalkulator-zakat .kz-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:16px 36px;border-top:1px solid #dde5df;background:#fafcfb;color:#52605a;font-size:.88rem}
+#kalkulator-zakat .kz-foot a{color:#007a3d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#kalkulator-zakat .kz-foot a:hover{color:#00351f}
+
+@media(max-width:991.98px){
+    #kalkulator-zakat{padding:56px 0 60px!important}
+    #kalkulator-zakat .kz-panel{grid-template-columns:1fr}
+    #kalkulator-zakat .kz-result{border-left:0;border-top:1px solid #dde5df;padding:26px 24px 30px}
+    #kalkulator-zakat .kz-form{padding:26px 24px 28px}
+    #kalkulator-zakat .kz-foot{padding:14px 24px}
+}
+@media(max-width:575.98px){
+    #kalkulator-zakat{padding:44px 0 48px!important}
+    #kalkulator-zakat .kz-wrap{padding:0 12px}
+    #kalkulator-zakat .kz-title{font-size:1.55rem}
+    #kalkulator-zakat .kz-tabs{padding:0 4px}
+    #kalkulator-zakat .kz-tabs .kz-tab{padding:14px 12px 12px;font-size:.85rem}
+    #kalkulator-zakat .kz-form,#kalkulator-zakat .kz-result{padding:22px 16px 26px}
+    #kalkulator-zakat .kz-grid{grid-template-columns:1fr;gap:16px}
+    #kalkulator-zakat .kz-amount{font-size:2rem}
+    #kalkulator-zakat .kz-foot{padding:14px 16px}
+}
+</style>
+@endpush
+
+<section id="kalkulator-zakat">
+    <div class="kz-wrap">
+        <div class="kz-head">
+            <h2 class="kz-title">Hitung Kewajiban Zakat Anda</h2>
+            <p class="kz-lead">Pilih jenis zakat, isi data harta, lalu lihat estimasinya. Perhitungan mengikuti ketentuan nisab, haul, dan tarif yang berlaku.</p>
         </div>
 
-        <div class="zk-wrap">
-            <div class="zk-shell">
+        <div class="kz-shell">
+            <div class="kz-tabs" id="zakat-menu">
+                <button type="button" class="kz-tab list-group-item active" data-calc="emas">Emas &amp; Perak</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="uang">Uang &amp; Surat Berharga</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="penghasilan">Penghasilan / Profesi</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="perniagaan">Perniagaan</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="pertanian">Hasil Pertanian</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="ternak">Hewan Ternak</button>
+                <button type="button" class="kz-tab list-group-item" data-calc="temuan">Harta Temuan</button>
+            </div>
 
-                <!-- LANGKAH 1: PILIH JENIS ZAKAT -->
-                <div class="zk-top">
-                    <div class="zk-top-label"><b>1</b> Pilih jenis zakat yang ingin dihitung</div>
-                    <div class="zk-tabs" id="zakat-menu">
-                        <button type="button" class="list-group-item active" data-calc="emas"><span class="zk-ico">🪙</span><span>Zakat Emas &amp; Perak</span></button>
-                        <button type="button" class="list-group-item" data-calc="uang"><span class="zk-ico">💰</span><span>Zakat Uang &amp; Surat Berharga</span></button>
-                        <button type="button" class="list-group-item" data-calc="penghasilan"><span class="zk-ico">💼</span><span>Zakat Penghasilan / Profesi</span></button>
-                        <button type="button" class="list-group-item" data-calc="perniagaan"><span class="zk-ico">🏪</span><span>Zakat Perniagaan</span></button>
-                        <button type="button" class="list-group-item" data-calc="pertanian"><span class="zk-ico">🌾</span><span>Zakat Hasil Pertanian</span></button>
-                        <button type="button" class="list-group-item" data-calc="ternak"><span class="zk-ico">🐐</span><span>Zakat Hewan Ternak</span></button>
-                        <button type="button" class="list-group-item" data-calc="temuan"><span class="zk-ico">💎</span><span>Zakat Harta Temuan</span></button>
+            <!-- A. Emas & Perak -->
+            <div class="calc-panel kz-panel" id="calc-emas">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Emas dan Perak</h3>
+                    <p class="kz-desc">Untuk emas dan perak yang sudah tersimpan selama 1 tahun hijriyah.</p>
+                    <p class="kz-info">Nisab emas {{ $nisabEmas }} gram &middot; nisab perak {{ $nisabPerak }} gram &middot; tarif 2,5%</p>
+                    <div class="kz-grid">
+                        <div class="kz-field">
+                            <label for="emas_gram">Emas yang dimiliki</label>
+                            <div class="kz-box"><input type="number" step="0.1" id="emas_gram" class="kz-input" placeholder="0" oninput="hitungEmas()"><span class="kz-aff suf">gram</span></div>
+                            <small>Isi 0 jika tidak punya emas.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="perak_gram">Perak yang dimiliki</label>
+                            <div class="kz-box"><input type="number" step="0.1" id="perak_gram" class="kz-input" placeholder="0" oninput="hitungEmas()"><span class="kz-aff suf">gram</span></div>
+                            <small>Isi 0 jika tidak punya perak.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="harga_emas">Harga 1 gram emas</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="harga_emas" class="kz-input" value="{{ $hargaEmas }}" oninput="hitungEmas()"></div>
+                            <small>Sesuaikan dengan harga emas hari ini.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="harga_perak">Harga 1 gram perak</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="harga_perak" class="kz-input" value="{{ $hargaPerak }}" oninput="hitungEmas()"></div>
+                            <small>Sesuaikan dengan harga perak hari ini.</small>
+                        </div>
                     </div>
                 </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Total zakat emas &amp; perak</span>
+                    <input type="text" id="hasil_emas_rp" class="kz-amount" value="Rp 0" readonly>
+                    <small id="status_emas" class="kz-status">Isi berat emas atau perak untuk melihat hasil.</small>
+                    <button type="button" class="kz-cta" onclick="pakaiKeDonasi('Zakat Mal (Emas & Perak)', rawEmasNominal)">Salin hasil ke form donasi</button>
+                </aside>
+            </div>
 
-                <div class="zk-body">
-
-                    <!-- A. Zakat Emas & Perak -->
-                    <div class="calc-panel" id="calc-emas">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Emas dan Perak</h4>
-                            <p class="zk-desc">Untuk menghitung zakat emas dan perak yang telah tersimpan selama <strong>1 tahun hijriyah</strong>. Zakat yang dikeluarkan sebesar <strong>2,5%</strong>.</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab emas: <b>{{ $nisabEmas }} gram</b></span>
-                                <span class="zk-chip">Nishab perak: <b>{{ $nisabPerak }} gram</b></span>
-                                <span class="zk-chip">Tarif: <b>2,5%</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi data harta Anda</div>
-                            <div class="zk-grid">
-                                <div class="zk-item">
-                                    <label class="zk-label" for="emas_gram">Emas yang dimiliki</label>
-                                    <div class="zk-field">
-                                        <input type="number" step="0.1" id="emas_gram" class="zk-input" placeholder="0" oninput="hitungEmas()">
-                                        <span class="zk-unit">gram</span>
-                                    </div>
-                                    <small class="zk-help">Isi 0 jika tidak punya emas.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="perak_gram">Perak yang dimiliki</label>
-                                    <div class="zk-field">
-                                        <input type="number" step="0.1" id="perak_gram" class="zk-input" placeholder="0" oninput="hitungEmas()">
-                                        <span class="zk-unit">gram</span>
-                                    </div>
-                                    <small class="zk-help">Isi 0 jika tidak punya perak.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="harga_emas">Harga 1 gram emas (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="harga_emas" class="zk-input" value="{{ $hargaEmas }}" oninput="hitungEmas()">
-                                    </div>
-                                    <small class="zk-help">Sesuaikan dengan harga emas hari ini.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="harga_perak">Harga 1 gram perak (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="harga_perak" class="zk-input" value="{{ $hargaPerak }}" oninput="hitungEmas()">
-                                    </div>
-                                    <small class="zk-help">Sesuaikan dengan harga perak hari ini.</small>
-                                </div>
-                            </div>
-
+            <!-- B. Uang & Surat Berharga -->
+            <div class="calc-panel kz-panel d-none" id="calc-uang">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Uang dan Surat Berharga</h3>
+                    <p class="kz-desc">Untuk uang tunai, tabungan, deposito, saham, dan piutang yang sudah tersimpan 1 tahun hijriyah.</p>
+                    <p class="kz-info">Nisab setara {{ $nisabEmas }} gram emas &middot; haul 1 tahun &middot; tarif 2,5%</p>
+                    <div class="kz-grid">
+                        <div class="kz-field">
+                            <label for="uang_harga_emas">Harga 1 gram emas</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="uang_harga_emas" class="kz-input" value="{{ $hargaEmas }}" oninput="hitungUang()"></div>
+                            <small>Dipakai untuk menentukan batas nisab.</small>
                         </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Total Zakat Emas &amp; Perak (Rp)</span>
-                                <input type="text" id="hasil_emas_rp" class="zk-hasil-angka" value="Rp 0" readonly>
-                                <small id="status_emas" class="zk-hasil-status">Isi berat emas atau perak untuk melihat hasil.</small>
-                            </div>
-                            <button type="button" class="zk-cta" onclick="pakaiKeDonasi('Zakat Mal (Emas & Perak)', rawEmasNominal)">
-                                Salin Hasil ke Form Donasi ↓
-                            </button>
+                        <div class="kz-field">
+                            <label for="uang_nishab_info">Nisab ({{ $nisabEmas }} gram emas)</label>
+                            <div class="kz-box"><input type="text" id="uang_nishab_info" class="kz-input" value="Rp {{ number_format($nisabEmas * $hargaEmas, 0, ',', '.') }}" readonly></div>
+                            <small>Terisi otomatis.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="uang_tunai">Uang tunai &amp; tabungan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="uang_tunai" class="kz-input" placeholder="0" oninput="hitungUang()"></div>
+                            <small>Total uang tunai, tabungan, dan deposito.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="uang_lain">Saham / surat berharga / piutang</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="uang_lain" class="kz-input" placeholder="0" oninput="hitungUang()"></div>
+                            <small>Isi 0 jika tidak ada.</small>
+                        </div>
+                        <div class="kz-field kz-full">
+                            <label for="uang_hutang">Hutang jatuh tempo</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="uang_hutang" class="kz-input" placeholder="0" oninput="hitungUang()"></div>
+                            <small>Hutang yang harus dibayar dalam waktu dekat akan mengurangi harta yang dizakati.</small>
                         </div>
                     </div>
-
-                    <!-- B. Zakat Uang & Surat Berharga -->
-                    <div class="calc-panel d-none" id="calc-uang">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Uang dan Surat Berharga Lainnya</h4>
-                            <p class="zk-desc">Untuk menghitung zakat harta yang telah tersimpan selama <strong>1 tahun hijriyah</strong> dengan nishab setara <strong>{{ $nisabEmas }} gram emas</strong> atau <strong>{{ $nisabPerak }} gram perak</strong>. Zakat sebesar <strong>2,5%</strong>.</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab: <b>{{ $nisabEmas }} gram emas</b></span>
-                                <span class="zk-chip">Haul: <b>1 tahun hijriyah</b></span>
-                                <span class="zk-chip">Tarif: <b>2,5%</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi data harta Anda</div>
-                            <div class="zk-grid">
-                                <div class="zk-item">
-                                    <label class="zk-label" for="uang_harga_emas">Harga 1 Gram Emas (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="uang_harga_emas" class="zk-input" value="{{ $hargaEmas }}" oninput="hitungUang()">
-                                    </div>
-                                    <small class="zk-help">Dipakai untuk menentukan batas nishab.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="uang_nishab_info">Nishab ({{ $nisabEmas }} Gram Emas)</label>
-                                    <div class="zk-field">
-                                        <input type="text" id="uang_nishab_info" class="zk-input" value="Rp {{ number_format($nisabEmas * $hargaEmas, 0, ',', '.') }}" readonly>
-                                    </div>
-                                    <small class="zk-help">Terisi otomatis, tidak perlu diubah.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="uang_tunai">Uang Tunai &amp; Tabungan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="uang_tunai" class="zk-input" placeholder="0" oninput="hitungUang()">
-                                    </div>
-                                    <small class="zk-help">Total uang tunai, tabungan, dan deposito.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="uang_lain">Saham / Surat Berharga / Piutang (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="uang_lain" class="zk-input" placeholder="0" oninput="hitungUang()">
-                                    </div>
-                                    <small class="zk-help">Isi 0 jika tidak ada.</small>
-                                </div>
-                                <div class="zk-item zk-full">
-                                    <label class="zk-label" for="uang_hutang">Hutang Jatuh Tempo (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="uang_hutang" class="zk-input" placeholder="0" oninput="hitungUang()">
-                                    </div>
-                                    <small class="zk-help">Hutang yang harus dibayar dalam waktu dekat akan mengurangi harta yang dizakati.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Estimasi Zakat Uang (2,5%)</span>
-                                <strong id="hasil_uang_rp" class="zk-hasil-angka">Rp 0</strong>
-                                <small id="status_uang" class="zk-hasil-status">Masukkan harta bersih untuk mengecek nishab.</small>
-                            </div>
-                            <button type="button" class="zk-cta" onclick="pakaiKeDonasi('Zakat Mal (Uang)', rawUangNominal)">
-                                Salin Hasil ke Form Donasi ↓
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- B2. Zakat Penghasilan / Profesi -->
-                    <div class="calc-panel d-none" id="calc-penghasilan">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Penghasilan / Profesi</h4>
-                            <p class="zk-desc">Untuk menghitung zakat dari gaji, honor, atau penghasilan profesi lainnya. Nishab setara <strong>{{ $nisabEmas }} gram emas per tahun</strong>, atau seperduabelas darinya bila dihitung per bulan. Zakat sebesar <strong>2,5%</strong>.</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab: <b>{{ $nisabEmas }} gram emas / tahun</b></span>
-                                <span class="zk-chip">Dihitung: <b>per bulan</b></span>
-                                <span class="zk-chip">Tarif: <b>2,5%</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi data penghasilan Anda</div>
-                            <div class="zk-grid">
-                                <div class="zk-item">
-                                    <label class="zk-label" for="peng_harga_emas">Harga 1 gram emas (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="peng_harga_emas" class="zk-input" value="{{ $hargaEmas }}" oninput="hitungPenghasilan()">
-                                    </div>
-                                    <small class="zk-help">Dipakai untuk menentukan batas nishab.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="peng_nishab_info">Nishab per bulan</label>
-                                    <div class="zk-field">
-                                        <input type="text" id="peng_nishab_info" class="zk-input" value="" readonly>
-                                    </div>
-                                    <small class="zk-help">Terisi otomatis (nishab setahun dibagi 12).</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="peng_gaji">Gaji / Penghasilan per bulan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="peng_gaji" class="zk-input" placeholder="0" oninput="hitungPenghasilan()">
-                                    </div>
-                                    <small class="zk-help">Gaji pokok, tunjangan, dan honor tetap.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="peng_lain">Penghasilan lain per bulan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="peng_lain" class="zk-input" placeholder="0" oninput="hitungPenghasilan()">
-                                    </div>
-                                    <small class="zk-help">Bonus, usaha sampingan, dan lainnya. Isi 0 jika tidak ada.</small>
-                                </div>
-                                <div class="zk-item zk-full">
-                                    <label class="zk-label" for="peng_kebutuhan">Kebutuhan pokok &amp; cicilan utang per bulan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="peng_kebutuhan" class="zk-input" placeholder="0" oninput="hitungPenghasilan()">
-                                    </div>
-                                    <small class="zk-help">Opsional. Isi 0 jika zakat dihitung dari penghasilan kotor.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Estimasi Zakat Penghasilan per Bulan (2,5%)</span>
-                                <strong id="hasil_peng_rp" class="zk-hasil-angka">Rp 0</strong>
-                                <small id="status_peng" class="zk-hasil-status">Masukkan penghasilan untuk mengecek nishab.</small>
-                            </div>
-                            <button type="button" class="zk-cta" onclick="pakaiKeDonasi('Zakat Penghasilan', rawPengNominal)">
-                                Salin Hasil ke Form Donasi ↓
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- B3. Zakat Perniagaan -->
-                    <div class="calc-panel d-none" id="calc-perniagaan">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Perniagaan</h4>
-                            <p class="zk-desc">Untuk menghitung zakat usaha dagang yang telah berjalan <strong>1 tahun hijriyah</strong> dengan nishab setara <strong>{{ $nisabEmas }} gram emas</strong>. Zakat sebesar <strong>2,5%</strong> dari harta usaha bersih.</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab: <b>{{ $nisabEmas }} gram emas</b></span>
-                                <span class="zk-chip">Haul: <b>1 tahun hijriyah</b></span>
-                                <span class="zk-chip">Tarif: <b>2,5%</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi data usaha Anda</div>
-                            <div class="zk-grid">
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_harga_emas">Harga 1 gram emas (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="niaga_harga_emas" class="zk-input" value="{{ $hargaEmas }}" oninput="hitungPerniagaan()">
-                                    </div>
-                                    <small class="zk-help">Dipakai untuk menentukan batas nishab.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_nishab_info">Nishab ({{ $nisabEmas }} Gram Emas)</label>
-                                    <div class="zk-field">
-                                        <input type="text" id="niaga_nishab_info" class="zk-input" value="" readonly>
-                                    </div>
-                                    <small class="zk-help">Terisi otomatis, tidak perlu diubah.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_modal">Modal yang diputar (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="niaga_modal" class="zk-input" placeholder="0" oninput="hitungPerniagaan()">
-                                    </div>
-                                    <small class="zk-help">Kas usaha dan nilai barang dagangan.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_untung">Keuntungan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="niaga_untung" class="zk-input" placeholder="0" oninput="hitungPerniagaan()">
-                                    </div>
-                                    <small class="zk-help">Keuntungan yang belum dibagikan atau dipakai.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_piutang">Piutang lancar (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="niaga_piutang" class="zk-input" placeholder="0" oninput="hitungPerniagaan()">
-                                    </div>
-                                    <small class="zk-help">Piutang yang diperkirakan dapat ditagih.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="niaga_hutang">Hutang jatuh tempo (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="niaga_hutang" class="zk-input" placeholder="0" oninput="hitungPerniagaan()">
-                                    </div>
-                                    <small class="zk-help">Hutang usaha yang harus dibayar dalam waktu dekat.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Estimasi Zakat Perniagaan (2,5%)</span>
-                                <strong id="hasil_niaga_rp" class="zk-hasil-angka">Rp 0</strong>
-                                <small id="status_niaga" class="zk-hasil-status">Masukkan data usaha untuk mengecek nishab.</small>
-                            </div>
-                            <button type="button" class="zk-cta" onclick="pakaiKeDonasi('Zakat Perniagaan', rawNiagaNominal)">
-                                Salin Hasil ke Form Donasi ↓
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- C. Zakat Hasil Pertanian -->
-                    <div class="calc-panel d-none" id="calc-pertanian">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Hasil Pertanian dan Buah-buahan</h4>
-                            <p class="zk-desc">Nishab adalah <strong>750 kg</strong>. Dikeluarkan saat panen sebesar <strong>5%</strong> jika irigasi menggunakan biaya/beban, atau <strong>10%</strong> jika diairi air hujan/sungai (tanpa biaya).</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab: <b>750 kg</b></span>
-                                <span class="zk-chip">Tanpa biaya irigasi: <b>10%</b></span>
-                                <span class="zk-chip">Dengan biaya irigasi: <b>5%</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi data hasil panen</div>
-                            <div class="zk-grid">
-                                <div class="zk-item">
-                                    <label class="zk-label" for="tani_kg">Hasil Panen (kg)</label>
-                                    <div class="zk-field">
-                                        <input type="number" id="tani_kg" class="zk-input" placeholder="0" oninput="hitungPertanian()">
-                                        <span class="zk-unit">kg</span>
-                                    </div>
-                                    <small class="zk-help">Total hasil panen biji-bijian atau buah-buahan.</small>
-                                </div>
-                                <div class="zk-item">
-                                    <label class="zk-label" for="tani_irigasi">Jenis Pengairan</label>
-                                    <div class="zk-field">
-                                        <select id="tani_irigasi" class="zk-input" onchange="hitungPertanian()">
-                                            <option value="0.10">tanpa biaya (10%)</option>
-                                            <option value="0.05">dengan biaya (5%)</option>
-                                        </select>
-                                    </div>
-                                    <small class="zk-help">Pilih sesuai cara sawah atau kebun diairi.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Estimasi Zakat Hasil Panen</span>
-                                <strong id="hasil_tani_kg" class="zk-hasil-angka">0 kg</strong>
-                                <small id="status_tani" class="zk-hasil-status">Nishab minimal 750 kg.</small>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- D. Zakat Hewan Ternak -->
-                    <div class="calc-panel d-none" id="calc-ternak">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Hewan Ternak</h4>
-                            <p class="zk-desc">Untuk zakat kambing/domba: nishab adalah <strong>40 ekor</strong> dan telah mencapai <strong>haul 1 tahun hijriyah</strong> (40–120 ekor = 1 ekor kambing).</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Nishab: <b>40 ekor</b></span>
-                                <span class="zk-chip">Haul: <b>1 tahun hijriyah</b></span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi jumlah hewan ternak</div>
-                            <div class="zk-grid">
-                                <div class="zk-item zk-full">
-                                    <label class="zk-label" for="ternak_ekor">Jumlah Kambing / Domba (ekor)</label>
-                                    <div class="zk-field">
-                                        <input type="number" id="ternak_ekor" class="zk-input" placeholder="0" oninput="hitungTernak()">
-                                        <span class="zk-unit">ekor</span>
-                                    </div>
-                                    <small class="zk-help">Hitung seluruh kambing atau domba yang Anda miliki.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil zk-teks">
-                                <span class="zk-hasil-label">Kewajiban Zakat Ternak</span>
-                                <strong id="hasil_ternak_info" class="zk-hasil-angka">Masukkan jumlah hewan ternak untuk melihat kewajiban zakat.</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- E. Zakat Harta Temuan -->
-                    <div class="calc-panel d-none" id="calc-temuan">
-                        <div class="zk-kiri">
-                            <h4 class="zk-judul">Zakat Harta Karun (Temuan)</h4>
-                            <p class="zk-desc">Zakatnya sebesar <strong>20% atau 1/5</strong>, langsung dibayarkan tanpa mensyaratkan nishab dan haul.</p>
-                            <div class="zk-chips">
-                                <span class="zk-chip">Tarif: <b>20% (1/5)</b></span>
-                                <span class="zk-chip">Tanpa nishab dan haul</span>
-                            </div>
-
-                            <div class="zk-step"><b>2</b> Isi nilai harta temuan</div>
-                            <div class="zk-grid">
-                                <div class="zk-item zk-full">
-                                    <label class="zk-label" for="temuan_nilai">Nilai Harta Temuan (Rp)</label>
-                                    <div class="zk-field">
-                                        <span class="zk-unit">Rp</span>
-                                        <input type="number" id="temuan_nilai" class="zk-input" placeholder="0" oninput="hitungTemuan()">
-                                    </div>
-                                    <small class="zk-help">Perkiraan nilai harta temuan dalam rupiah.</small>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="zk-kanan">
-                            <div class="zk-step"><b>3</b> Hasil perhitungan</div>
-                            <div class="zk-hasil">
-                                <span class="zk-hasil-label">Zakat Temuan (20%)</span>
-                                <strong id="hasil_temuan_rp" class="zk-hasil-angka">Rp 0</strong>
-                            </div>
-                            <button type="button" class="zk-cta" onclick="pakaiKeDonasi('Zakat Harta Temuan', rawTemuanNominal)">
-                                Salin Hasil ke Form Donasi ↓
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Bantuan -->
-                    <div class="zk-bantu">
-                        <div>
-                            <strong>Masih bingung cara mengisi?</strong>
-                            <span>Hasil di atas berupa estimasi. Tim amil siap membantu menghitung dan menjawab pertanyaan Anda.</span>
-                        </div>
-                        <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasi ?? 'Assalamu\'alaikum Admin NU CARE - LAZISNU PCNU Magetan. Saya ingin berkonsultasi mengenai perhitungan zakat. Mohon bantuannya. Terima kasih.') }}" target="_blank" rel="noopener" class="zk-wa"><i class="icofont-whatsapp"></i> Konsultasi via WhatsApp</a>
-                    </div>
-
                 </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Estimasi zakat uang (2,5%)</span>
+                    <strong id="hasil_uang_rp" class="kz-amount">Rp 0</strong>
+                    <small id="status_uang" class="kz-status">Masukkan harta bersih untuk mengecek nisab.</small>
+                    <button type="button" class="kz-cta" onclick="pakaiKeDonasi('Zakat Mal (Uang)', rawUangNominal)">Salin hasil ke form donasi</button>
+                </aside>
+            </div>
+
+            <!-- C. Penghasilan / Profesi -->
+            <div class="calc-panel kz-panel d-none" id="calc-penghasilan">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Penghasilan / Profesi</h3>
+                    <p class="kz-desc">Untuk gaji, honor, atau penghasilan profesi lainnya, dihitung per bulan.</p>
+                    <p class="kz-info">Nisab {{ $nisabEmas }} gram emas per tahun (seperduabelasnya per bulan) &middot; tarif 2,5%</p>
+                    <div class="kz-grid">
+                        <div class="kz-field">
+                            <label for="peng_harga_emas">Harga 1 gram emas</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="peng_harga_emas" class="kz-input" value="{{ $hargaEmas }}" oninput="hitungPenghasilan()"></div>
+                            <small>Dipakai untuk menentukan batas nisab.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="peng_nishab_info">Nisab per bulan</label>
+                            <div class="kz-box"><input type="text" id="peng_nishab_info" class="kz-input" value="" readonly></div>
+                            <small>Terisi otomatis (nisab setahun dibagi 12).</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="peng_gaji">Gaji / penghasilan per bulan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="peng_gaji" class="kz-input" placeholder="0" oninput="hitungPenghasilan()"></div>
+                            <small>Gaji pokok, tunjangan, dan honor tetap.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="peng_lain">Penghasilan lain per bulan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="peng_lain" class="kz-input" placeholder="0" oninput="hitungPenghasilan()"></div>
+                            <small>Bonus, usaha sampingan, dan lainnya. Isi 0 jika tidak ada.</small>
+                        </div>
+                        <div class="kz-field kz-full">
+                            <label for="peng_kebutuhan">Kebutuhan pokok &amp; cicilan utang per bulan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="peng_kebutuhan" class="kz-input" placeholder="0" oninput="hitungPenghasilan()"></div>
+                            <small>Opsional. Isi 0 jika zakat dihitung dari penghasilan kotor.</small>
+                        </div>
+                    </div>
+                </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Zakat penghasilan per bulan (2,5%)</span>
+                    <strong id="hasil_peng_rp" class="kz-amount">Rp 0</strong>
+                    <small id="status_peng" class="kz-status">Masukkan penghasilan untuk mengecek nisab.</small>
+                    <button type="button" class="kz-cta" onclick="pakaiKeDonasi('Zakat Penghasilan', rawPengNominal)">Salin hasil ke form donasi</button>
+                </aside>
+            </div>
+
+            <!-- D. Perniagaan -->
+            <div class="calc-panel kz-panel d-none" id="calc-perniagaan">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Perniagaan</h3>
+                    <p class="kz-desc">Untuk usaha dagang yang sudah berjalan 1 tahun hijriyah, dihitung dari harta usaha bersih.</p>
+                    <p class="kz-info">Nisab setara {{ $nisabEmas }} gram emas &middot; haul 1 tahun &middot; tarif 2,5%</p>
+                    <div class="kz-grid">
+                        <div class="kz-field">
+                            <label for="niaga_harga_emas">Harga 1 gram emas</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="niaga_harga_emas" class="kz-input" value="{{ $hargaEmas }}" oninput="hitungPerniagaan()"></div>
+                            <small>Dipakai untuk menentukan batas nisab.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="niaga_nishab_info">Nisab ({{ $nisabEmas }} gram emas)</label>
+                            <div class="kz-box"><input type="text" id="niaga_nishab_info" class="kz-input" value="" readonly></div>
+                            <small>Terisi otomatis.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="niaga_modal">Modal yang diputar</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="niaga_modal" class="kz-input" placeholder="0" oninput="hitungPerniagaan()"></div>
+                            <small>Kas usaha dan nilai barang dagangan.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="niaga_untung">Keuntungan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="niaga_untung" class="kz-input" placeholder="0" oninput="hitungPerniagaan()"></div>
+                            <small>Keuntungan yang belum dibagikan atau dipakai.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="niaga_piutang">Piutang lancar</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="niaga_piutang" class="kz-input" placeholder="0" oninput="hitungPerniagaan()"></div>
+                            <small>Piutang yang diperkirakan dapat ditagih.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="niaga_hutang">Hutang jatuh tempo</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="niaga_hutang" class="kz-input" placeholder="0" oninput="hitungPerniagaan()"></div>
+                            <small>Hutang usaha yang harus dibayar dalam waktu dekat.</small>
+                        </div>
+                    </div>
+                </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Estimasi zakat perniagaan (2,5%)</span>
+                    <strong id="hasil_niaga_rp" class="kz-amount">Rp 0</strong>
+                    <small id="status_niaga" class="kz-status">Masukkan data usaha untuk mengecek nisab.</small>
+                    <button type="button" class="kz-cta" onclick="pakaiKeDonasi('Zakat Perniagaan', rawNiagaNominal)">Salin hasil ke form donasi</button>
+                </aside>
+            </div>
+
+            <!-- E. Pertanian -->
+            <div class="calc-panel kz-panel d-none" id="calc-pertanian">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Hasil Pertanian dan Buah-buahan</h3>
+                    <p class="kz-desc">Dikeluarkan saat panen. Tarifnya 10% jika diairi air hujan atau sungai, dan 5% jika pengairan memakai biaya.</p>
+                    <p class="kz-info">Nisab 750 kg &middot; tarif 10% (tanpa biaya) atau 5% (dengan biaya)</p>
+                    <div class="kz-grid">
+                        <div class="kz-field">
+                            <label for="tani_kg">Hasil panen</label>
+                            <div class="kz-box"><input type="number" id="tani_kg" class="kz-input" placeholder="0" oninput="hitungPertanian()"><span class="kz-aff suf">kg</span></div>
+                            <small>Total hasil panen biji-bijian atau buah-buahan.</small>
+                        </div>
+                        <div class="kz-field">
+                            <label for="tani_irigasi">Jenis pengairan</label>
+                            <div class="kz-box">
+                                <select id="tani_irigasi" class="kz-input" onchange="hitungPertanian()">
+                                    <option value="0.10">Tanpa biaya (10%)</option>
+                                    <option value="0.05">Dengan biaya (5%)</option>
+                                </select>
+                            </div>
+                            <small>Pilih sesuai cara sawah atau kebun diairi.</small>
+                        </div>
+                    </div>
+                </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Estimasi zakat hasil panen</span>
+                    <strong id="hasil_tani_kg" class="kz-amount">0 kg</strong>
+                    <small id="status_tani" class="kz-status">Nisab minimal 750 kg.</small>
+                </aside>
+            </div>
+
+            <!-- F. Ternak -->
+            <div class="calc-panel kz-panel d-none" id="calc-ternak">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Hewan Ternak</h3>
+                    <p class="kz-desc">Perhitungan untuk kambing / domba yang sudah mencapai haul 1 tahun hijriyah.</p>
+                    <p class="kz-info">Nisab 40 ekor &middot; 40 sampai 120 ekor = 1 ekor kambing</p>
+                    <div class="kz-grid">
+                        <div class="kz-field kz-full">
+                            <label for="ternak_ekor">Jumlah kambing / domba</label>
+                            <div class="kz-box"><input type="number" id="ternak_ekor" class="kz-input" placeholder="0" oninput="hitungTernak()"><span class="kz-aff suf">ekor</span></div>
+                            <small>Hitung seluruh kambing atau domba yang Anda miliki.</small>
+                        </div>
+                    </div>
+                </div>
+                <aside class="kz-result kz-text">
+                    <span class="kz-r-label">Kewajiban zakat ternak</span>
+                    <strong id="hasil_ternak_info" class="kz-amount">Masukkan jumlah hewan ternak untuk melihat kewajiban zakat.</strong>
+                </aside>
+            </div>
+
+            <!-- G. Harta temuan -->
+            <div class="calc-panel kz-panel d-none" id="calc-temuan">
+                <div class="kz-form">
+                    <h3 class="kz-judul">Zakat Harta Karun (Temuan)</h3>
+                    <p class="kz-desc">Dibayarkan langsung tanpa syarat nisab dan haul.</p>
+                    <p class="kz-info">Tarif 20% (1/5)</p>
+                    <div class="kz-grid">
+                        <div class="kz-field kz-full">
+                            <label for="temuan_nilai">Nilai harta temuan</label>
+                            <div class="kz-box"><span class="kz-aff pre">Rp</span><input type="number" id="temuan_nilai" class="kz-input" placeholder="0" oninput="hitungTemuan()"></div>
+                            <small>Perkiraan nilai harta temuan dalam rupiah.</small>
+                        </div>
+                    </div>
+                </div>
+                <aside class="kz-result">
+                    <span class="kz-r-label">Zakat temuan (20%)</span>
+                    <strong id="hasil_temuan_rp" class="kz-amount">Rp 0</strong>
+                    <button type="button" class="kz-cta" onclick="pakaiKeDonasi('Zakat Harta Temuan', rawTemuanNominal)">Salin hasil ke form donasi</button>
+                </aside>
+            </div>
+
+            <div class="kz-foot">
+                <span>Hasil di atas berupa estimasi. Masih bingung cara mengisi?</span>
+                <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasiKz) }}" target="_blank" rel="noopener"><i class="icofont-whatsapp"></i> Tanya tim amil via WhatsApp</a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. TENTANG KAMI, VISI & MISI -->
+<!-- 4. TENTANG KAMI, VISI & MISI (Visi & Misi dikelola dari menu admin: Profil, Visi & Misi) -->
+@php
+    // Ambil Visi & Misi dari dashboard admin (tipe 'profil'). Bila belum diisi, pakai teks bawaan.
+    $profilData = $konten->get('profil', collect());
+    $cariProfil = fn ($awalan) => $profilData->first(fn ($c) => \Illuminate\Support\Str::startsWith(\Illuminate\Support\Str::lower(trim($c->title)), $awalan));
+
+    $visiData = $cariProfil('visi');
+    $misiData = $cariProfil('misi');
+
+    $visiTeks = filled(optional($visiData)->body)
+        ? trim($visiData->body)
+        : 'Menjadi pengelola ZIS dan dana sosial keagamaan yang amanah, professional, transparan, dan berdaya guna untuk kemaslahatan serta kemandirian umat di Kabupaten Magetan.';
+
+    $misiBawaan = [
+        'Memperkuat tata kelola kelembagaan dan kepatuhan terhadap ketentuan lembaga induk.',
+        'Mengembangkan edukasi dan penghimpunan ZIS melalui jaringan NU dan masyarakat.',
+        'Memberikan layanan muzaki dan donatur yang mudah, ramah, dan terpercaya.',
+        'Menyalurkan dana secara tepat sasaran sesuai ketentuan Syariah dan peruntukan.',
+        'Mengembangkan program Pendidikan, kesehatan, kemanusiaan, dan pemberdayaan ekonomi.',
+        'Membangun kemitraan dengan BAZNAS, pemerintah, lembaga sosial, dan masyarakat.',
+    ];
+    $misiList = filled(optional($misiData)->body)
+        ? collect(preg_split('/\r\n|\r|\n/', $misiData->body))
+            ->map(fn ($baris) => trim(preg_replace('/^\s*(?:[-•*]|\d+[.)])\s*/u', '', $baris)))
+            ->filter()
+            ->values()
+            ->all()
+        : $misiBawaan;
+@endphp
 <section class="section py-5 bg-nu-dark text-white" id="tentang-kami">
     <div class="container">
         <div class="row">
@@ -1050,18 +1076,13 @@
                 <div class="gold-ribbon mb-3">VISI & MISI</div>
                 <div class="p-3 rounded mb-3" style="background: rgba(255,255,255,0.08); border-left: 4px solid #FBBF24;">
                     <h6 class="text-warning font-weight-bold mb-1">VISI</h6>
-                    <p class="small mb-0 text-white">
-                        “Menjadi pengelola ZIS dan dana sosial keagamaan yang amanah, professional, transparan, dan berdaya guna untuk kemaslahatan serta kemandirian umat di Kabupaten Magetan.”
-                    </p>
+                    <p class="small mb-0 text-white" style="white-space: pre-line;">“{{ $visiTeks }}”</p>
                 </div>
                 <h6 class="text-warning font-weight-bold mb-2">MISI</h6>
                 <ul class="list-unstyled small text-white" style="line-height: 1.8; opacity: 0.92;">
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Memperkuat tata kelola kelembagaan dan kepatuhan terhadap ketentuan lembaga induk.</li>
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Mengembangkan edukasi dan penghimpunan ZIS melalui jaringan NU dan masyarakat.</li>
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Memberikan layanan muzaki dan donatur yang mudah, ramah, dan terpercaya.</li>
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Menyalurkan dana secara tepat sasaran sesuai ketentuan Syariah dan peruntukan.</li>
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Mengembangkan program Pendidikan, kesehatan, kemanusiaan, dan pemberdayaan ekonomi.</li>
-                    <li><i class="icofont-check-circled text-warning mr-1"></i> Membangun kemitraan dengan BAZNAS, pemerintah, lembaga sosial, dan masyarakat.</li>
+                    @foreach($misiList as $misi)
+                        <li><i class="icofont-check-circled text-warning mr-1"></i> {{ $misi }}</li>
+                    @endforeach
                 </ul>
             </div>
         </div>
@@ -1235,23 +1256,41 @@
     @endif
 @endforeach
 
-<!-- 6. TESTIMONI -->
+<!-- 6. TANYA JAWAB PILIHAN (diambil dari FAQ yang sudah dijawab admin) -->
+@php $tanyaJawab = $konten->get('faq', collect())->take(6); @endphp
 <section class="section py-5 bg-nu-dark text-white" id="testimoni">
-    <div class="container text-center">
-        <h3 class="text-white font-weight-bold mb-3">Testimonial</h3>
-        @forelse($konten->get('testimoni', collect()) as $t)
-        <blockquote class="blockquote mx-auto muncul">
-            <p style="font-size:1.05rem">“{{ $t->body }}”</p>
-            <footer class="blockquote-footer text-warning font-weight-bold">{{ $t->title }} <cite class="text-white-50">{{ $t->subtitle }}</cite></footer>
-        </blockquote>
-        @empty
-        <blockquote class="blockquote max-width-md mx-auto">
-            <p class="mb-4" style="font-size: 1.05rem; opacity: 0.95;">
-                “Saya merasa senang dan puas bisa berdonasi melalui LAZISNU. Transparansi pengelolaan dana dan penyaluran yang tepat sasaran membuat saya yakin bahwa amanah donasi benar-benar sampai kepada yang membutuhkan di Magetan.”
-            </p>
-            <footer class="blockquote-footer text-warning font-weight-bold">Muzaki & Donatur <cite class="text-white-50">Kabupaten Magetan</cite></footer>
-        </blockquote>
-        @endforelse
+    <style>
+        #testimoni .tj-card{height:100%;display:flex;flex-direction:column;padding:20px;border-radius:16px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,193,7,.25);border-left:5px solid #ffc107;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:.25s}
+        #testimoni .tj-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+        #testimoni .tj-tag{align-self:flex-start;margin-bottom:8px;padding:2px 10px;border-radius:999px;background:#ffc107;color:#0f1713;font-size:.72rem;font-weight:800}
+        #testimoni .tj-q{color:#ffc107;font-weight:800;line-height:1.4}
+        #testimoni .tj-a{flex:1;color:#e5f3eb;font-size:.9rem;line-height:1.7;margin-bottom:10px}
+        #testimoni .tj-more{color:#ffe08a;font-weight:700;font-size:.84rem}
+        #testimoni .tj-more:hover{color:#fff;text-decoration:none}
+    </style>
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="gold-ribbon mb-3">TANYA JAWAB</div>
+            <h3 class="text-white font-weight-bold mb-2">Pertanyaan dari Muzaki &amp; Donatur</h3>
+            <p class="mb-0" style="color:#bcd8ca">Pertanyaan yang pernah diajukan pengunjung dan sudah dijawab oleh admin LAZISNU.</p>
+        </div>
+
+        @if($tanyaJawab->isNotEmpty())
+            <div class="row">
+                @foreach($tanyaJawab as $t)
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <article class="tj-card muncul">
+                            @if($t->subtitle)<span class="tj-tag">{{ $t->subtitle }}</span>@endif
+                            <h6 class="tj-q">{{ $t->title }}</h6>
+                            <p class="tj-a">{{ \Illuminate\Support\Str::limit($t->body, 180) }}</p>
+                            <a href="#faq-section" class="tj-more">Baca selengkapnya &rarr;</a>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <p class="text-center mb-0" style="color:#bcd8ca">Belum ada tanya jawab. Punya pertanyaan? Tulis lewat form di bagian FAQ di bawah.</p>
+        @endif
     </div>
 </section>
 
@@ -1275,6 +1314,9 @@
         </div>
     </div>
 </section>
+
+{{-- Bilah melayang "Kembali ke Halaman Super Admin" + Logout (hanya tampil bila sedang login sebagai admin) --}}
+@includeIf('admin.partials.admin-return')
 
 @endsection
 
@@ -1432,9 +1474,11 @@
             el.innerText = 'Kewajiban Zakat: 1 ekor kambing/domba usia minimal 1 tahun (haul 1 tahun hijriyah).';
         } else if (ekor <= 200) {
             el.innerText = 'Kewajiban Zakat: 2 ekor kambing/domba usia minimal 1 tahun.';
+        } else if (ekor <= 399) {
+            el.innerText = 'Kewajiban Zakat: 3 ekor kambing/domba usia minimal 1 tahun.';
         } else {
             const tambahan = Math.floor(ekor / 100);
-            el.innerText = `Kewajiban Zakat: ${tambahan} ekor kambing/domba (1 ekor per 100 ekor berikutnya).`;
+            el.innerText = `Kewajiban Zakat: ${tambahan} ekor kambing/domba (1 ekor per 100 ekor).`;
         }
     }
 
@@ -1596,24 +1640,64 @@
         tombol.disabled = false;
     });
 
-    // Ayat berganti
-    const daftarAyat = [
-        ['خُذْ مِنْ اَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيْهِمْ بِهَا', 'Ambillah zakat dari harta mereka untuk membersihkan dan menyucikan mereka.', 'QS. At-Taubah: 103'],
-        ['مَثَلُ الَّذِيْنَ يُنْفِقُوْنَ اَمْوَالَهُمْ فِيْ سَبِيْلِ اللّٰهِ كَمَثَلِ حَبَّةٍ اَنْبَتَتْ سَبْعَ سَنَابِلَ', 'Perumpamaan orang yang berinfak di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai.', 'QS. Al-Baqarah: 261'],
-        ['وَاَقِيْمُوا الصَّلٰوةَ وَاٰتُوا الزَّكٰوةَ وَارْكَعُوْا مَعَ الرّٰكِعِيْنَ', 'Dirikanlah salat, tunaikanlah zakat, dan rukuklah bersama orang-orang yang rukuk.', 'QS. Al-Baqarah: 43']
-    ];
-    let urutan = 0;
-    setInterval(() => {
-        const kotak = document.getElementById('ayat-kotak');
-        kotak.style.opacity = 0;
-        setTimeout(() => {
-            const [a, t, n] = daftarAyat[urutan = (urutan + 1) % daftarAyat.length];
-            document.getElementById('ayat').textContent = a;
-            document.getElementById('arti').textContent = t;
-            document.getElementById('surat').textContent = n;
-            kotak.style.opacity = 1;
-        }, 500);
-    }, 7000);
+    // Slider banner hero
+    (function () {
+        const root = document.getElementById('heroSlider');
+        if (!root) return;
+        const hero = root.closest('.hero-lz');
+        const slides = [...root.querySelectorAll('.hs-slide')];
+        const dots = [...root.querySelectorAll('.hs-dot')];
+        let i = 0;
+
+        // Tombol utama: pilih jenis donasi sesuai tema slide, lalu hujan koin
+        root.addEventListener('click', e => {
+            const a = e.target.closest('.js-tombol-utama');
+            if (!a) return;
+            if (a.dataset.jenis) pilihJenisDonasi(a.dataset.jenis);
+            hujanKoin(45);
+        });
+
+        if (slides.length < 2) return;
+
+        function tampil(n) {
+            i = (n + slides.length) % slides.length;
+            slides.forEach((s, k) => {
+                s.classList.toggle('aktif', k === i);
+                s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+            });
+            dots.forEach((d, k) => {
+                d.classList.toggle('aktif', k === i);
+                d.setAttribute('aria-current', k === i ? 'true' : 'false');
+            });
+        }
+
+        root.querySelectorAll('.hs-nav').forEach(b => b.addEventListener('click', () => tampil(i + Number(b.dataset.arah))));
+        dots.forEach(d => d.addEventListener('click', () => tampil(Number(d.dataset.ke))));
+
+        // Pindah otomatis saat garis waktu slide aktif selesai (tidak jalan bila perangkat memilih mengurangi animasi)
+        root.addEventListener('animationend', e => {
+            if (e.animationName === 'jalan' && e.target.closest('.hs-slide.aktif')) tampil(i + 1);
+        });
+
+        // Jeda saat kursor di atas banner
+        root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hero.classList.add('hs-paused'); });
+        root.addEventListener('pointerleave', () => hero.classList.remove('hs-paused'));
+
+        // Geser di layar sentuh
+        let x0 = null, y0 = 0;
+        root.addEventListener('touchstart', e => {
+            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+            hero.classList.add('hs-paused');
+        }, { passive: true });
+        root.addEventListener('touchend', e => {
+            hero.classList.remove('hs-paused');
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) tampil(i + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+        root.addEventListener('touchcancel', () => { x0 = null; hero.classList.remove('hs-paused'); }, { passive: true });
+    })();
 
     // Muncul saat di-scroll
     const pengamat = new IntersectionObserver(list => list.forEach(x => {
@@ -1653,7 +1737,6 @@
         b.style.animationDelay = -Math.random() * 20 + 's';
         document.body.appendChild(b);
     }
-    document.getElementById('tombol-zakat').addEventListener('click', () => hujanKoin(45));
 
     hitungUang();
     hitungPenghasilan();

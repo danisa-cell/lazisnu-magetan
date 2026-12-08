@@ -10,7 +10,11 @@ use Illuminate\Validation\Rule;
 
 class ContentController extends Controller
 {
-    private const TYPES = ['profil', 'struktur', 'pengurus', 'berita', 'galeri', 'testimoni', 'faq'];
+    // 'testimoni' dihapus: bagian Testimoni di beranda sekarang diambil dari FAQ
+    private const TYPES = ['profil', 'struktur', 'pengurus', 'berita', 'galeri', 'faq'];
+
+    // Tipe konten yang hanya berisi teks (tanpa foto)
+    private const TEXT_ONLY = ['profil'];
 
     private function rules(Request $request): array
     {
@@ -21,8 +25,8 @@ class ContentController extends Controller
             'type'       => ['required', Rule::in(self::TYPES)],
             'title'      => ['required', 'string', 'max:255'],
             'subtitle'   => ['nullable', 'string', 'max:255'],
-            // FAQ wajib punya jawaban
-            'body'       => [Rule::requiredIf($request->input('type') === 'faq'), 'nullable', 'string', 'max:5000'],
+            // FAQ dan Profil/Visi/Misi wajib punya isi
+            'body'       => [Rule::requiredIf(in_array($request->input('type'), ['faq', 'profil'], true)), 'nullable', 'string', 'max:5000'],
             'image'      => ['nullable', 'image', 'max:' . $maxImage],
             // Urutan jabatan (dipakai untuk pengurus): angka kecil tampil lebih dulu
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
@@ -34,7 +38,10 @@ class ContentController extends Controller
         $data = $request->validate($this->rules($request));
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
-        if ($request->hasFile('image')) {
+        if (in_array($data['type'], self::TEXT_ONLY, true)) {
+            // Visi & Misi tidak memakai foto
+            unset($data['image']);
+        } elseif ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('contents', 'public');
         }
 
@@ -52,7 +59,13 @@ class ContentController extends Controller
             $data['sort_order'] = $data['sort_order'] ?? 0;
         }
 
-        if ($request->hasFile('image')) {
+        if (in_array($data['type'], self::TEXT_ONLY, true)) {
+            // Bersihkan foto lama (data lama sebelum fitur foto dihapus)
+            if ($content->image) {
+                Storage::disk('public')->delete($content->image);
+            }
+            $data['image'] = null;
+        } elseif ($request->hasFile('image')) {
             if ($content->image) {
                 Storage::disk('public')->delete($content->image);
             }

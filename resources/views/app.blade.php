@@ -32,14 +32,18 @@
         html {
             scroll-behavior: smooth;
             /* Skala tampilan 90% supaya di zoom browser 100% terlihat pas.
-               Ubah angkanya jika perlu: 0.85 = lebih kecil, 0.95 = lebih besar. */
+               Ubah angkanya jika perlu: 0.85 = lebih kecil, 0.95 = lebih besar.
+               Di layar HP skala dikembalikan ke 100% (lihat media query di bawah). */
             zoom: 0.9;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: #1F2937;
             background-color: #F8FAFC;
+            overflow-x: hidden;
         }
+        section[id], div[id] { scroll-margin-top: 84px; }
+
         .header-top-bar {
             background: var(--nu-green-dark) !important;
             font-size: 0.8rem;
@@ -65,7 +69,7 @@
             filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
         }
         @media (max-width: 575.98px) {
-            .brand-logo-plate img { height: 48px; }
+            .brand-logo-plate img { height: 46px; }
         }
 
         .main-nav-nu .navbar-nav .nav-link {
@@ -78,6 +82,37 @@
         .main-nav-nu .navbar-nav .nav-link:hover,
         .main-nav-nu .navbar-nav .show > .nav-link {
             color: #FBBF24 !important;
+        }
+
+        /* ===== Penanda menu yang punya pilihan (panah dropdown) ===== */
+        .main-nav-nu .navbar-nav .dropdown-toggle::after {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin: 0 0 4px 8px;
+            border: 0;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg);
+            vertical-align: middle;
+            transition: transform 0.25s ease, margin 0.25s ease;
+        }
+        .main-nav-nu .navbar-nav .show > .dropdown-toggle::after,
+        .main-nav-nu .navbar-nav .dropdown-toggle[aria-expanded="true"]::after {
+            transform: rotate(-135deg);
+            margin-bottom: -2px;
+        }
+        @media (min-width: 1200px) {
+            .main-nav-nu .navbar-nav .nav-link.dropdown-toggle {
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.09);
+                transition: background 0.2s ease, color 0.2s ease;
+            }
+            .main-nav-nu .navbar-nav .nav-link.dropdown-toggle:hover,
+            .main-nav-nu .navbar-nav .show > .nav-link.dropdown-toggle {
+                background: rgba(255, 255, 255, 0.17);
+            }
         }
 
         /* Dropdown Menu: Gradasi Hitam, Hijau Tua & Putih + Kotak Teks */
@@ -235,6 +270,138 @@
             color: #FFFFFF;
             text-decoration: none;
         }
+
+        /* ===== FOOTER + PETA LOKASI ===== */
+        .footer .ft-peta {
+            margin-top: 8px;
+            padding-top: 28px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .footer .ft-peta-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px 20px;
+            margin-bottom: 16px;
+        }
+        .footer .ft-peta-head h6 {
+            margin: 0 0 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .footer .ft-peta-head p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .footer .ft-peta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--nu-green);
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .footer .ft-peta-btn:hover {
+            background: var(--nu-green-dark);
+            color: #fff;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+        .footer .ft-peta-box {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            overflow: hidden;
+            border: 1px solid #d9e2dc;
+            border-radius: 14px;
+            background: #eef3ef;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+        }
+        .footer .ft-peta-box iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* ===== RESPONSIF ===== */
+        /* Navbar dalam mode menu lipat (di bawah 1200px) */
+        @media (max-width: 1199.98px) {
+            .main-nav-nu .navbar-toggler {
+                border: 1px solid rgba(255, 255, 255, 0.45);
+                padding: 0.4rem 0.6rem;
+            }
+            .main-nav-nu .navbar-collapse {
+                margin-top: 10px;
+                padding: 4px 4px 12px;
+                max-height: calc(100vh - 140px);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .main-nav-nu .navbar-nav .nav-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.85rem 0.75rem !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                white-space: normal;
+            }
+            .main-nav-nu .navbar-nav .dropdown-toggle::after {
+                margin: 0 4px 3px 12px;
+            }
+            .main-nav-nu .navbar-nav .show > .dropdown-toggle::after,
+            .main-nav-nu .navbar-nav .dropdown-toggle[aria-expanded="true"]::after {
+                margin: 0 4px -3px 12px;
+            }
+            .main-nav-nu .dropdown-menu {
+                min-width: 0;
+                width: 100%;
+                margin: 6px 0 12px;
+                padding: 10px;
+            }
+            .main-nav-nu .btn-main-2 {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 0.75rem 1rem !important;
+            }
+        }
+
+        /* Tablet dan HP */
+        @media (max-width: 991.98px) {
+            .header-top-bar { font-size: 0.74rem; text-align: center; }
+            .header-top-bar .text-lg-right { text-align: center !important; margin-top: 2px; }
+            .footer .ft-peta-box { height: 300px; }
+        }
+        @media (max-width: 767.98px) {
+            html { zoom: 1; }
+            .footer { padding-top: 2.5rem !important; }
+        }
+        @media (max-width: 575.98px) {
+            .floating-wa {
+                bottom: 16px;
+                right: 16px;
+                padding: 13px 15px;
+                font-size: 1.15rem;
+            }
+            .footer .ft-peta { padding-top: 22px; }
+            .footer .ft-peta-head { flex-direction: column; align-items: stretch; }
+            .footer .ft-peta-btn { width: 100%; }
+            .footer .ft-peta-box { height: 260px; border-radius: 12px; }
+            .footer .footer-btm .text-lg-right { text-align: left !important; }
+        }
     </style>
     @stack('styles')
 </head>
@@ -245,7 +412,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <span class="mr-3"><i class="icofont-location-pin mr-1"></i> Jl. MT Haryono Permai IX, No. 09 Kab. Magetan 63311</span>
+                    <span class="mr-3 d-none d-md-inline-block"><i class="icofont-location-pin mr-1"></i> Jl. MT Haryono Permai IX, No. 09 Kab. Magetan 63311</span>
                     <span><i class="icofont-envelope mr-1"></i> nucare.lazisnumagetan@gmail.com</span>
                 </div>
                 <div class="col-lg-4 text-lg-right">
@@ -412,7 +579,7 @@
                     <img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU Magetan"
                          style="height: 70px; width: auto; display: block; margin-bottom: 12px;">
                     <h5 class="text-nu font-weight-bold mb-2">NU CARE - LAZISNU PCNU MAGETAN</h5>
-                    <span class="badge bg-nu-soft text-nu px-3 py-1 mb-3 font-weight-bold">
+                    <span class="badge bg-nu-soft text-nu px-3 py-1 mb-3 font-weight-bold" style="white-space: normal; line-height: 1.5;">
                         AMANAH • PROFESIONAL • TRANSPARAN • BERDAYA GUNA
                     </span>
                     <p class="text-muted small">
@@ -445,7 +612,28 @@
                 </div>
             </div>
 
-            <div class="footer-btm py-3 mt-3 border-top">
+            <!-- Peta lokasi sekretariat -->
+            <div class="ft-peta">
+                <div class="ft-peta-head">
+                    <div>
+                        <h6>Lokasi Sekretariat</h6>
+                        <p>Jl. MT Haryono Permai IX, No. 09, Kepolorejo, Kec. Magetan, Kab. Magetan, Jawa Timur 63311</p>
+                    </div>
+                    <a class="ft-peta-btn" href="https://maps.app.goo.gl/qzTLJNxEvWcMZgx3A" target="_blank" rel="noopener">
+                        <i class="icofont-location-pin"></i> Buka di Google Maps
+                    </a>
+                </div>
+                <div class="ft-peta-box">
+                    <iframe
+                        title="Peta lokasi sekretariat NU CARE - LAZISNU PCNU Magetan"
+                        src="https://www.google.com/maps?q=-7.6477644,111.3279727&z=17&hl=id&output=embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="footer-btm py-3 mt-4 border-top">
                 <div class="row align-items-center">
                     <div class="col-lg-8">
                         <div class="small text-muted">
@@ -463,8 +651,8 @@
     </footer>
 
     <!-- Tombol WhatsApp Melayang -->
-    <a href="https://wa.me/6281333693523" target="_blank" class="floating-wa">
-        <i class="icofont-whatsapp"></i> Hubungi Kami
+    <a href="https://wa.me/6281333693523" target="_blank" class="floating-wa" aria-label="Hubungi Kami via WhatsApp">
+        <i class="icofont-whatsapp"></i> <span class="d-none d-sm-inline">Hubungi Kami</span>
     </a>
 
     <!-- JS Template Novena -->
@@ -473,6 +661,18 @@
     <script src="{{ asset('front/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('front/plugins/slick-carousel/slick/slick.min.js') }}"></script>
     <script src="{{ asset('front/js/script.js') }}"></script>
+
+    <script>
+        // Menu lipat (mobile) menutup otomatis setelah memilih tautan
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('#navbarmain a');
+            if (!link || link.classList.contains('dropdown-toggle')) return;
+            var menu = document.getElementById('navbarmain');
+            if (menu && menu.classList.contains('show') && window.jQuery) {
+                window.jQuery(menu).collapse('hide');
+            }
+        });
+    </script>
 
     @stack('scripts')
 </body>

@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Storage;
 
 class SuperAdminController extends Controller
 {
+    /** Gambar pada halaman Pengaturan: kolom => [nama tampil, batas ukuran (KB)] */
+    private const GAMBAR_PENGATURAN = [
+        'hero_image' => ['Banner Hero', 3072],
+        'logo_image' => ['Logo Lembaga', 2048],
+        'qr_image'   => ['QR Code Donasi', 2048],
+    ];
+
     public function index()
     {
         $programs = Program::latest()->get();
@@ -90,14 +97,12 @@ class SuperAdminController extends Controller
         return back()->with('success', 'Program berhasil dihapus.');
     }
 
+    /** Simpan pengaturan TEKS (rekening, kontak, kalkulator). Gambar diurus method terpisah di bawah. */
     public function updateSetting(Request $request)
     {
         $setting = SiteSetting::firstOrCreate([]);
 
         $data = $request->validate([
-            'hero_image'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
-            'logo_image'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'qr_image'          => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'bri_account'       => 'required|string|max:60',
             'bsi_account'       => 'required|string|max:60',
             'cp_hanif'          => 'required|string|max:30',
@@ -110,17 +115,7 @@ class SuperAdminController extends Controller
             'nisab_silver_gram' => 'nullable|integer|min:1',
         ]);
 
-        foreach (['hero_image', 'logo_image', 'qr_image'] as $field) {
-            if ($request->hasFile($field)) {
-                if ($setting->$field) {
-                    Storage::disk('public')->delete($setting->$field);
-                }
-                $data[$field] = $request->file($field)->store('settings', 'public');
-            }
-        }
-
-        // Kolom zakat diisi eksplisit (tidak bergantung pada $fillable SiteSetting)
-        // dan dilewati bila kosong supaya tidak menimpa nilai lama dengan null.
+        // Kolom zakat diisi eksplisit dan dilewati bila kosong supaya tidak menimpa nilai lama dengan null.
         foreach (['gold_price', 'silver_price', 'nisab_gold_gram', 'nisab_silver_gram'] as $field) {
             if (array_key_exists($field, $data) && $data[$field] !== null) {
                 $setting->$field = $data[$field];
@@ -130,7 +125,64 @@ class SuperAdminController extends Controller
 
         $setting->update($data);
 
-        return back()->with('success', 'Pengaturan gambar (Hero, Logo, QR) & info lembaga berhasil disimpan.');
+        return $this->kePengaturan()->with('success', 'Pengaturan rekening, kontak, dan kalkulator berhasil disimpan.');
+    }
+
+    /** Upload / ganti satu gambar pengaturan (hero, logo, atau QR) */
+    public function uploadSettingImage(Request $request, string $field)
+    {
+        abort_unless(array_key_exists($field, self::GAMBAR_PENGATURAN), 404);
+        [$nama, $batasKb] = self::GAMBAR_PENGATURAN[$field];
+
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:' . $batasKb],
+        ], [
+            'image.required' => 'Pilih gambar dulu sebelum menekan Upload.',
+            'image.uploaded' => 'Upload gagal: ukuran file melebihi batas server. Perbesar upload_max_filesize dan post_max_size di php.ini, lalu restart server.',
+            'image.image'    => 'File harus berupa gambar.',
+            'image.mimes'    => 'Format gambar harus JPG, PNG, atau WEBP.',
+            'image.max'      => $nama . ' maksimal ' . round($batasKb / 1024) . ' MB.',
+        ]);
+
+        $setting = SiteSetting::firstOrCreate([]);
+
+        $pathBaru = $request->file('image')->store('settings', 'public');
+
+        if (! $pathBaru || ! Storage::disk('public')->exists($pathBaru)) {
+            return $this->kePengaturan()->withErrors(['image' => 'Gambar gagal disimpan di server. Cek izin folder storage/app/public.']);
+        }
+
+        // Hapus file lama setelah yang baru aman tersimpan
+        if ($setting->$field && Storage::disk('public')->exists($setting->$field)) {
+            Storage::disk('public')->delete($setting->$field);
+        }
+
+        // forceFill: tidak bergantung pada $fillable
+        $setting->forceFill([$field => $pathBaru])->save();
+
+        return $this->kePengaturan()->with('success', $nama . ' berhasil diupload (' . $pathBaru . ').');
+    }
+
+    /** Hapus satu gambar pengaturan */
+    public function deleteSettingImage(string $field)
+    {
+        abort_unless(array_key_exists($field, self::GAMBAR_PENGATURAN), 404);
+        [$nama] = self::GAMBAR_PENGATURAN[$field];
+
+        $setting = SiteSetting::firstOrCreate([]);
+
+        if ($setting->$field && Storage::disk('public')->exists($setting->$field)) {
+            Storage::disk('public')->delete($setting->$field);
+        }
+
+        $setting->forceFill([$field => null])->save();
+
+        return $this->kePengaturan()->with('success', $nama . ' berhasil dihapus.');
+    }
+
+    private function kePengaturan()
+    {
+        return redirect(route('admin.dashboard') . '#pengaturan');
     }
 
     public function verifyDonation(Donation $donation)

@@ -7,7 +7,9 @@ use App\Http\Controllers\FrontController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\HeroSlideController;
 
+Route::resource('hero-slides', HeroSlideController::class)->only(['store', 'update', 'destroy']);
 Route::get('/', [FrontController::class, 'index'])->name('home');
 Route::post('/donasi/simpan', [FrontController::class, 'storeDonation'])
     ->middleware('throttle:10,1') // dibatasi karena sekarang bisa upload bukti transfer
@@ -57,7 +59,18 @@ Route::middleware(['auth', 'superadmin'])
         Route::post('/programs', [SuperAdminController::class, 'storeProgram'])->name('programs.store');
         Route::put('/programs/{program}', [SuperAdminController::class, 'updateProgram'])->name('programs.update');
         Route::delete('/programs/{program}', [SuperAdminController::class, 'destroyProgram'])->name('programs.destroy');
+
+        // Pengaturan lembaga: teks (rekening, kontak, kalkulator)
         Route::post('/settings', [SuperAdminController::class, 'updateSetting'])->name('settings.update');
+
+        // Pengaturan lembaga: gambar (hero_image, logo_image, qr_image) dengan tombol Upload & Hapus sendiri
+        Route::post('/settings/image/{field}', [SuperAdminController::class, 'uploadSettingImage'])
+            ->whereIn('field', ['hero_image', 'logo_image', 'qr_image'])
+            ->name('settings.image.update');
+        Route::delete('/settings/image/{field}', [SuperAdminController::class, 'deleteSettingImage'])
+            ->whereIn('field', ['hero_image', 'logo_image', 'qr_image'])
+            ->name('settings.image.destroy');
+
         Route::patch('/donations/{donation}/verify', [SuperAdminController::class, 'verifyDonation'])->name('donations.verify');
         Route::patch('/donations/{donation}/reject', [SuperAdminController::class, 'rejectDonation'])->name('donations.reject');
 
@@ -65,6 +78,11 @@ Route::middleware(['auth', 'superadmin'])
         Route::post('/contents', [ContentController::class, 'store'])->name('contents.store');
         Route::put('/contents/{content}', [ContentController::class, 'update'])->name('contents.update');
         Route::delete('/contents/{content}', [ContentController::class, 'destroy'])->name('contents.destroy');
+
+                // Banner Hero: slide beranda
+        Route::post('/hero-slides', [HeroSlideController::class, 'store'])->name('hero-slides.store');
+        Route::put('/hero-slides/{heroSlide}', [HeroSlideController::class, 'update'])->name('hero-slides.update');
+        Route::delete('/hero-slides/{heroSlide}', [HeroSlideController::class, 'destroy'])->name('hero-slides.destroy');
 
         // FAQ: pertanyaan masuk dari pengunjung website, dijawab oleh super admin
         Route::post('/faq-questions/{faqQuestion}/answer', [FaqQuestionController::class, 'answer'])->name('faq-questions.answer');

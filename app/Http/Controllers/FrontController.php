@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use App\Models\HeroSlide;
 use App\Models\Program;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class FrontController extends Controller
 {
@@ -21,7 +23,10 @@ class FrontController extends Controller
             ->values();
         $setting = SiteSetting::first();
 
-        return view('front.home', compact('programs', 'setting'));
+        // Slide banner hero (kosong bila tabel belum dimigrasi, beranda memakai slide bawaan)
+        $heroSlides = Schema::hasTable('hero_slides') ? HeroSlide::tampil()->get() : collect();
+
+        return view('front.home', compact('programs', 'setting', 'heroSlides'));
     }
 
     public function storeDonation(Request $request)

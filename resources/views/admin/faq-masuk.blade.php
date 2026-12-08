@@ -12,14 +12,15 @@
 @endphp
 
 <style>
-.fqm-item{border:1.5px solid #c6d7cd;border-left:5px solid #ffc107;border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:12px;box-shadow:0 4px 12px rgba(15,23,19,.08)}
-.fqm-meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-bottom:10px;color:#4d6457;font-size:.88rem}
-.fqm-meta b{color:#0f1713}
-.fqm-meta a{color:#007a3d;font-weight:700}
+.fqm-item{border:1px solid #e4e9e6;border-left:4px solid #d4a72c;border-radius:12px;background:#fff;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,20,.05)}
+.fqm-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #edf0ee;color:#5c6b63;font-size:.84rem}
+.fqm-meta i{color:#8a978f;margin-right:3px}
+.fqm-meta b{color:#14231b}
+.fqm-meta a{color:#0b6b3a;font-weight:600}
 .fqm-aksi{display:flex;gap:8px;flex-wrap:wrap}
-.fqm-kosong{text-align:center;color:#75837b;padding:22px 10px}
-.fqm-kosong i{display:block;font-size:2rem;color:#9fbbab;margin-bottom:6px}
-.fqm-info{margin-top:4px;color:#5f7a6c;font-size:.88rem}
+.fqm-kosong{text-align:center;color:#8a978f;padding:26px 10px}
+.fqm-kosong i{display:block;font-size:2rem;color:#b6c6bc;margin-bottom:8px}
+.fqm-info{margin-top:6px;color:#5c6b63;font-size:.85rem}
 </style>
 
 <div class="card fqm">
@@ -61,12 +62,12 @@
                             <button class="btn m" type="submit" form="hapusq{{ $q->id }}"><i class="fas fa-trash"></i>Hapus</button>
                         </div>
                     </form>
-                    <form id="hapusq{{ $q->id }}" method="POST" action="{{ route('admin.faq-questions.destroy', $q->id) }}" onsubmit="return confirm('Hapus pertanyaan ini?')">@csrf @method('DELETE')</form>
+                    <form id="hapusq{{ $q->id }}" method="POST" action="{{ route('admin.faq-questions.destroy', $q->id) }}" data-konfirmasi="hapus" data-pesan="Hapus pertanyaan ini?">@csrf @method('DELETE')</form>
                 </div>
             @endforeach
         @endif
         @if($qSiap && $qSudah > 0)
-            <div class="fqm-info"><i class="fas fa-check-circle" style="color:#007a3d"></i> {{ $qSudah }} pertanyaan sudah dijawab dan ada di Daftar FAQ di bawah.</div>
+            <div class="fqm-info"><i class="fas fa-check-circle" style="color:#0b6b3a"></i> {{ $qSudah }} pertanyaan sudah dijawab dan ada di Daftar FAQ di bawah.</div>
         @endif
     </div>
 </div>

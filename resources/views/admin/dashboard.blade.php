@@ -15,156 +15,136 @@
 </noscript>
 <style>
 :root{
-    --hijau:#007a3d;--hijau2:#006331;--tua:#00462a;--muda:#e8f5ee;--kuning:#ffc107;--hitam:#0f1713;
-    --garis:#dde8e1;--garis2:#c6d7cd;--teks2:#4b5f55;
-    --sw:224px;
-    --bayang:0 3px 6px rgba(0,0,0,.10),0 10px 22px rgba(0,0,0,.14);
-    --radius:14px;
+    --hijau:#0b6b3a;--hijau2:#095a31;--tua:#0a2f22;--tua2:#0f4a35;--muda:#eaf4ee;
+    --emas:#d4a72c;--emas2:#bf9421;--kuning:#d4a72c;--hitam:#0b1a13;
+    --bg:#f4f6f5;--garis:#e4e9e6;--garis2:#d3dbd7;
+    --teks:#14231b;--teks2:#5c6b63;--teks3:#8a978f;
+    --merah:#b42318;
+    --sw:248px;
+    --bayang:0 1px 2px rgba(16,24,20,.05),0 4px 14px rgba(16,24,20,.05);
+    --bayang2:0 2px 4px rgba(16,24,20,.06),0 12px 28px rgba(16,24,20,.09);
+    --radius:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:13px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(180deg,#dde7e1 0%,#e7efe9 100%) fixed;min-height:100vh;color:#0a110d;line-height:1.55;font-weight:600;letter-spacing:.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html{font-size:14px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);min-height:100vh;color:var(--teks);line-height:1.55;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 .arab{font-family:'Amiri',serif}
-.pola{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23ffc107' stroke-opacity='.16'%3E%3Cpath d='M12 12h24v24H12z'/%3E%3Cpath d='M24 7l17 17-17 17L7 24z'/%3E%3C/g%3E%3C/svg%3E")}
-:focus-visible{outline:3px solid rgba(255,193,7,.9);outline-offset:2px}
+.pola{background-image:none}
+:focus-visible{outline:2px solid var(--hijau);outline-offset:2px}
 
 /* ===== SIDEBAR ===== */
-.side{position:fixed;top:0;bottom:0;left:0;width:224px;background-color:var(--hitam);color:#fff;overflow-y:auto;padding:14px;z-index:30;transition:left .25s ease,box-shadow .25s ease;border-right:1px solid rgba(255,193,7,.25)}
-.brand{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:10px;border:1px solid rgba(255,193,7,.35);border-radius:12px;margin-bottom:14px;text-align:center;background:rgba(255,255,255,.03)}
-.logo{width:100%;height:auto;background:transparent;display:block;padding:4px 6px}
-.logo img{width:100%;height:auto;display:block;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-.brand strong{letter-spacing:.08em}
-.brand small{display:block;color:var(--kuning)}
+.side{position:fixed;top:0;bottom:0;left:0;width:var(--sw);background:var(--tua);color:#fff;overflow-y:auto;padding:18px 14px 24px;z-index:30;transition:left .25s ease,box-shadow .25s ease;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.brand{display:flex;flex-direction:column;gap:10px;align-items:center;padding:6px 8px 18px;margin-bottom:14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.10)}
+.logo{width:100%;max-width:150px}
+.logo img{width:100%;height:auto;display:block;object-fit:contain;filter:brightness(0) invert(1)}
+.brand strong{display:block;letter-spacing:.14em;font-size:.95rem;font-weight:800}
+.brand small{display:block;color:var(--emas);font-weight:600;letter-spacing:.04em;margin-top:2px}
 
-.grup{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:6px;margin-bottom:12px}
-.grup h6{font-size:.72rem;letter-spacing:.12em;color:var(--kuning);padding:6px 8px 8px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px}
-.grup a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#eef4f0;border-bottom:1px solid rgba(255,193,7,.22);font-weight:700;transition:background .15s,color .15s,padding .15s}
-.grup a:last-child{border-bottom:1px solid rgba(255,193,7,.22)}
-.grup a i{width:18px;text-align:center;color:var(--kuning);opacity:.85}
-.grup a:hover{background:rgba(255,255,255,.09);color:#fff;padding-left:13px}
-.grup a.aktif{background:var(--hijau);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--kuning)}
-.grup a.aktif i{color:#fff;opacity:1}
-.side{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.grup{margin-bottom:18px}
+.grup h6{font-size:.68rem;letter-spacing:.14em;color:rgba(255,255,255,.45);font-weight:700;padding:0 12px 8px}
+.grup a{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;color:rgba(255,255,255,.78);font-weight:600;margin-bottom:2px;transition:background .15s,color .15s}
+.grup a i{width:18px;text-align:center;color:rgba(255,255,255,.5);font-size:.95rem;transition:color .15s}
+.grup a:hover{background:rgba(255,255,255,.07);color:#fff}
+.grup a:hover i{color:var(--emas)}
+.grup a.aktif{background:rgba(255,255,255,.11);color:#fff;font-weight:700}
+.grup a.aktif:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--emas)}
+.grup a.aktif i{color:var(--emas)}
 
 /* ===== TOPBAR ===== */
-.top{position:fixed;top:0;left:var(--sw);right:0;height:56px;background:linear-gradient(90deg,#181f1b 0%,#242e28 100%);color:#f3f7f4;border-bottom:3px solid var(--kuning);display:flex;align-items:center;gap:12px;padding:0 20px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:20;transition:left .25s ease}
-.top .judul{font-weight:800;font-size:1.15rem;color:#fff;line-height:1.2}
-.top .tgl{color:#d0dbd4;font-size:.82rem;font-weight:600}
+.top{position:fixed;top:0;left:var(--sw);right:0;height:64px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);color:var(--teks);border-bottom:1px solid var(--garis);display:flex;align-items:center;gap:14px;padding:0 24px;z-index:20;transition:left .25s ease}
+.top .judul{font-weight:800;font-size:1.1rem;color:var(--teks);line-height:1.25;letter-spacing:-.01em}
+.top .tgl{color:var(--teks2);font-size:.78rem;font-weight:500}
 .kanan{margin-left:auto;display:flex;align-items:center;gap:10px}
-.lonceng{position:relative;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,193,7,.35);color:#ffc107;display:flex;align-items:center;justify-content:center;transition:background .15s}
-.lonceng:hover{background:rgba(255,255,255,.18)}
-.lonceng b{position:absolute;top:-6px;right:-6px;background:#c62828;color:#fff;border-radius:9px;font-size:.68rem;padding:0 6px;min-width:18px;text-align:center;border:2px solid #1d2621}
-.user{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid rgba(255,255,255,.16);font-weight:700;color:#fff}
-.avatar{width:32px;height:32px;border-radius:50%;background:var(--hijau);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--kuning)}
+.lonceng{position:relative;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--garis2);color:var(--teks2);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.lonceng:hover{background:var(--muda);color:var(--hijau)}
+.lonceng b{position:absolute;top:-6px;right:-6px;background:var(--merah);color:#fff;border-radius:9px;font-size:.66rem;padding:0 5px;min-width:18px;text-align:center;border:2px solid #fff;line-height:1.35}
+.user{display:flex;align-items:center;gap:10px;padding-left:14px;margin-left:4px;border-left:1px solid var(--garis);font-weight:700;color:var(--teks)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--tua);color:var(--emas);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
 #toggle{display:inline-flex;padding:8px 12px;flex:none}
 body.side-tutup{--sw:0px}
-body.side-tutup .side{left:-240px}
+body.side-tutup .side{left:-270px}
 
 /* ===== MAIN ===== */
-.main{margin-left:var(--sw);padding:74px 18px 22px;max-width:1500px;transition:margin-left .25s ease}
-.hero{position:relative;background-color:var(--tua);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:16px;box-shadow:var(--bayang);border-bottom:4px solid var(--kuning)}
-.hero .arab{font-size:1.6rem;color:var(--kuning)}
-.hero h1{font-size:1.5rem;line-height:1.3;font-weight:800}
-.ayat{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)}
-.ayat .arab{color:#fff;font-size:1.3rem;direction:rtl;text-align:right}
+.main{margin-left:var(--sw);padding:88px 26px 32px;max-width:1560px;transition:margin-left .25s ease}
+.hero{position:relative;background:linear-gradient(135deg,var(--tua) 0%,var(--tua2) 100%);color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:20px;box-shadow:var(--bayang)}
+.hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:38%;border-radius:0 14px 14px 0;background:radial-gradient(circle at 80% 20%,rgba(212,167,44,.18),transparent 60%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .arab{font-size:1.45rem;color:var(--emas)}
+.hero h1{font-size:1.45rem;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.hero p,.hero>div:not(.arab):not(.ayat){color:rgba(255,255,255,.78)}
+.ayat{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.ayat .arab{color:#fff;font-size:1.2rem;direction:rtl;text-align:right}
+.ayat small{color:rgba(255,255,255,.6)}
 
-.grid{display:grid;gap:16px;margin-bottom:16px}
+.grid{display:grid;gap:18px;margin-bottom:18px}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g2{grid-template-columns:repeat(2,1fr);align-items:start}
 .g3{grid-template-columns:1.5fr 1fr 1fr;align-items:stretch}
 .grid>*{min-width:0}
 
 /* ===== CARD ===== */
-.card{
-    background:linear-gradient(160deg,#ffffff 0%,#f6faf7 72%,#e6efe9 100%);
-    border:1.5px solid #b4c8bc;
-    border-radius:var(--radius);
-    box-shadow:0 10px 24px rgba(15,23,19,.14),0 3px 8px rgba(15,23,19,.08),inset 0 1px 0 rgba(255,255,255,.95);
-    overflow:hidden;
-    margin-bottom:16px;
-    transition:transform .2s ease,box-shadow .2s ease;
-}
-.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,23,19,.20),0 4px 10px rgba(0,122,61,.12)}
+.card{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);box-shadow:var(--bayang);overflow:hidden;margin-bottom:18px}
 .grid>.card{margin-bottom:0}
-.card>h3{
-    font-size:1.05rem;
-    font-weight:800;
-    padding:13px 16px;
-    background:linear-gradient(90deg,#eaf3ed 0%,#ffffff 100%);
-    border-bottom:2px solid var(--garis2);
-    display:flex;
-    gap:10px;
-    align-items:center;
-    color:#00331e;
-}
-.card>h3:before{content:"";width:10px;height:10px;background:var(--kuning);border:1px solid #9a7000;transform:rotate(45deg);flex:none}
-.isi{padding:16px}
+.card>h3{font-size:.98rem;font-weight:700;padding:15px 20px;background:#fff;border-bottom:1px solid var(--garis);display:flex;gap:10px;align-items:center;color:var(--teks);letter-spacing:-.005em}
+.card>h3:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--emas);flex:none}
+.isi{padding:20px}
 
 /* ===== STAT ===== */
-.stat{
-    padding:16px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    background:linear-gradient(145deg,#ffffff 0%,#f1f7f3 65%,#dfece4 100%);
-    border:1.5px solid #adc2b6;
-    border-bottom:5px solid var(--hijau);
-}
-.stat div{font-size:.88rem;font-weight:700;color:#33473c;min-width:0}
-.stat b{display:block;font-size:1.7rem;font-weight:800;color:#0a110d;line-height:1.25;word-break:break-word}
-.stat i{font-size:1.4rem;width:48px;height:48px;flex:none;border-radius:50% 50% 12px 12px;background:var(--muda);color:var(--hijau);border:1px solid rgba(0,122,61,.22);display:flex;align-items:center;justify-content:center}
-.stat.k{border-bottom-color:var(--kuning)}
-.stat.k i{background:#fff3c9;color:#9a7000;border-color:rgba(255,193,7,.45)}
-.stat.h{background:linear-gradient(145deg,#070d0a 0%,#0f1f17 65%,#003b22 100%);color:#fff;border:1.5px solid rgba(255,193,7,.45);border-bottom:5px solid var(--kuning);box-shadow:0 12px 26px rgba(0,0,0,.34)}
-.stat.h div{color:#b9c9bf}
-.stat.h b{color:var(--kuning);font-size:1.3rem}
-.stat.h i{background:rgba(255,193,7,.14);color:var(--kuning);border-color:rgba(255,193,7,.45)}
+.stat{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:box-shadow .2s,transform .2s}
+.stat:hover{box-shadow:var(--bayang2);transform:translateY(-1px)}
+.stat div{font-size:.8rem;font-weight:600;color:var(--teks2);min-width:0}
+.stat b{display:block;font-size:1.65rem;font-weight:800;color:var(--teks);line-height:1.25;word-break:break-word;letter-spacing:-.02em;margin-top:2px}
+.stat i{font-size:1.15rem;width:44px;height:44px;flex:none;border-radius:11px;background:var(--muda);color:var(--hijau);display:flex;align-items:center;justify-content:center}
+.stat.k i{background:#fbf3dc;color:#9a7410}
+.stat.h{background:linear-gradient(135deg,var(--tua) 0%,var(--tua2) 100%);border-color:transparent;color:#fff}
+.stat.h div{color:rgba(255,255,255,.7)}
+.stat.h b{color:#fff;font-size:1.3rem}
+.stat.h i{background:rgba(212,167,44,.18);color:var(--emas)}
 
 /* ===== TABEL ===== */
 .tabel{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse}
-th{background:#09140f;color:var(--kuning);text-align:left;padding:12px 14px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--kuning);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid #d3dfd8;vertical-align:middle;font-variant-numeric:tabular-nums;font-weight:600;color:#0a110d}
-tbody tr:nth-child(even) td,table>tr:nth-child(even) td{background:#f7fbf8}
-tr:hover td{background:#eaf5ee!important}
-.kosong{text-align:center;color:#75837b;padding:28px}
+th{background:#f7f9f8;color:var(--teks2);text-align:left;padding:11px 16px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--garis);white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px solid #edf0ee;vertical-align:middle;font-variant-numeric:tabular-nums;font-weight:500;color:var(--teks)}
+tr:last-child>td{border-bottom:0}
+tr:hover>td{background:#fafcfb}
+.kosong{text-align:center;color:var(--teks3);padding:32px}
 
 /* ===== FORM ===== */
-label{display:block;font-weight:800;margin-bottom:5px;font-size:.9rem;color:#00331e}
-input,select,textarea{width:100%;font:inherit;font-weight:600;padding:9px 12px;border:1.5px solid #b0c5b9;border-radius:9px;background:#fcfefd;margin-bottom:12px;color:var(--hitam);transition:border-color .15s,box-shadow .15s}
-input::placeholder,textarea::placeholder{color:#6b7d73;font-weight:500}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);box-shadow:0 0 0 4px rgba(0,122,61,.15)}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.84rem;color:var(--teks)}
+input,select,textarea{width:100%;font:inherit;font-weight:500;padding:10px 13px;border:1px solid var(--garis2);border-radius:9px;background:#fff;margin-bottom:14px;color:var(--teks);transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--teks3);font-weight:400}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);box-shadow:0 0 0 3px rgba(11,107,58,.12)}
 textarea{resize:vertical}
 
 /* ===== TOMBOL ===== */
-.btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;font:inherit;font-weight:800;border:0;border-radius:9px;padding:9px 16px;min-height:38px;cursor:pointer;background:var(--hijau);color:#fff;box-shadow:0 3px 8px rgba(0,122,61,.22);transition:transform .15s ease,background .15s ease,box-shadow .15s ease;text-align:center;line-height:1.2}
-.btn:hover{background:var(--hijau2);transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,122,61,.30)}
-.btn:active{transform:translateY(0)}
-.btn.k{background:var(--kuning);color:var(--hitam);box-shadow:0 3px 8px rgba(255,193,7,.28)}
-.btn.k:hover{background:#eab000}
-.btn.h{background:var(--hitam);color:#fff;box-shadow:0 3px 8px rgba(15,23,19,.24)}
-.btn.h:hover{background:#1d2a23}
-.btn.m{background:#b91c1c;color:#fff;box-shadow:0 3px 8px rgba(185,28,28,.25)}
-.btn.m:hover{background:#991b1b}
+.btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:.86rem;border:1px solid transparent;border-radius:9px;padding:9px 16px;min-height:38px;cursor:pointer;background:var(--hijau);color:#fff;transition:background .15s,box-shadow .15s,transform .15s;text-align:center;line-height:1.2}
+.btn:hover{background:var(--hijau2);box-shadow:0 4px 12px rgba(11,107,58,.22)}
+.btn:active{transform:translateY(1px)}
+.btn.k{background:var(--emas);color:#1c1503}
+.btn.k:hover{background:var(--emas2);box-shadow:0 4px 12px rgba(212,167,44,.3)}
+.btn.h{background:#fff;color:var(--teks);border-color:var(--garis2)}
+.btn.h:hover{background:#f3f6f4;box-shadow:none}
+.btn.m{background:#fff;color:var(--merah);border-color:#efc4bf}
+.btn.m:hover{background:var(--merah);color:#fff;border-color:var(--merah);box-shadow:0 4px 12px rgba(180,35,24,.22)}
 form.satu{display:inline}
 
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:6px;font-size:.74rem;font-weight:800;letter-spacing:.03em;background:#007a3d;color:#fff;border:1px solid #005d2e;white-space:nowrap}
-.pill.k{background:#d97706;color:#fff;border-color:#b45309}
-.pill.m{background:#b91c1c;color:#fff;border-color:#991b1b}
-.bar{height:7px;background:var(--muda);border-radius:6px;margin:6px 0;overflow:hidden;border:1px solid #cfe0d5}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#0a9a50,var(--hijau));border-radius:6px}
-.thumb{width:64px;height:48px;object-fit:cover;border-radius:7px;border:1px solid var(--garis2)}
-details summary{cursor:pointer;color:var(--hijau);font-weight:700;margin:6px 0}
-details form{margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:#e3f3ea;color:#0a5a30;border:1px solid #bfe0cd;white-space:nowrap}
+.pill.k{background:#fbf3dc;color:#8a6508;border-color:#ecd99a}
+.pill.m{background:#fdecea;color:#a1241a;border-color:#f3c6c1}
+.bar{height:6px;background:#e7eeea;border-radius:6px;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hijau);border-radius:6px}
+.thumb{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--garis)}
+details summary{cursor:pointer;color:var(--hijau);font-weight:600;margin:8px 0 4px}
+details form{margin-top:10px}
 
 /* ===== ALERT ===== */
-.alert{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;margin-bottom:16px;background:#e6f6ec;border:1.5px solid #15803d;border-left:5px solid #15803d;color:#064e3b;font-weight:800;box-shadow:0 8px 20px rgba(15,23,19,.14);transition:opacity .35s ease,transform .35s ease}
-.alert:before{content:"\f058";font-family:"Font Awesome 5 Free";font-weight:900;color:#15803d;font-size:1.1rem;flex:none}
-.alert.m{background:#fef2f2;border-color:#b91c1c;border-left:5px solid #b91c1c;color:#7f1d1d}
-.alert.m:before{content:"\f06a";color:#b91c1c}
+.alert{display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:10px;margin-bottom:18px;background:#ecf8f1;border:1px solid #b7e0c7;border-left:4px solid #1b8a4f;color:#0b4a2a;font-weight:600;box-shadow:var(--bayang);transition:opacity .35s ease,transform .35s ease}
+.alert:before{content:"\f058";font-family:"Font Awesome 5 Free";font-weight:900;color:#1b8a4f;font-size:1.05rem;flex:none}
+.alert.m{background:#fdf0ee;border-color:#f1c2bc;border-left:4px solid var(--merah);color:#7a1a12}
+.alert.m:before{content:"\f06a";color:var(--merah)}
 .alert.sembunyi{opacity:0;transform:translateY(-6px)}
 
 .hal{display:none}
@@ -172,118 +152,117 @@ details form{margin-top:8px}
 @keyframes masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ===== BERANDA ===== */
-.grafik{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:6px;border-bottom:2px solid var(--garis2)}
+.grafik{display:flex;align-items:flex-end;gap:12px;height:200px;padding-top:6px;border-bottom:1px solid var(--garis2)}
 .kolom{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}
-.kolom small{font-size:.72rem;white-space:nowrap}
-.batang{width:70%;max-width:40px;border-radius:7px 7px 0 0;background:linear-gradient(#0a9a50,var(--tua));box-shadow:0 4px 8px rgba(0,0,0,.18)}
-.jam{background:var(--hitam);color:#fff;text-align:center;border-radius:12px;padding:10px;margin-bottom:12px;border-bottom:4px solid var(--kuning)}
-.jam b{display:block;font-size:2rem;color:var(--kuning);font-variant-numeric:tabular-nums;line-height:1.2}
-.kalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
+.kolom small{font-size:.7rem;white-space:nowrap;color:var(--teks2)}
+.batang{width:62%;max-width:38px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#1b8a4f,var(--tua2))}
+.jam{background:var(--tua);color:#fff;text-align:center;border-radius:12px;padding:12px;margin-bottom:14px}
+.jam b{display:block;font-size:1.9rem;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:.02em}
+.jam small{color:var(--emas);font-weight:700;letter-spacing:.1em}
+.kalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}
 .kalhead .btn{padding:2px 12px;min-height:30px}
 .kal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
-.kal span{padding:4px 0;border-radius:6px;font-size:.85rem}
-.kal .h{font-weight:800;color:var(--hijau)}
-.kal .jumat{background:var(--muda)}
-.kal .ini{background:var(--kuning);color:var(--hitam);font-weight:800}
-.donat{width:140px;height:140px;border-radius:50%;margin:6px auto 16px;display:flex;align-items:center;justify-content:center}
-.donat div{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kal span{padding:5px 0;border-radius:7px;font-size:.82rem}
+.kal .h{font-weight:700;color:var(--teks3);font-size:.72rem;background:none;border:0;min-height:0}
+.kal .jumat{background:var(--muda);color:var(--hijau);font-weight:700}
+.kal .ini{background:var(--tua);color:#fff;font-weight:800}
+.donat{width:140px;height:140px;border-radius:50%;margin:6px auto 18px;display:flex;align-items:center;justify-content:center}
+.donat div{width:98px;height:98px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .donat b{font-size:1.4rem;line-height:1.2}
-.legenda{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--garis)}
+.donat small{color:var(--teks2)}
+.legenda{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--garis)}
 
 /* ===== DATA DONATUR ===== */
-.toolbar{display:flex;gap:10px;align-items:center;padding:14px 16px;background:#f3f8f5;border-bottom:1px solid var(--garis2)}
+.toolbar{display:flex;gap:10px;align-items:center;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
 .toolbar .ig{flex:1;margin:0}
 #cari{margin:0}
 #tdonatur{min-width:640px}
-#tdonatur td strong{color:var(--hitam)}
-#tdonatur td a:not(.btn){color:#006331;font-weight:800;display:inline-flex;gap:5px;align-items:center}
+#tdonatur td strong{color:var(--teks);font-weight:700}
+#tdonatur td a:not(.btn){color:var(--hijau);font-weight:600;display:inline-flex;gap:5px;align-items:center;font-size:.86rem}
 #tdonatur td a:not(.btn):hover{text-decoration:underline}
 #tdonatur td a:not(.btn):before{content:"\f232";font-family:"Font Awesome 5 Brands";font-weight:400;color:#25d366}
-#tdonatur td .nom{display:inline-block;margin-top:2px;color:var(--tua);font-size:1.02rem}
+#tdonatur td .nom{display:inline-block;margin-top:2px;color:var(--tua);font-size:1rem}
 #tdonatur th:nth-child(1){width:28%}#tdonatur th:nth-child(2){width:24%}#tdonatur th:nth-child(3){width:18%}#tdonatur th:last-child{width:30%}
 #tdonatur th:last-child,#tdonatur td:last-child{text-align:left;white-space:nowrap}
 
 /* ===== PENGATURAN ===== */
 input[type=file]{padding:7px;background:#fff;cursor:pointer}
-input[type=file]::file-selector-button{font:inherit;font-weight:700;border:0;border-radius:7px;padding:6px 12px;margin-right:10px;background:var(--hijau);color:#fff;cursor:pointer}
-input[type=file]::file-selector-button:hover{background:var(--tua)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:7px;padding:6px 12px;margin-right:10px;background:var(--tua);color:#fff;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--hijau)}
 .set-hero{display:flex;align-items:center;gap:16px}
-.set-hero .ikon{width:56px;height:56px;border-radius:50% 50% 14px 14px;background:rgba(255,193,7,.16);border:1.5px solid rgba(255,193,7,.6);color:var(--kuning);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
-.set-hero p{color:#cfe3d8}
+.set-hero .ikon{width:52px;height:52px;border-radius:12px;background:rgba(212,167,44,.16);border:1px solid rgba(212,167,44,.45);color:var(--emas);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
+.set-hero p{color:rgba(255,255,255,.78)}
 .g3e{grid-template-columns:repeat(3,1fr);align-items:stretch}
 .drop{display:block;cursor:pointer;margin:0}
-.pv{height:160px;border-radius:12px;border:2px dashed #9fbbab;background:
-    linear-gradient(135deg,#f4faf6 25%,transparent 25%) -8px 0/16px 16px,
-    linear-gradient(225deg,#f4faf6 25%,transparent 25%) -8px 0/16px 16px,
-    linear-gradient(315deg,#f4faf6 25%,transparent 25%) 0 0/16px 16px,
-    linear-gradient(45deg,#f4faf6 25%,#e9f2ec 25%) 0 0/16px 16px;
-    display:flex;align-items:center;justify-content:center;overflow:hidden;transition:.2s}
-.drop:hover .pv{border-color:var(--hijau);box-shadow:0 0 0 4px rgba(0,122,61,.12)}
+.pv{height:160px;border-radius:12px;border:1.5px dashed #b6c6bc;background:#f6f9f7;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:.2s}
+.drop:hover .pv{border-color:var(--hijau);background:#f0f7f3}
 .pv img{max-width:92%;max-height:92%;object-fit:contain;display:block}
 .pv.cover img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
 .pv [hidden]{display:none!important}
-.pv .kosongpv{text-align:center;color:#6f877a}
-.pv .kosongpv i{display:block;font-size:2rem;margin-bottom:4px;color:#9fbbab}
-.pilih{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--hitam);color:var(--kuning);font-weight:700;border-bottom:3px solid var(--kuning);transition:background .15s}
-.drop:hover .pilih{background:var(--tua)}
-.nama{display:block;margin-top:8px;color:#3f5a4b;text-align:center;word-break:break-all;font-weight:600}
-.ig{position:relative;margin-bottom:12px}
-.ig>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--hijau);width:16px;text-align:center;pointer-events:none}
-.ig input,.ig textarea{margin:0;padding-left:36px}
-.ig.ta>i{top:17px;transform:none}
-.bank{display:inline-block;padding:1px 9px;border-radius:6px;background:var(--hitam);color:var(--kuning);font-size:.72rem;letter-spacing:.06em;margin-left:6px;vertical-align:middle}
-.savebar{position:sticky;bottom:12px;z-index:5;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:14px;background:linear-gradient(145deg,#070d0a 0%,#0f1f17 65%,#003b22 100%);color:#d3ddd7;border:1.5px solid rgba(255,193,7,.45);border-bottom:4px solid var(--kuning);box-shadow:0 12px 26px rgba(0,0,0,.34)}
+.pv .kosongpv{text-align:center;color:var(--teks3)}
+.pv .kosongpv i{display:block;font-size:1.8rem;margin-bottom:6px;color:#b6c6bc}
+.pilih{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--tua);color:#fff;font-weight:600;transition:background .15s}
+.pilih i{color:var(--emas)}
+.drop:hover .pilih{background:var(--hijau)}
+.nama{display:block;margin-top:8px;color:var(--teks2);text-align:center;word-break:break-all;font-weight:500;font-size:.8rem}
+.ig{position:relative;margin-bottom:14px}
+.ig>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--teks3);width:16px;text-align:center;pointer-events:none}
+.ig input,.ig textarea{margin:0;padding-left:38px}
+.ig.ta>i{top:18px;transform:none}
+.bank{display:inline-block;padding:1px 9px;border-radius:6px;background:var(--tua);color:var(--emas);font-size:.7rem;letter-spacing:.08em;margin-left:6px;vertical-align:middle;font-weight:700}
+.savebar{position:sticky;bottom:14px;z-index:5;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:12px;background:#fff;color:var(--teks2);border:1px solid var(--garis2);box-shadow:var(--bayang2)}
 .savebar .btn{padding:10px 20px}
+.petunjuk{margin:-4px 0 14px;padding:11px 14px;border-radius:9px;background:#fbf6e6;border:1px solid #efe0ac;color:#6b5409;font-size:.84rem;line-height:1.6}
 
 /* ===== FAQ ===== */
 .gfaq{grid-template-columns:1fr 1.7fr;align-items:start}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip,.kchip{font:inherit;font-weight:700;padding:5px 13px;border-radius:20px;border:1px solid #b4c8bc;background:#fff;color:var(--tua);cursor:pointer;transition:.15s}
-.chip:hover,.chip.aktif,.kchip:hover,.kchip.aktif{background:var(--hijau);border-color:var(--hijau);color:#fff}
-.kchip{padding:4px 12px;font-size:.86rem}
-.kchip.aktif{box-shadow:0 0 0 3px rgba(0,122,61,.18)}
-.kat-pilih{margin:-2px 0 12px}
-.faq-item{border:1.5px solid var(--garis2);border-left:4px solid var(--kuning);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden;transition:.2s}
-.faq-item:hover{box-shadow:0 6px 14px rgba(15,23,19,.12)}
-.faq-item[open]{border-left-color:var(--hijau);box-shadow:0 8px 18px rgba(0,122,61,.15)}
-.faq-item>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px;margin:0;color:var(--hitam);font-weight:700;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip,.kchip{font:inherit;font-weight:600;font-size:.82rem;padding:5px 13px;border-radius:999px;border:1px solid var(--garis2);background:#fff;color:var(--teks2);cursor:pointer;transition:.15s}
+.chip:hover,.kchip:hover{border-color:var(--hijau);color:var(--hijau)}
+.chip.aktif,.kchip.aktif{background:var(--tua);border-color:var(--tua);color:#fff}
+.kchip{padding:4px 12px}
+.kat-pilih{margin:-4px 0 14px}
+.faq-item{border:1px solid var(--garis);border-radius:11px;background:#fff;margin-bottom:10px;overflow:hidden;transition:.2s}
+.faq-item:hover{border-color:var(--garis2);box-shadow:var(--bayang)}
+.faq-item[open]{border-color:#b9d6c5;box-shadow:var(--bayang)}
+.faq-item>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;margin:0;color:var(--teks);font-weight:600;cursor:pointer}
 .faq-item>summary::-webkit-details-marker{display:none}
-.faq-item .no{width:28px;height:28px;border-radius:8px;background:var(--hitam);color:var(--kuning);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:none}
+.faq-item .no{width:28px;height:28px;border-radius:8px;background:var(--muda);color:var(--hijau);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex:none}
 .faq-item .q{flex:1;min-width:0}
-.faq-item>summary>i{color:var(--hijau);transition:transform .2s}
+.faq-item>summary>i{color:var(--teks3);transition:transform .2s}
 .faq-item[open]>summary>i{transform:rotate(180deg)}
-.faq-item .jawab{padding:14px 16px 16px 52px;color:#33443b;border-top:1px dashed var(--garis2);background:linear-gradient(180deg,#fbfdfc,#f1f7f3)}
-.faq-item .aksi{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.faq-item .jawab{padding:14px 18px 18px 54px;color:var(--teks2);border-top:1px solid var(--garis);background:#fafcfb}
+.faq-item .aksi{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
 .faq-item .ubah{flex:1;min-width:220px}
-.faq-item .ubah summary{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border-radius:8px;background:var(--hitam);color:var(--kuning);margin:0}
-.faq-item .ubah form{margin-top:10px}
-.faq-kosong{text-align:center;color:#75837b;padding:28px 10px}
-.faq-kosong i{display:block;font-size:2.2rem;color:#9fbbab;margin-bottom:6px}
+.faq-item .ubah summary{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border-radius:8px;background:#fff;border:1px solid var(--garis2);color:var(--teks);margin:0;font-weight:600}
+.faq-item .ubah form{margin-top:12px}
+.faq-kosong{text-align:center;color:var(--teks3);padding:32px 10px}
+.faq-kosong i{display:block;font-size:2rem;color:#b6c6bc;margin-bottom:8px}
 
 .aksi-d{display:inline-flex;gap:8px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
-.aksi-d .btn{padding:7px 12px;min-height:34px;font-size:.85rem}
-.btn.wa{background:#128c4a}
-.btn.wa:hover{background:#0b6e3a}
-.sudah{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:var(--muda);border:1px solid #9fcdb2;color:#005d2e;font-weight:800;font-size:.82rem;white-space:nowrap}
-.sudah.tolak{background:#fef2f2;border-color:#e6a5a5;color:#991b1b}
-small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-space:normal;max-width:240px}
+.aksi-d .btn{padding:7px 12px;min-height:34px;font-size:.82rem}
+.btn.wa{background:#fff;color:#0f7a43;border-color:#b9dfc9}
+.btn.wa:hover{background:#0f7a43;color:#fff;border-color:#0f7a43}
+.sudah{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:var(--muda);border:1px solid #bfe0cd;color:#0a5a30;font-weight:700;font-size:.8rem;white-space:nowrap}
+.sudah.tolak{background:#fdecea;border-color:#f3c6c1;color:#a1241a}
+small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-space:normal;max-width:240px}
 
 /* ===== DIALOG KONFIRMASI ===== */
-.dlg-back{position:fixed;inset:0;z-index:100;background:rgba(7,13,10,.62);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease}
+.dlg-back{position:fixed;inset:0;z-index:100;background:rgba(10,24,17,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease}
 .dlg-back[hidden]{display:none}
-.dlg{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:16px;border-top:5px solid var(--hijau);box-shadow:0 24px 60px rgba(0,0,0,.4);padding:22px;text-align:center;animation:dlgNaik .2s ease}
-.dlg.bahaya{border-top-color:#b91c1c}
-.dlg-ikon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--muda);color:var(--hijau);border:2px solid #9fcdb2}
-.dlg.bahaya .dlg-ikon{background:#fef2f2;color:#b91c1c;border-color:#e6a5a5}
-.dlg h4{font-size:1.15rem;font-weight:800;color:#00331e;margin-bottom:6px}
-.dlg p{color:#33473c;margin-bottom:12px}
-.dlg-info{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;margin-bottom:12px;border-radius:10px;background:#f3f8f5;border:1px solid var(--garis2);text-align:left}
-.dlg-info small{display:block;color:var(--teks2);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
-.dlg-info b{display:block;color:#0a110d}
+.dlg{width:100%;max-width:430px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:26px;text-align:center;animation:dlgNaik .2s ease}
+.dlg-ikon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:var(--muda);color:var(--hijau)}
+.dlg.bahaya .dlg-ikon{background:#fdecea;color:var(--merah)}
+.dlg h4{font-size:1.1rem;font-weight:800;color:var(--teks);margin-bottom:6px}
+.dlg p{color:var(--teks2);margin-bottom:14px}
+.dlg-info{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:#f6f9f7;border:1px solid var(--garis);text-align:left}
+.dlg-info small{display:block;color:var(--teks2);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.dlg-info b{display:block;color:var(--teks)}
 .dlg textarea{margin-bottom:4px}
-.dlg-hit{display:block;text-align:right;color:var(--teks2);font-size:.78rem;margin-bottom:10px}
-.dlg-aksi{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.dlg-hit{display:block;text-align:right;color:var(--teks2);font-size:.76rem;margin-bottom:10px}
+.dlg-aksi{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .dlg-aksi .btn{min-width:120px}
+.dlg-aksi .btn.m{background:var(--merah);color:#fff;border-color:var(--merah)}
 @keyframes dlgFade{from{opacity:0}to{opacity:1}}
 @keyframes dlgNaik{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:420px){.dlg-aksi{flex-direction:column-reverse}.dlg-aksi .btn{width:100%}}
@@ -299,36 +278,34 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     .savebar{flex-direction:column;align-items:stretch;text-align:center}
 }
 @media(max-width:760px){
-    html{font-size:13px}
-    .side{left:-240px;box-shadow:none}
-    .side.buka,body.side-tutup .side.buka{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
-    body.side-tutup .side{left:-240px}
-    .top{left:0;padding:0 12px;gap:8px}
-    .main{margin-left:0;padding:74px 12px 20px}
-    .g4{grid-template-columns:1fr 1fr;gap:10px}
-    .stat{padding:12px;flex-direction:column-reverse;align-items:flex-start}
+    .side{left:-270px;box-shadow:none}
+    .side.buka,body.side-tutup .side.buka{left:0;box-shadow:0 0 0 100vmax rgba(10,24,17,.5)}
+    body.side-tutup .side{left:-270px}
+    .top{left:0;padding:0 14px;gap:8px}
+    .main{margin-left:0;padding:82px 14px 24px}
+    .g4{grid-template-columns:1fr 1fr;gap:12px}
+    .stat{padding:14px;flex-direction:column-reverse;align-items:flex-start}
     .stat b{font-size:1.2rem}
     .stat.h b{font-size:1.05rem}
     .kanan{gap:6px}
     .kanan .teks{display:none}
     .kanan .btn{padding:8px 11px}
     .user{padding-left:8px}
-    .hero{padding:16px}
+    .hero{padding:18px}
     .hero h1{font-size:1.2rem}
-    .hero .arab{font-size:1.35rem}
-    .set-hero .ikon{width:46px;height:46px;font-size:1.2rem}
+    .set-hero .ikon{width:44px;height:44px;font-size:1.15rem}
     .toolbar{padding:12px}
-    .faq-item .jawab{padding:12px}
+    .faq-item .jawab{padding:14px}
 
     /* tabel donatur menjadi kartu */
     #tdonatur{min-width:0}
     #tdonatur thead{display:none}
     #tdonatur,#tdonatur tbody{display:block}
-    #tdonatur tbody tr{display:block;margin:12px;border:1.5px solid var(--garis2);border-left:5px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:0 4px 10px rgba(15,23,19,.08);overflow:hidden}
-    #tdonatur tbody tr:hover td{background:transparent!important}
-    #tdonatur td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 14px;border-bottom:1px dashed var(--garis2);background:transparent!important;text-align:right!important;white-space:normal!important}
-    #tdonatur td:last-child{border-bottom:0;background:#f3f8f5!important}
-    #tdonatur td:before{content:attr(data-label);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none;padding-top:2px}
+    #tdonatur tbody tr{display:block;margin:12px;border:1px solid var(--garis);border-left:4px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:var(--bayang);overflow:hidden}
+    #tdonatur tbody tr:hover td{background:transparent}
+    #tdonatur td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border-bottom:1px dashed var(--garis);background:transparent;text-align:right!important;white-space:normal!important}
+    #tdonatur td:last-child{border-bottom:0;background:#f6f9f7}
+    #tdonatur td:before{content:attr(data-label);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none;padding-top:2px}
     #tdonatur td.kosong{display:block;text-align:center!important}
     #tdonatur td.kosong:before{content:none}
 }
@@ -336,8 +313,8 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     .g4{grid-template-columns:1fr}
     .top .judul{font-size:1rem}
     .grafik{gap:5px}
-    .kolom small{font-size:.62rem}
-    .jam b{font-size:1.7rem}
+    .kolom small{font-size:.6rem}
+    .jam b{font-size:1.6rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
@@ -347,17 +324,44 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     body{background:#fff}
     .card{box-shadow:none;break-inside:avoid}
 }
+
+/* ===== SIDEBAR BERKOTAK + BANNER BERPOLA (sengaja paling bawah) ===== */
+:root{--pola-admin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23d4a72c' stroke-opacity='.18'%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Cpath d='M40 12l28 28-28 28-28-28z'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Sidebar */
+.side{background:#07160e var(--pola-admin)!important;padding:16px 14px 24px!important}
+.brand{border:1px solid rgba(212,167,44,.5)!important;border-radius:14px!important;background:rgba(0,0,0,.38)!important;padding:18px 10px 16px!important;margin-bottom:14px!important}
+.brand strong{color:#fff!important}
+.brand small{color:#d4a72c!important;font-weight:700!important}
+
+.grup{border:1px solid rgba(255,255,255,.12)!important;border-radius:14px!important;background:rgba(0,0,0,.36)!important;padding:12px 10px 8px!important;margin-bottom:14px!important}
+.grup h6{color:#d4a72c!important;font-weight:800!important;letter-spacing:.12em!important;padding:0 8px 9px!important;margin-bottom:8px!important;border-bottom:1px solid rgba(212,167,44,.3)!important}
+.grup a{color:#fff!important;font-weight:700!important;border-radius:9px!important;padding:10px 12px!important}
+.grup a i{color:#d4a72c!important}
+.grup a:hover{background:rgba(255,255,255,.09)!important}
+.grup a.aktif{background:#0b7a3e!important;color:#fff!important}
+.grup a.aktif:before{left:0!important;top:0!important;bottom:0!important;width:4px!important;border-radius:9px 0 0 9px!important;background:#d4a72c!important}
+.grup a.aktif i{color:#fff!important}
+
+/* Banner "Assalamu'alaikum" */
+.hero{overflow:hidden!important;background:linear-gradient(135deg,#0c4429 0%,#0f5233 100%)!important;border-radius:20px!important;border-bottom:6px solid #f2b705!important;padding:24px 28px 22px!important}
+.hero:before{content:""!important;position:absolute!important;inset:0!important;background:var(--pola-admin)!important;pointer-events:none!important;z-index:0!important}
+.hero:after{display:none!important}
+.hero>*{position:relative;z-index:1}
+.hero .arab{color:#f2b705!important}
+.hero h1{color:#fff!important}
+.ayat{border-top:1px solid rgba(255,255,255,.25)!important}
 </style>
 </head>
 <body>
 @php
+    // Menu 'testimoni' dihapus: bagian Testimoni di beranda publik sekarang diambil dari FAQ
     $jenis = [
-        'profil'    => ['Profil, Visi & Misi', 'fa-mosque', 'Judul (mis. Visi)', 'Keterangan singkat'],
+        'profil'    => ['Profil, Visi & Misi', 'fa-mosque', 'Judul (mis. Visi atau Misi)', 'Keterangan singkat'],
         'struktur'  => ['Bagan Struktur', 'fa-sitemap', 'Judul Bagan (mis. Struktur 2026-2031)', 'Keterangan / periode'],
         'pengurus'  => ['Struktur Pengurus', 'fa-user-tie', 'Nama Pengurus', 'Jabatan'],
         'berita'    => ['Berita & Kegiatan', 'fa-newspaper', 'Judul Berita', 'Tanggal / Lokasi'],
         'galeri'    => ['Galeri Dokumentasi', 'fa-images', 'Judul Foto', 'Tanggal / Lokasi'],
-        'testimoni' => ['Testimoni', 'fa-comment-dots', 'Nama', 'Asal / Peran'],
         'faq'       => ['FAQ', 'fa-question-circle', 'Pertanyaan', 'Kategori'],
     ];
     $siap = \Illuminate\Support\Facades\Schema::hasTable('contents') && \Illuminate\Support\Facades\Route::has('admin.contents.store');
@@ -365,7 +369,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     $nama = auth()->user()->name ?? 'Admin';
 @endphp
 
-<aside class="side pola" id="side">
+<aside class="side" id="side">
     <div class="brand">
         <div class="logo"><img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU"></div>
         <div><strong>LAZISNU</strong><small>PCNU Magetan</small></div>
@@ -376,6 +380,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
         <a href="#donatur"><i class="fas fa-hand-holding-heart"></i>Data Donatur</a>
         <a href="#program"><i class="fas fa-seedling"></i>Program Donasi</a>
         <a href="#laporan"><i class="fas fa-chart-pie"></i>Laporan</a>
+                <a href="#hero"><i class="fas fa-images"></i>Banner Hero</a>
     </div>
     <div class="grup">
         <h6>COMPANY PROFILE</h6>
@@ -395,7 +400,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     <div class="kanan">
         <a href="#donatur" class="lonceng" title="Menunggu verifikasi"><i class="fas fa-bell"></i>@if($stats['pending_count'] > 0)<b>{{ $stats['pending_count'] }}</b>@endif</a>
         <a href="{{ route('home') }}" target="_blank" class="btn k"><i class="fas fa-globe"></i><span class="teks">Lihat Website</span></a>
-        <form method="POST" action="{{ route('admin.logout') }}" class="satu">@csrf<button class="btn h"><i class="fas fa-sign-out-alt"></i><span class="teks">Logout</span></button></form>
+        <form method="POST" action="{{ route('admin.logout') }}" class="satu" data-konfirmasi="logout">@csrf<button type="submit" class="btn h"><i class="fas fa-sign-out-alt"></i><span class="teks">Logout</span></button></form>
         <div class="user"><div class="avatar">{{ strtoupper(substr($nama, 0, 1)) }}</div><span>{{ $nama }}</span></div>
     </div>
 </header>
@@ -405,7 +410,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     @if($errors->any())<div class="alert m" id="flashAlert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
 
     <section class="hal" id="beranda" data-judul="Beranda">
-        <div class="hero pola">
+        <div class="hero">
             <div class="arab">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
             <h1>Assalamu'alaikum, {{ $nama }}</h1>
             <div>Selamat berkhidmat mengelola amanah umat di NU Care - LAZISNU Kabupaten Magetan.</div>
@@ -433,7 +438,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
             $pOk = $semua > 0 ? round($ok / $semua * 100, 2) : 0;
             $pPend = $semua > 0 ? round($stats['pending_count'] / $semua * 100, 2) : 0;
             $pAkhir = $pOk + $pPend;
-            $warna = $semua > 0 ? "conic-gradient(#007a3d 0 {$pOk}%, #ffc107 {$pOk}% {$pAkhir}%, #b91c1c {$pAkhir}% 100%)" : '#e3ece6';
+            $warna = $semua > 0 ? "conic-gradient(#0b6b3a 0 {$pOk}%, #d4a72c {$pOk}% {$pAkhir}%, #b42318 {$pAkhir}% 100%)" : '#e3ece6';
         @endphp
         <div class="grid g3">
             <div class="card"><h3>Grafik Donasi Terverifikasi (6 Bulan)</h3><div class="isi">
@@ -472,7 +477,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
                 <a href="#program" class="btn">Tambah Program</a>
                 <a href="#berita" class="btn k">Tulis Berita</a>
                 <a href="#galeri" class="btn h">Unggah Foto</a>
-                <a href="#pengaturan" class="btn">Atur Rekening & QR</a>
+                <a href="#pengaturan" class="btn h">Atur Rekening & QR</a>
             </div></div>
         </div>
     </section>
@@ -522,7 +527,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
                     <label>Indikator Manfaat</label><input name="indicator" required>
                     <label>Deskripsi</label><textarea name="description" rows="3" required></textarea>
                     <label>Target (Rp)</label><input type="number" name="target_amount" value="50000000" required>
-                    <p style="margin:0 0 12px;color:#4b5f55">Jumlah terkumpul dihitung otomatis dari donasi yang sudah diverifikasi.</p>
+                    <p style="margin:-6px 0 14px;color:var(--teks2);font-size:.84rem">Jumlah terkumpul dihitung otomatis dari donasi yang sudah diverifikasi.</p>
                     <label>Gambar</label><input type="file" name="image" accept="image/*">
                     <button class="btn">Simpan Program</button>
                 </form>
@@ -574,7 +579,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
             $kats = $faqs->pluck('subtitle')->filter()->unique()->values();
             $katSaran = collect(['Zakat', 'Infak & Sedekah', 'Wakaf', 'Donasi', 'Umum'])->merge($kats)->unique()->values();
         @endphp
-        <div class="hero pola set-hero">
+        <div class="hero set-hero">
             <div class="ikon"><i class="fas fa-question-circle"></i></div>
             <div>
                 <h1>Pertanyaan Umum (FAQ)</h1>
@@ -646,36 +651,47 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
             </div></div>
         </div>
         @else
+        @php $adaFoto = $key !== 'profil'; @endphp
         <div class="grid g2">
             <div class="card"><h3>Tambah {{ $j[0] }}</h3><div class="isi">
-                <form method="POST" action="{{ route('admin.contents.store') }}" enctype="multipart/form-data">@csrf
+                <form method="POST" action="{{ route('admin.contents.store') }}" @if($adaFoto) enctype="multipart/form-data" @endif>@csrf
                     <input type="hidden" name="type" value="{{ $key }}">
+                    @if($key === 'profil')
+                        <div class="petunjuk">
+                            <b>Cara mengisi:</b> buat satu data berjudul <b>Visi</b> dan satu data berjudul <b>Misi</b>.
+                            Untuk Misi, tulis <b>satu poin per baris</b> di kolom Isi. Tampil otomatis di bagian Visi &amp; Misi website publik.
+                        </div>
+                    @endif
                     <label>{{ $j[2] }}</label><input name="title" required>
                     <label>{{ $j[3] }}</label><input name="subtitle">
                     @if($key === 'pengurus')
                         <label>Urutan Jabatan</label><input type="number" name="sort_order" min="0" max="9999" value="0">
-                        <p style="margin:-6px 0 12px;color:#4b5f55">Angka kecil tampil lebih dulu di website. Contoh: 1 = Ketua, 2 = Wakil Ketua, 3 = Sekretaris.</p>
+                        <p style="margin:-6px 0 14px;color:var(--teks2);font-size:.84rem">Angka kecil tampil lebih dulu di website. Contoh: 1 = Ketua, 2 = Wakil Ketua, 3 = Sekretaris.</p>
                     @endif
                     @if($key === 'struktur')
-                        <p style="margin:0 0 12px;color:#4b5f55">Gambar bagan yang paling baru diunggah akan tampil di bagian Struktur Organisasi pada beranda.</p>
+                        <p style="margin:0 0 14px;color:var(--teks2);font-size:.84rem">Gambar bagan yang paling baru diunggah akan tampil di bagian Struktur Organisasi pada beranda.</p>
                     @endif
-                    <label>Isi / Deskripsi</label><textarea name="body" rows="4"></textarea>
-                    <label>{{ $key === 'struktur' ? 'Gambar Bagan Struktur (maks. 4 MB)' : ($key === 'pengurus' ? 'Foto Pengurus (maks. 2 MB)' : 'Foto (maks. 2 MB)') }}</label><input type="file" name="image" accept="image/*">
+                    <label>Isi / Deskripsi</label><textarea name="body" rows="{{ $key === 'profil' ? 7 : 4 }}" @if($key === 'profil') required placeholder="Visi: tulis satu kalimat. Misi: satu poin per baris." @endif></textarea>
+                    @if($adaFoto)
+                        <label>{{ $key === 'struktur' ? 'Gambar Bagan Struktur (maks. 4 MB)' : ($key === 'pengurus' ? 'Foto Pengurus (maks. 2 MB)' : 'Foto (maks. 2 MB)') }}</label><input type="file" name="image" accept="image/*">
+                    @endif
                     <button class="btn">Simpan</button>
                 </form>
             </div></div>
             <div class="card"><h3>Daftar {{ $j[0] }}</h3><div class="tabel"><table>
-                <tr><th>Foto</th><th>Isi</th><th>Aksi</th></tr>
+                <tr>@if($adaFoto)<th>Foto</th>@endif<th>Isi</th><th>Aksi</th></tr>
                 @forelse($contents->get($key, collect()) as $c)
                     <tr>
-                        <td>@if($c->image)<img class="thumb" src="{{ asset('storage/'.$c->image) }}" alt="">@else - @endif</td>
+                        @if($adaFoto)<td>@if($c->image)<img class="thumb" src="{{ asset('storage/'.$c->image) }}" alt="">@else - @endif</td>@endif
                         <td><strong>{{ $c->title }}</strong>@if($key === 'pengurus') <span class="pill">Urutan {{ (int) $c->sort_order }}</span>@endif<br><small>{{ $c->subtitle }}</small>
+                            @if($key === 'profil' && $c->body)<div style="margin-top:6px;color:var(--teks2);font-size:.85rem;white-space:pre-line">{{ \Illuminate\Support\Str::limit($c->body, 160) }}</div>@endif
                             <details><summary>Ubah</summary>
-                                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
+                                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" @if($adaFoto) enctype="multipart/form-data" @endif>@csrf @method('PUT')
                                     <input type="hidden" name="type" value="{{ $key }}">
                                     <input name="title" value="{{ $c->title }}" required><input name="subtitle" value="{{ $c->subtitle }}">
                                     @if($key === 'pengurus')<input type="number" name="sort_order" min="0" max="9999" value="{{ (int) $c->sort_order }}" title="Urutan jabatan (1 tampil paling awal)" placeholder="Urutan jabatan">@endif
-                                    <textarea name="body" rows="3">{{ $c->body }}</textarea><input type="file" name="image" accept="image/*">
+                                    <textarea name="body" rows="{{ $key === 'profil' ? 6 : 3 }}" @if($key === 'profil') required @endif>{{ $c->body }}</textarea>
+                                    @if($adaFoto)<input type="file" name="image" accept="image/*">@endif
                                     <button class="btn">Simpan</button>
                                 </form>
                             </details>
@@ -683,7 +699,7 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
                         <td><form method="POST" action="{{ route('admin.contents.destroy', $c->id) }}" class="satu" data-konfirmasi="hapus" data-pesan="Hapus data ini?">@csrf @method('DELETE')<button class="btn m">Hapus</button></form></td>
                     </tr>
                 @empty
-                    <tr><td colspan="3" class="kosong">Belum ada data.</td></tr>
+                    <tr><td colspan="{{ $adaFoto ? 3 : 2 }}" class="kosong">Belum ada data.</td></tr>
                 @endforelse
             </table></div></div>
         </div>
@@ -691,89 +707,9 @@ small.alasan{display:block;margin-top:4px;color:#991b1b;font-weight:700;white-sp
     </section>
     @endforeach
 
-    <section class="hal" id="pengaturan" data-judul="Pengaturan Lembaga">
-        <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data">@csrf
-            <div class="hero pola set-hero">
-                <div class="ikon"><i class="fas fa-sliders-h"></i></div>
-                <div>
-                    <h1>Pengaturan Lembaga</h1>
-                    <p>Atur gambar, rekening, dan kontak yang tampil di website publik NU Care - LAZISNU Magetan.</p>
-                </div>
-            </div>
+    @include('admin.partials.hero-slides')
 
-            <div class="grid g3e">
-                @foreach([
-                    'hero_image' => ['Gambar Banner Hero', 'fa-image', 'Tampil di bagian atas beranda. Disarankan lanskap, maks. 2 MB.', 'cover'],
-                    'logo_image' => ['Logo Lembaga', 'fa-mosque', 'Disarankan PNG transparan agar rapi di semua latar.', ''],
-                    'qr_image'   => ['QR Code Donasi', 'fa-qrcode', 'Tampil di bagian rekening & form donasi. Gunakan gambar persegi.', ''],
-                ] as $f => $m)
-                    <div class="card">
-                        <h3>{{ $m[0] }}</h3>
-                        <div class="isi">
-                            <label class="drop" for="in_{{ $f }}">
-                                <div class="pv {{ $m[3] }}">
-                                    <img id="pv_{{ $f }}" src="{{ $setting->$f ? asset('storage/'.$setting->$f) : '' }}" alt="{{ $m[0] }}" @if(!$setting->$f) hidden @endif>
-                                    <div class="kosongpv" id="kp_{{ $f }}" @if($setting->$f) hidden @endif><i class="fas {{ $m[1] }}"></i>Belum ada gambar</div>
-                                </div>
-                                <span class="pilih"><i class="fas fa-cloud-upload-alt"></i>Pilih / Ganti Gambar</span>
-                                <small class="nama" id="nm_{{ $f }}">{{ $m[2] }}</small>
-                            </label>
-                            <input id="in_{{ $f }}" type="file" name="{{ $f }}" accept="image/*" data-pv="{{ $f }}" hidden>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="grid g2">
-                <div class="card">
-                    <h3>Rekening Donasi</h3>
-                    <div class="isi">
-                        <label>Rekening <span class="bank">BRI</span></label>
-                        <div class="ig"><i class="fas fa-university"></i><input name="bri_account" value="{{ $setting->bri_account }}" placeholder="Nomor rekening BRI" required></div>
-                        <label>Rekening <span class="bank">BSI</span></label>
-                        <div class="ig"><i class="fas fa-university"></i><input name="bsi_account" value="{{ $setting->bsi_account }}" placeholder="Nomor rekening BSI" required></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>Kontak & Sekretariat</h3>
-                    <div class="isi">
-                        <label>CP Hanif</label>
-                        <div class="ig"><i class="fab fa-whatsapp"></i><input name="cp_hanif" value="{{ $setting->cp_hanif }}" placeholder="08xx-xxxx-xxxx" required></div>
-                        <label>CP Nur Kholis</label>
-                        <div class="ig"><i class="fab fa-whatsapp"></i><input name="cp_kholis" value="{{ $setting->cp_kholis }}" placeholder="08xx-xxxx-xxxx" required></div>
-                        <label>Alamat Sekretariat</label>
-                        <div class="ig ta"><i class="fas fa-map-marker-alt"></i><textarea name="secretariat" rows="2">{{ $setting->secretariat ?? 'Jl. MT Haryono Permai IX, No. 09 Kab. Magetan, 63311, Jawa Timur' }}</textarea></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid g2">
-                <div class="card">
-                    <h3>Harga Emas &amp; Perak (Kalkulator Zakat)</h3>
-                    <div class="isi">
-                        <label>Harga 1 gram emas (Rp)</label>
-                        <div class="ig"><i class="fas fa-coins"></i><input type="number" name="gold_price" value="{{ $setting->gold_price }}" min="0" placeholder="Contoh: 1300000"></div>
-                        <label>Harga 1 gram perak (Rp)</label>
-                        <div class="ig"><i class="fas fa-coins"></i><input type="number" name="silver_price" value="{{ $setting->silver_price }}" min="0" placeholder="Contoh: 15000"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>Nishab (Kalkulator Zakat)</h3>
-                    <div class="isi">
-                        <label>Nishab emas (gram)</label>
-                        <div class="ig"><i class="fas fa-balance-scale"></i><input type="number" name="nisab_gold_gram" value="{{ $setting->nisab_gold_gram ?? 85 }}" min="1"></div>
-                        <label>Nishab perak (gram)</label>
-                        <div class="ig"><i class="fas fa-balance-scale"></i><input type="number" name="nisab_silver_gram" value="{{ $setting->nisab_silver_gram ?? 595 }}" min="1"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="savebar">
-                <span><i class="fas fa-info-circle" style="color:var(--kuning)"></i> Perubahan langsung tampil di website publik setelah disimpan.</span>
-                <button class="btn k" type="submit"><i class="fas fa-save"></i>Simpan Pengaturan</button>
-            </div>
-        </form>
-    </section>
+    @include('admin.partials.pengaturan')
 </main>
 
 <div class="dlg-back" id="dlg" hidden>
@@ -894,7 +830,8 @@ document.addEventListener('input', e => {
     const MODE = {
         verif: { judul: 'Verifikasi donasi ini?', pesan: 'Donasi akan ditandai terverifikasi dan nominalnya masuk ke angka Terkumpul program.', tombol: 'Ya, Verifikasi', ikon: 'fa-check-circle', bahaya: false },
         tolak: { judul: 'Tolak donasi ini?', pesan: 'Donasi akan ditandai ditolak. Alasan penolakan akan tercatat.', tombol: 'Ya, Tolak', ikon: 'fa-times-circle', bahaya: true },
-        hapus: { judul: 'Hapus data ini?', pesan: 'Data yang dihapus tidak bisa dikembalikan.', tombol: 'Ya, Hapus', ikon: 'fa-trash-alt', bahaya: true }
+        hapus: { judul: 'Hapus data ini?', pesan: 'Data yang dihapus tidak bisa dikembalikan.', tombol: 'Ya, Hapus', ikon: 'fa-trash-alt', bahaya: true },
+        logout: { judul: 'Keluar dari akun?', pesan: 'Anda akan keluar dari sesi Super Admin. Yakin ingin logout?', tombol: 'Ya, Logout', ikon: 'fa-sign-out-alt', bahaya: true }
     };
     function buka(f) {
         const m = MODE[f.dataset.konfirmasi]; if (!m) return false;
@@ -949,6 +886,8 @@ document.addEventListener('input', e => {
             else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
         }
     });
+    // Bila pengguna menekan tombol Back di browser, pastikan popup tertutup dan tombol aktif lagi
+    window.addEventListener('pageshow', () => { back.hidden = true; ok.disabled = false; });
 })();
 
 const flashAlert = document.getElementById('flashAlert');
