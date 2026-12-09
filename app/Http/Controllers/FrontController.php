@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Content;
 use App\Models\Donation;
 use App\Models\HeroSlide;
 use App\Models\Program;
@@ -21,12 +22,20 @@ class FrontController extends Controller
                 $p->id,
             ])
             ->values();
+
         $setting = SiteSetting::first();
 
         // Slide banner hero (kosong bila tabel belum dimigrasi, beranda memakai slide bawaan)
-        $heroSlides = Schema::hasTable('hero_slides') ? HeroSlide::tampil()->get() : collect();
+        $heroSlides = Schema::hasTable('hero_slides')
+            ? HeroSlide::tampil()->get()
+            : collect();
 
-        return view('front.home', compact('programs', 'setting', 'heroSlides'));
+        // Konten dinamis dari Super Admin (berita, galeri, profil, faq) urut terbaru di depan
+        $konten = Schema::hasTable('contents')
+            ? Content::orderByDesc('id')->get()->groupBy('type')
+            : collect();
+
+        return view('front.home', compact('programs', 'setting', 'heroSlides', 'konten'));
     }
 
     public function storeDonation(Request $request)

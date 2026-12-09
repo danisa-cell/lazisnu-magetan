@@ -351,6 +351,22 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
 .hero .arab{color:#f2b705!important}
 .hero h1{color:#fff!important}
 .ayat{border-top:1px solid rgba(255,255,255,.25)!important}
+
+/* ===== AKSI DONATUR: satu baris sejajar, tombol ringkas (hanya layar lebar) ===== */
+@media(min-width:761px){
+    #tdonatur{min-width:860px}
+    #tdonatur th:nth-child(1){width:20%}
+    #tdonatur th:nth-child(2){width:18%}
+    #tdonatur th:nth-child(3){width:14%}
+    #tdonatur th:last-child{width:48%}
+    #tdonatur td:last-child{white-space:nowrap}
+    #tdonatur .aksi-d{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}
+    #tdonatur .aksi-d form.satu{display:inline-flex;margin:0}
+    #tdonatur .aksi-d .btn{padding:5px 10px;min-height:30px;font-size:.76rem;gap:5px;border-radius:8px;white-space:nowrap;flex:none}
+    #tdonatur .aksi-d .btn i{font-size:.74rem}
+    #tdonatur .aksi-d .sudah{padding:4px 9px;font-size:.74rem;flex:none}
+    #tdonatur .aksi-d form[data-konfirmasi="hapus"] .btn{padding:5px 9px;min-width:30px}
+}
 </style>
 </head>
 <body>
@@ -379,8 +395,8 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
         <a href="#beranda"><i class="fas fa-home"></i>Beranda</a>
         <a href="#donatur"><i class="fas fa-hand-holding-heart"></i>Data Donatur</a>
         <a href="#program"><i class="fas fa-seedling"></i>Program Donasi</a>
-        <a href="#laporan"><i class="fas fa-chart-pie"></i>Laporan</a>
-                <a href="#hero"><i class="fas fa-images"></i>Banner Hero</a>
+        <a href="{{ route('admin.laporan') }}"><i class="fas fa-chart-pie"></i>Laporan</a>
+        <a href="#hero"><i class="fas fa-images"></i>Banner Hero</a>
     </div>
     <div class="grup">
         <h6>COMPANY PROFILE</h6>
@@ -497,14 +513,17 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
                         <td data-label="Aksi"><span class="aksi-d"><a href="https://wa.me/{{ $wa }}" target="_blank" class="btn wa"><i class="fab fa-whatsapp"></i>Hubungi</a>
                             @if($d->status === 'verified')
                                 <span class="sudah"><i class="fas fa-check-circle"></i>Selesai</span>
+                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Verifikasi dibatalkan dan status kembali ke Pending. Nominal ini keluar dari angka Terkumpul program.">@csrf @method('PATCH')<button class="btn h"><i class="fas fa-undo"></i>Batal Verifikasi</button></form>
                             @elseif($d->status === 'rejected')
                                 <span class="sudah tolak"><i class="fas fa-times-circle"></i>Ditolak</span>
+                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Penolakan dibatalkan dan status kembali ke Pending, sehingga bisa diverifikasi lagi.">@csrf @method('PATCH')<button class="btn h"><i class="fas fa-undo"></i>Buka Lagi</button></form>
                             @else
                                 <form method="POST" action="{{ route('admin.donations.verify', $d->id) }}" class="satu" data-konfirmasi="verif" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<button class="btn"><i class="fas fa-check"></i>Verifikasi</button></form>
                                 @if(\Illuminate\Support\Facades\Route::has('admin.donations.reject'))
                                 <form method="POST" action="{{ route('admin.donations.reject', $d->id) }}" class="satu" data-konfirmasi="tolak" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<input type="hidden" name="rejection_note" value=""><button class="btn m"><i class="fas fa-times"></i>Tolak</button></form>
                                 @endif
                             @endif
+                            <form method="POST" action="{{ route('admin.donations.destroy', $d->id) }}" class="satu" data-konfirmasi="hapus" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="{{ $d->status === 'verified' ? 'Donasi ini sudah terverifikasi. Menghapusnya akan mengurangi angka Terkumpul program dan tidak bisa dikembalikan.' : 'Data donasi ini akan dihapus permanen dan tidak bisa dikembalikan.' }}">@csrf @method('DELETE')<button class="btn m" title="Hapus data"><i class="fas fa-trash"></i></button></form>
                         </span></td>
                     </tr>
                 @empty
@@ -707,7 +726,9 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
     </section>
     @endforeach
 
-    @include('admin.partials.hero-slides')
+    <section class="hal" id="hero" data-judul="Banner Hero">
+        @include('admin.partials.hero-slides')
+    </section>
 
     @include('admin.partials.pengaturan')
 </main>
@@ -829,6 +850,7 @@ document.addEventListener('input', e => {
     let form = null, balik = null;
     const MODE = {
         verif: { judul: 'Verifikasi donasi ini?', pesan: 'Donasi akan ditandai terverifikasi dan nominalnya masuk ke angka Terkumpul program.', tombol: 'Ya, Verifikasi', ikon: 'fa-check-circle', bahaya: false },
+        batal: { judul: 'Batalkan status ini?', pesan: 'Status donasi akan dikembalikan ke Pending.', tombol: 'Ya, Batalkan', ikon: 'fa-undo', bahaya: false },
         tolak: { judul: 'Tolak donasi ini?', pesan: 'Donasi akan ditandai ditolak. Alasan penolakan akan tercatat.', tombol: 'Ya, Tolak', ikon: 'fa-times-circle', bahaya: true },
         hapus: { judul: 'Hapus data ini?', pesan: 'Data yang dihapus tidak bisa dikembalikan.', tombol: 'Ya, Hapus', ikon: 'fa-trash-alt', bahaya: true },
         logout: { judul: 'Keluar dari akun?', pesan: 'Anda akan keluar dari sesi Super Admin. Yakin ingin logout?', tombol: 'Ya, Logout', ikon: 'fa-sign-out-alt', bahaya: true }

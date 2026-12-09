@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'NU CARE - LAZISNU PCNU Kabupaten Magetan')</title>
 
-    <!-- Favicon (logo.png = logo bulat) -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}?v=2">
 
@@ -29,31 +29,35 @@
             --nu-amber: #F59E0B;
             --nu-amber-dark: #D97706;
         }
+
         html {
             scroll-behavior: smooth;
-            /* Skala tampilan 90% supaya di zoom browser 100% terlihat pas.
-               Ubah angkanya jika perlu: 0.85 = lebih kecil, 0.95 = lebih besar.
-               Di layar HP skala dikembalikan ke 100% (lihat media query di bawah). */
             zoom: 0.9;
         }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: #1F2937;
             background-color: #F8FAFC;
             overflow-x: hidden;
         }
-        section[id], div[id] { scroll-margin-top: 84px; }
 
+        section[id],
+        div[id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* ===== TOP BAR & NAVBAR ===== */
         .header-top-bar {
             background: var(--nu-green-dark) !important;
             font-size: 0.8rem;
         }
+
         .main-nav-nu {
             background: linear-gradient(90deg, #00552A 0%, #007A3D 65%, #009148 100%) !important;
             border-bottom: 3px solid var(--nu-amber);
         }
 
-        /* ===== LOGO NAVBAR: logo1.png (transparan) tanpa kotak putih, dibuat putih agar jelas di atas hijau ===== */
         .brand-logo-plate {
             display: flex;
             align-items: center;
@@ -61,15 +65,13 @@
             background: transparent;
             padding: 0;
         }
+
         .brand-logo-plate img {
             height: 64px;
             width: auto;
             display: block;
             object-fit: contain;
             filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-        }
-        @media (max-width: 575.98px) {
-            .brand-logo-plate img { height: 46px; }
         }
 
         .main-nav-nu .navbar-nav .nav-link {
@@ -79,12 +81,13 @@
             padding: 0.55rem 0.75rem !important;
             white-space: nowrap;
         }
+
         .main-nav-nu .navbar-nav .nav-link:hover,
         .main-nav-nu .navbar-nav .show > .nav-link {
             color: #FBBF24 !important;
         }
 
-        /* ===== Penanda menu yang punya pilihan (panah dropdown) ===== */
+        /* Panah Indikator Dropdown */
         .main-nav-nu .navbar-nav .dropdown-toggle::after {
             content: "";
             display: inline-block;
@@ -98,34 +101,40 @@
             vertical-align: middle;
             transition: transform 0.25s ease, margin 0.25s ease;
         }
+
         .main-nav-nu .navbar-nav .show > .dropdown-toggle::after,
         .main-nav-nu .navbar-nav .dropdown-toggle[aria-expanded="true"]::after {
             transform: rotate(-135deg);
             margin-bottom: -2px;
         }
+
         @media (min-width: 1200px) {
             .main-nav-nu .navbar-nav .nav-link.dropdown-toggle {
                 border-radius: 999px;
                 background: rgba(255, 255, 255, 0.09);
                 transition: background 0.2s ease, color 0.2s ease;
             }
+
             .main-nav-nu .navbar-nav .nav-link.dropdown-toggle:hover,
             .main-nav-nu .navbar-nav .show > .nav-link.dropdown-toggle {
                 background: rgba(255, 255, 255, 0.17);
             }
         }
 
-        /* Dropdown Menu: Gradasi Hitam, Hijau Tua & Putih + Kotak Teks */
+        /* Dropdown Menu */
         .main-nav-nu .dropdown-menu {
             min-width: 315px;
+            max-height: calc(100vh - 95px);
+            overflow-y: auto;
             padding: 12px;
             margin-top: 8px;
             border: 1.5px solid rgba(255, 193, 7, 0.55);
             border-top: 4px solid var(--nu-amber);
             border-radius: 16px;
-            background: linear-gradient(155deg, #040a07 0%, #00351f 58%, #0a6b3b 88%, rgba(255, 255, 255, 0.96) 145%) !important;
+            background: linear-gradient(155deg, #040A07 0%, #00351F 58%, #0A6B3B 88%, rgba(255, 255, 255, 0.96) 145%) !important;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 22px rgba(14, 166, 87, 0.24);
         }
+
         .main-nav-nu .dropdown-header-nu {
             padding: 2px 6px 8px;
             margin-bottom: 8px;
@@ -136,6 +145,7 @@
             color: #FFE082;
             text-transform: uppercase;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item {
             display: flex;
             align-items: center;
@@ -151,9 +161,11 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
             transition: all 0.22s ease;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item:last-child {
             margin-bottom: 0;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item strong {
             display: block;
             font-size: 0.87rem;
@@ -161,6 +173,7 @@
             color: #00351F;
             line-height: 1.25;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item small {
             display: block;
             font-size: 0.73rem;
@@ -168,6 +181,7 @@
             line-height: 1.3;
             margin-top: 2px;
         }
+
         .main-nav-nu .badge-kotak {
             display: inline-flex;
             align-items: center;
@@ -181,23 +195,28 @@
             color: #FFC107;
             flex-shrink: 0;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item:hover {
             transform: translateX(4px);
             background: linear-gradient(135deg, #00351F 0%, #007A3D 100%) !important;
             border-color: #FFC107;
             border-left-color: #FFC107;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item:hover strong {
             color: #FFE082;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item:hover small {
             color: #E6F4EC;
         }
+
         .main-nav-nu .dropdown-item.dropdown-box-item:hover .badge-kotak {
             background: #FFC107;
             color: #040A07;
         }
 
+        /* ===== BUTTONS & UTILITIES ===== */
         .btn-main-2 {
             background: var(--nu-amber) !important;
             border-color: var(--nu-amber) !important;
@@ -205,11 +224,13 @@
             font-weight: 700;
             transition: all 0.2s ease;
         }
+
         .btn-main-2:hover {
             background: var(--nu-amber-dark) !important;
             border-color: var(--nu-amber-dark) !important;
             color: #FFFFFF !important;
         }
+
         .btn-nu {
             background: var(--nu-green);
             border: 1px solid var(--nu-green);
@@ -218,11 +239,13 @@
             padding: 8px 20px;
             font-weight: 600;
         }
+
         .btn-nu:hover {
             background: var(--nu-green-dark);
             border-color: var(--nu-green-dark);
             color: #FFFFFF;
         }
+
         .btn-outline-nu {
             border: 1.5px solid var(--nu-green);
             color: var(--nu-green);
@@ -231,23 +254,28 @@
             padding: 7px 18px;
             font-weight: 600;
         }
+
         .btn-outline-nu:hover {
             background: var(--nu-green-soft);
             color: var(--nu-green-dark);
         }
+
         .text-nu { color: var(--nu-green) !important; }
         .bg-nu { background-color: var(--nu-green) !important; }
         .bg-nu-dark { background-color: var(--nu-green-dark) !important; }
         .bg-nu-soft { background-color: var(--nu-green-soft) !important; }
+
         .divider {
             background: var(--nu-green) !important;
             height: 4px;
             width: 52px;
             border-radius: 4px;
         }
+
         .progress-bar-nu {
             background: linear-gradient(90deg, #007A3D, #10B981);
         }
+
         .floating-wa {
             position: fixed;
             bottom: 20px;
@@ -264,19 +292,23 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
+
         .floating-wa:hover {
             background: #15803D;
             color: #FFFFFF;
             text-decoration: none;
+            transform: translateY(-2px);
         }
 
-        /* ===== FOOTER + PETA LOKASI ===== */
+        /* ===== FOOTER & PETA LOKASI ===== */
         .footer .ft-peta {
             margin-top: 8px;
             padding-top: 28px;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid #E5E7EB;
         }
+
         .footer .ft-peta-head {
             display: flex;
             flex-wrap: wrap;
@@ -285,17 +317,20 @@
             gap: 12px 20px;
             margin-bottom: 16px;
         }
+
         .footer .ft-peta-head h6 {
             margin: 0 0 4px;
             font-weight: 800;
             text-transform: uppercase;
         }
+
         .footer .ft-peta-head p {
             margin: 0;
-            color: #6b7280;
+            color: #6B7280;
             font-size: 0.86rem;
             line-height: 1.6;
         }
+
         .footer .ft-peta-btn {
             display: inline-flex;
             align-items: center;
@@ -304,29 +339,32 @@
             padding: 10px 20px;
             border-radius: 999px;
             background: var(--nu-green);
-            color: #fff;
+            color: #FFFFFF;
             font-size: 0.86rem;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
-            transition: background 0.2s, transform 0.2s;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
+
         .footer .ft-peta-btn:hover {
             background: var(--nu-green-dark);
-            color: #fff;
+            color: #FFFFFF;
             text-decoration: none;
             transform: translateY(-2px);
         }
+
         .footer .ft-peta-box {
             position: relative;
             width: 100%;
             height: 340px;
             overflow: hidden;
-            border: 1px solid #d9e2dc;
+            border: 1px solid #D9E2DC;
             border-radius: 14px;
-            background: #eef3ef;
+            background: #EEF3EF;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
         }
+
         .footer .ft-peta-box iframe {
             position: absolute;
             inset: 0;
@@ -337,12 +375,12 @@
         }
 
         /* ===== RESPONSIF ===== */
-        /* Navbar dalam mode menu lipat (di bawah 1200px) */
         @media (max-width: 1199.98px) {
             .main-nav-nu .navbar-toggler {
                 border: 1px solid rgba(255, 255, 255, 0.45);
                 padding: 0.4rem 0.6rem;
             }
+
             .main-nav-nu .navbar-collapse {
                 margin-top: 10px;
                 padding: 4px 4px 12px;
@@ -350,6 +388,7 @@
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
             }
+
             .main-nav-nu .navbar-nav .nav-link {
                 display: flex;
                 align-items: center;
@@ -358,19 +397,24 @@
                 border-bottom: 1px solid rgba(255, 255, 255, 0.12);
                 white-space: normal;
             }
+
             .main-nav-nu .navbar-nav .dropdown-toggle::after {
                 margin: 0 4px 3px 12px;
             }
+
             .main-nav-nu .navbar-nav .show > .dropdown-toggle::after,
             .main-nav-nu .navbar-nav .dropdown-toggle[aria-expanded="true"]::after {
                 margin: 0 4px -3px 12px;
             }
+
             .main-nav-nu .dropdown-menu {
                 min-width: 0;
+                max-height: none;
                 width: 100%;
                 margin: 6px 0 12px;
                 padding: 10px;
             }
+
             .main-nav-nu .btn-main-2 {
                 display: block;
                 width: 100%;
@@ -379,44 +423,95 @@
             }
         }
 
-        /* Tablet dan HP */
         @media (max-width: 991.98px) {
-            .header-top-bar { font-size: 0.74rem; text-align: center; }
-            .header-top-bar .text-lg-right { text-align: center !important; margin-top: 2px; }
-            .footer .ft-peta-box { height: 300px; }
+            .header-top-bar {
+                font-size: 0.74rem;
+                text-align: center;
+            }
+
+            .header-top-bar .text-lg-right {
+                text-align: center !important;
+                margin-top: 2px;
+            }
+
+            .footer .ft-peta-box {
+                height: 300px;
+            }
         }
+
         @media (max-width: 767.98px) {
-            html { zoom: 1; }
-            .footer { padding-top: 2.5rem !important; }
+            html {
+                zoom: 1;
+            }
+
+            .footer {
+                padding-top: 2.5rem !important;
+            }
         }
+
         @media (max-width: 575.98px) {
+            .brand-logo-plate img {
+                height: 46px;
+            }
+
             .floating-wa {
                 bottom: 16px;
                 right: 16px;
                 padding: 13px 15px;
                 font-size: 1.15rem;
             }
-            .footer .ft-peta { padding-top: 22px; }
-            .footer .ft-peta-head { flex-direction: column; align-items: stretch; }
-            .footer .ft-peta-btn { width: 100%; }
-            .footer .ft-peta-box { height: 260px; border-radius: 12px; }
-            .footer .footer-btm .text-lg-right { text-align: left !important; }
+
+            .footer .ft-peta {
+                padding-top: 22px;
+            }
+
+            .footer .ft-peta-head {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .footer .ft-peta-btn {
+                width: 100%;
+            }
+
+            .footer .ft-peta-box {
+                height: 260px;
+                border-radius: 12px;
+            }
+
+            .footer .footer-btm .text-lg-right {
+                text-align: left !important;
+            }
         }
     </style>
     @stack('styles')
 </head>
 <body id="top">
+    @php
+        $appSetting  = $setting ?? null;
+        $cpHanifApp  = filled(optional($appSetting)->cp_hanif) ? $appSetting->cp_hanif : '0813-3369-3523';
+        $cpKholisApp = filled(optional($appSetting)->cp_kholis) ? $appSetting->cp_kholis : '0857-3266-6747';
+        $alamatApp   = filled(optional($appSetting)->secretariat) ? $appSetting->secretariat : 'Jl. MT Haryono Permai IX, No. 09 Kab. Magetan, 63311, Jawa Timur';
+        $digitWaApp  = preg_replace('/\D/', '', $cpHanifApp);
+        $waAdminApp  = str_starts_with($digitWaApp, '0') ? '62' . substr($digitWaApp, 1) : $digitWaApp;
+    @endphp
 
     <!-- Top Info Bar -->
     <div class="header-top-bar py-1 text-white">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <span class="mr-3 d-none d-md-inline-block"><i class="icofont-location-pin mr-1"></i> Jl. MT Haryono Permai IX, No. 09 Kab. Magetan 63311</span>
-                    <span><i class="icofont-envelope mr-1"></i> nucare.lazisnumagetan@gmail.com</span>
+                    <span class="mr-3 d-none d-md-inline-block">
+                        <i class="icofont-location-pin mr-1"></i> {{ $alamatApp }}
+                    </span>
+                    <span>
+                        <i class="icofont-envelope mr-1"></i> nucare.lazisnumagetan@gmail.com
+                    </span>
                 </div>
                 <div class="col-lg-4 text-lg-right">
-                    <span class="font-weight-bold"><i class="icofont-whatsapp mr-1"></i> Kontak: 0813-3369-3523</span>
+                    <span class="font-weight-bold">
+                        <i class="icofont-whatsapp mr-1"></i> Kontak: {{ $cpHanifApp }}
+                    </span>
                 </div>
             </div>
         </div>
@@ -449,24 +544,29 @@
 
                         <!-- Dropdown Tentang Kami -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#tentang-kami" id="dropdownTentang" data-toggle="dropdown"
-                                aria-haspopup="true" aria-expanded="false">Tentang Kami</a>
+                            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownTentang"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Tentang Kami
+                            </a>
                             <div class="dropdown-menu" aria-labelledby="dropdownTentang">
                                 <div class="dropdown-header-nu">Tentang Lembaga</div>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#tentang-kami">
                                     <span class="badge-kotak">01</span>
                                     <div>
                                         <strong>Profil NU Care Lazisnu</strong>
-                                        <small>Legalitas & kiprah PCNU Kabupaten Magetan</small>
+                                        <small>Legalitas &amp; kiprah PCNU Kabupaten Magetan</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#visi-misi">
                                     <span class="badge-kotak">02</span>
                                     <div>
                                         <strong>Visi, Misi, dan Nilai</strong>
-                                        <small>Amanah, profesional, transparan & berdaya guna</small>
+                                        <small>Amanah, profesional, transparan &amp; berdaya guna</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#struktur-organisasi">
                                     <span class="badge-kotak">03</span>
                                     <div>
@@ -474,20 +574,23 @@
                                         <small>Bagan dan susunan pengurus LAZISNU</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#program-khas">
                                     <span class="badge-kotak">04</span>
                                     <div>
-                                        <strong>Layanan & Jemput Zakat</strong>
-                                        <small>Koin NU, jemput ZIS & konsultasi zakat</small>
+                                        <strong>Layanan &amp; Jemput Zakat</strong>
+                                        <small>Koin NU, jemput ZIS &amp; konsultasi zakat</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#berita">
                                     <span class="badge-kotak">05</span>
                                     <div>
-                                        <strong>Berita & Kegiatan</strong>
+                                        <strong>Berita &amp; Kegiatan</strong>
                                         <small>Kabar terbaru kegiatan LAZISNU Magetan</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#galeri">
                                     <span class="badge-kotak">06</span>
                                     <div>
@@ -495,10 +598,11 @@
                                         <small>Foto kegiatan dan penyaluran donasi</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#testimoni">
                                     <span class="badge-kotak">07</span>
                                     <div>
-                                        <strong>Lini Masa & Testimoni</strong>
+                                        <strong>Lini Masa &amp; Testimoni</strong>
                                         <small>Kepercayaan muzaki dan donatur Magetan</small>
                                     </div>
                                 </a>
@@ -519,29 +623,34 @@
 
                         <!-- Dropdown Links Cepat -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#links-cepat" id="dropdownLinksCepat" data-toggle="dropdown"
-                                aria-haspopup="true" aria-expanded="false">Links Cepat</a>
+                            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownLinksCepat"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Links Cepat
+                            </a>
                             <div class="dropdown-menu" aria-labelledby="dropdownLinksCepat">
                                 <div class="dropdown-header-nu">Akses Cepat Layanan</div>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#tentang-kami">
                                     <span class="badge-kotak">01</span>
                                     <div>
                                         <strong>Apa itu Ziswaf?</strong>
-                                        <small>Pengertian Zakat, Infak, Sedekah & Wakaf</small>
+                                        <small>Pengertian Zakat, Infak, Sedekah &amp; Wakaf</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#kalkulator-zakat">
                                     <span class="badge-kotak">02</span>
                                     <div>
                                         <strong>Kalkulator Zakat</strong>
-                                        <small>Hitung zakat emas, uang, pertanian & ternak</small>
+                                        <small>Hitung zakat emas, uang, pertanian &amp; ternak</small>
                                     </div>
                                 </a>
+
                                 <a class="dropdown-item dropdown-box-item" href="{{ route('home') }}#form-donatur">
                                     <span class="badge-kotak">03</span>
                                     <div>
                                         <strong>Rekening dan Form Ziswaf</strong>
-                                        <small>Salurkan via BRI, BSI & konfirmasi WhatsApp</small>
+                                        <small>Salurkan via BRI, BSI &amp; konfirmasi WhatsApp</small>
                                     </div>
                                 </a>
                             </div>
@@ -580,7 +689,7 @@
                          style="height: 70px; width: auto; display: block; margin-bottom: 12px;">
                     <h5 class="text-nu font-weight-bold mb-2">NU CARE - LAZISNU PCNU MAGETAN</h5>
                     <span class="badge bg-nu-soft text-nu px-3 py-1 mb-3 font-weight-bold" style="white-space: normal; line-height: 1.5;">
-                        AMANAH • PROFESIONAL • TRANSPARAN • BERDAYA GUNA
+                        AMANAH &bull; PROFESIONAL &bull; TRANSPARAN &bull; BERDAYA GUNA
                     </span>
                     <p class="text-muted small">
                         Lembaga Amil Zakat Infak Sedekah Nahdlatul Ulama PCNU Magetan (SK Menteri Agama Nomor 65 Tahun 2005). Terimakasih atas kepedulian dan kepercayaan Anda. Setiap donasi Anda membawa manfaat bagi umat.
@@ -588,7 +697,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
-                    <h6 class="font-weight-bold text-uppercase mb-3">Program & Layanan</h6>
+                    <h6 class="font-weight-bold text-uppercase mb-3">Program &amp; Layanan</h6>
                     <div class="divider mb-3"></div>
                     <ul class="list-unstyled small text-muted" style="line-height: 2;">
                         <li><a href="{{ route('home') }}#katalog-donasi" class="text-muted">NU Peduli Kemanusiaan</a></li>
@@ -601,25 +710,25 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
-                    <h6 class="font-weight-bold text-uppercase mb-3">Sekretariat & Contact Person</h6>
+                    <h6 class="font-weight-bold text-uppercase mb-3">Sekretariat &amp; Contact Person</h6>
                     <div class="divider mb-3"></div>
                     <p class="small text-muted mb-2">
-                        <strong>Alamat:</strong> Jl. MT Haryono Permai IX, No. 09 Kab. Magetan, 63311, Jawa Timur
+                        <strong>Alamat:</strong> {{ $alamatApp }}
                     </p>
-                    <p class="small text-muted mb-1"><strong>Hanif:</strong> 0813-3369-3523</p>
-                    <p class="small text-muted mb-1"><strong>Nur Kholis:</strong> 0857-3266-6747</p>
+                    <p class="small text-muted mb-1"><strong>Hanif:</strong> {{ $cpHanifApp }}</p>
+                    <p class="small text-muted mb-1"><strong>Nur Kholis:</strong> {{ $cpKholisApp }}</p>
                     <p class="small text-muted mb-0"><strong>Email:</strong> nucare.lazisnumagetan@gmail.com</p>
                 </div>
             </div>
 
-            <!-- Peta lokasi sekretariat -->
+            <!-- Peta Lokasi Sekretariat -->
             <div class="ft-peta">
                 <div class="ft-peta-head">
                     <div>
                         <h6>Lokasi Sekretariat</h6>
                         <p>Jl. MT Haryono Permai IX, No. 09, Kepolorejo, Kec. Magetan, Kab. Magetan, Jawa Timur 63311</p>
                     </div>
-                    <a class="ft-peta-btn" href="https://maps.app.goo.gl/qzTLJNxEvWcMZgx3A" target="_blank" rel="noopener">
+                    <a class="ft-peta-btn" href="https://maps.app.goo.gl/qzTLJNxEvWcMZgx3A" target="_blank" rel="noopener noreferrer">
                         <i class="icofont-location-pin"></i> Buka di Google Maps
                     </a>
                 </div>
@@ -651,8 +760,9 @@
     </footer>
 
     <!-- Tombol WhatsApp Melayang -->
-    <a href="https://wa.me/6281333693523" target="_blank" class="floating-wa" aria-label="Hubungi Kami via WhatsApp">
-        <i class="icofont-whatsapp"></i> <span class="d-none d-sm-inline">Hubungi Kami</span>
+    <a href="https://wa.me/{{ $waAdminApp }}" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Hubungi Kami via WhatsApp">
+        <i class="icofont-whatsapp"></i>
+        <span class="d-none d-sm-inline">Hubungi Kami</span>
     </a>
 
     <!-- JS Template Novena -->
@@ -665,9 +775,10 @@
     <script>
         // Menu lipat (mobile) menutup otomatis setelah memilih tautan
         document.addEventListener('click', function (e) {
-            var link = e.target.closest('#navbarmain a');
+            const link = e.target.closest('#navbarmain a');
             if (!link || link.classList.contains('dropdown-toggle')) return;
-            var menu = document.getElementById('navbarmain');
+
+            const menu = document.getElementById('navbarmain');
             if (menu && menu.classList.contains('show') && window.jQuery) {
                 window.jQuery(menu).collapse('hide');
             }

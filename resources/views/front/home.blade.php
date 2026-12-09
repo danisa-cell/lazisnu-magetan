@@ -9,7 +9,7 @@
     html{scroll-behavior:smooth}
     .arab{font-family:'Amiri',serif;direction:rtl;line-height:1.9}
     .pola{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffc107' stroke-opacity='.13'%3E%3Cpath d='M14 14h28v28H14z'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3C/g%3E%3C/svg%3E")}
-    .hero-lz{position:relative;overflow:hidden;color:#fff;padding:70px 0 110px;background:radial-gradient(circle at 80% 15%,#0b8a4b 0,#00512d 38%,#00231500 75%),#002315}
+    .hero-lz{position:relative;overflow:hidden;color:#fff;padding:70px 0 110px;background:radial-gradient(circle at 80% 15%,#0b8a4b 0,#00512d 35%,transparent 72%),#020d08}
     .hero-lz>.pola{position:absolute;inset:0;animation:geser 30s linear infinite}
     .wrap{position:relative;z-index:2;max-width:1140px;margin:auto;padding:0 18px}
     .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
@@ -21,28 +21,11 @@
     .tbl{text-decoration:none;display:inline-block;padding:13px 24px;border-radius:40px;font-weight:800;border:2px solid var(--kn);color:#fff;transition:.25s}
     .tbl:hover{transform:translateY(-3px);text-decoration:none;color:#fff;box-shadow:0 10px 22px rgba(255,193,7,.35)}
     .tbl.isi{background:var(--kn);color:var(--ht);animation:denyut 2.2s infinite}
-    .kubah{position:relative;background:#fff;color:var(--ht);border-radius:120px 120px 22px 22px;padding:62px 30px 26px;text-align:center;border-bottom:8px solid var(--kn);box-shadow:0 30px 60px rgba(0,0,0,.45);animation:naik 1s .3s both}
-    .kubah .arab{font-size:1.5rem;color:var(--hj);min-height:110px}
-    #arti{min-height:70px;font-size:.95rem;color:#45544b}
-    .ganti{transition:opacity .5s}
-.bulan {
-    position: absolute;
-    left: 22%;
-    right: auto;
-    top: 18px;
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    box-shadow: -15px 9px 0 0 var(--kn);
-    transform: rotate(-14deg);
-    animation: ayun 6s ease-in-out infinite;
-    z-index: 1;
-    pointer-events: none;
-}
+    .bulan{position:absolute;left:22%;right:auto;top:18px;width:66px;height:66px;border-radius:50%;box-shadow:-15px 9px 0 0 var(--kn);transform:rotate(-14deg);animation:ayun 6s ease-in-out infinite;z-index:1;pointer-events:none}
     .bintang{position:absolute;color:var(--kn);animation:kedip 2.4s ease-in-out infinite;z-index:1}
     .lentera{position:absolute;top:0;width:2px;height:70px;background:var(--kn);transform-origin:top;animation:goyang 4s ease-in-out infinite;z-index:1}
     .lentera:after{content:"";position:absolute;bottom:-38px;left:-13px;width:28px;height:40px;border-radius:50% 50% 35% 35%;background:radial-gradient(#fff6c2,#ffc107 60%,#b87900);box-shadow:0 0 28px 8px rgba(255,193,7,.5)}
-    .ombak{position:absolute;left:0;right:0;bottom:-1px;height:45px;background:#f4f9f6;clip-path:ellipse(75% 100% at 50% 100%)}
+    .ombak{position:absolute;left:0;right:0;bottom:-1px;height:45px;background:#020604;clip-path:ellipse(75% 100% at 50% 100%)}
     .angka{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-55px;position:relative;z-index:3}
     .angka div{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--bayang);border-bottom:5px solid var(--kn);transition:.3s}
     .angka div:hover{transform:translateY(-8px)}
@@ -58,36 +41,92 @@
     .asnaf article:hover i{transform:rotate(405deg)}
     .asnaf p{font-size:.84rem;margin:0}
     .kotak{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .kotak article{background:#fff;color:var(--ht);border-radius:16px;overflow:hidden;box-shadow:var(--bayang);text-align:left}
-    .kotak img{width:100%;height:180px;object-fit:cover}
-    .kotak .badan{padding:16px}
+    .kotak article{background:#fff;color:var(--ht);border-radius:16px;overflow:hidden;box-shadow:var(--bayang);text-align:left;display:flex;flex-direction:column}
+    .kotak img{width:100%;height:200px;object-fit:cover;display:block}
+    .kotak .badan{padding:16px;flex:1}
     .gold-ribbon{background:linear-gradient(90deg,#ffd54a,#ffb300);color:var(--ht);font-weight:800;padding:7px 22px;border-radius:30px;display:inline-block;box-shadow:0 6px 14px rgba(255,179,0,.35)}
     #katalog-donasi,#form-donatur{background:#f4f9f6!important}
-    #kalkulator-zakat{background:#fff}
-    .campaign-card{border:0;border-radius:20px;overflow:hidden;box-shadow:var(--bayang)!important;transition:.35s;border-bottom:5px solid var(--kn)}
-    .campaign-card:hover{transform:translateY(-10px)}
-    .campaign-card img{transition:.6s}.campaign-card:hover img{transform:scale(1.07)}
-    .campaign-card .card-body{position:relative;background:#fff}
+
+    /* ===== KARTU 5 PILAR PROGRAM ===== */
+    .campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+    .campaign-item{width:100%;min-width:0;padding:0;margin:0}
+    .campaign-grid:not(.is-filtered) .campaign-item:last-child:nth-child(odd){grid-column:1 / -1;max-width:calc(50% - 14px);width:100%;justify-self:center}
+    .campaign-grid.is-filtered .campaign-item.single-match{grid-column:1 / -1;max-width:640px;width:100%;justify-self:center}
+    .campaign-card{border:1px solid rgba(255,193,7,.35);border-radius:22px;overflow:hidden;box-shadow:var(--bayang)!important;transition:.35s;border-bottom:5px solid var(--kn)}
+    .campaign-card:hover{transform:translateY(-8px);box-shadow:0 18px 38px rgba(0,0,0,.32)!important}
+    .campaign-media{position:relative;width:100%;height:350px;background:#041e12;overflow:hidden;border-bottom:3px solid rgba(255,193,7,.45)}
+    .campaign-media:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to top,rgba(2,13,8,.58),transparent);pointer-events:none;z-index:2}
+    .campaign-media .media-frame{position:absolute;inset:0;opacity:0;transition:opacity .75s ease}
+    .campaign-media .media-frame.aktif{opacity:1;z-index:1}
+    .campaign-media img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .55s ease}
+    .campaign-card:hover .campaign-media .media-frame.aktif img{transform:scale(1.04)}
+    .media-dots{position:absolute;right:14px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px}
+    .media-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s,background .25s}
+    .media-dot.aktif{width:22px;background:var(--kn)}
+    .campaign-card .card-body{position:relative;background:#fff;padding:1.45rem}
     .progress{border-radius:10px;background:#e3efe8}
     .progress-bar-nu{background:repeating-linear-gradient(45deg,#007a3d,#007a3d 10px,#0a9a50 10px,#0a9a50 20px)!important;animation:isi 1.8s ease}
-    .indikator-box{background:#fff6d6;border-left:4px solid var(--kn);color:#6b4c00;font-size:.8rem;padding:6px 10px;border-radius:6px;font-weight:600}
-    #katalog-donasi .btn-main-2,#kalkulator-zakat .btn-main-2,#form-donatur .btn-main-2{background:linear-gradient(90deg,#007a3d,#00512d);border:0;color:#fff;border-radius:30px;transition:.25s}
-    #katalog-donasi .btn-main-2:hover,#kalkulator-zakat .btn-main-2:hover,#form-donatur .btn-main-2:hover{background:var(--kn);color:var(--ht);transform:translateY(-2px)}
-    .zakat-sidebar{border-radius:16px;overflow:hidden;box-shadow:var(--bayang)!important}
-    .zakat-sidebar .list-group-item{font-weight:700;font-size:.9rem;cursor:pointer;transition:.25s}
-    .zakat-sidebar .list-group-item.active{background:var(--tua);border-color:var(--tua);color:var(--kn);padding-left:30px}
-    .zakat-header-bar{background:linear-gradient(90deg,#00351f,#007a3d);color:var(--kn);font-weight:700;padding:9px 14px;border-radius:8px;font-size:.92rem}
-    #kalkulator-zakat .card{box-shadow:var(--bayang)!important;border-top:5px solid var(--kn)!important}
-    .calc-panel{animation:naik .5s both}
+    .indikator-box{background:#fff6d6;border-left:4px solid var(--kn);color:#6b4c00;font-size:.84rem;padding:8px 12px;border-radius:6px;font-weight:600}
+    #katalog-donasi .btn-main-2,#form-donatur .btn-main-2{background:linear-gradient(90deg,#007a3d,#00512d);border:0;color:#fff;border-radius:30px;transition:.25s}
+    #katalog-donasi .btn-main-2:hover,#form-donatur .btn-main-2:hover{background:var(--kn);color:var(--ht);transform:translateY(-2px)}
+    @media(max-width:767.98px){
+        .campaign-grid{grid-template-columns:1fr;gap:22px}
+        .campaign-grid:not(.is-filtered) .campaign-item:last-child:nth-child(odd){max-width:100%}
+        .campaign-media{height:260px}
+    }
+
+    /* ===== SLIDER DOKUMENTASI BERJALAN OTOMATIS (06. GALERI DOKUMENTASI) ===== */
+    #dokumentasi-kegiatan{
+        position:relative;overflow:hidden;padding:58px 0 66px;border:0;scroll-margin-top:90px;
+        background:linear-gradient(135deg,#020604,#062a1a,#0a5c36,#041a10,#010302);
+        background-size:300% 300%;animation:aurora 16s ease infinite;animation-delay:-6s}
+    #dokumentasi-kegiatan:before{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(circle at 18% 25%,rgba(18,210,122,.20),transparent 34%),radial-gradient(circle at 85% 75%,rgba(255,193,7,.15),transparent 32%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffc107' stroke-opacity='.09'%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Cpath d='M40 12l28 28-28 28-28-28z'/%3E%3C/g%3E%3C/svg%3E")}
+    #dokumentasi-kegiatan>.dok-head{position:relative;z-index:1;text-align:center;max-width:740px;margin:0 auto 30px;padding:0 18px}
+    #dokumentasi-kegiatan>.dok-head h2{color:#fff;font-weight:800;margin-bottom:6px}
+    #dokumentasi-kegiatan>.dok-head p{color:#bcd8ca;margin:0}
+    .dok-marquee{
+        position:relative;z-index:1;width:100%;overflow:hidden;
+        mask-image:linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%);
+        -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%)}
+    .dok-track{display:flex;gap:22px;width:max-content;animation:dokJalan 48s linear infinite}
+    .dok-marquee:hover .dok-track{animation-play-state:paused}
+    .dok-item{
+        position:relative;flex:none;width:440px;height:310px;border-radius:18px;overflow:hidden;
+        border:2px solid rgba(255,193,7,.45);background:#041a10;
+        box-shadow:0 14px 30px rgba(0,0,0,.38)}
+    .dok-item img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .45s ease}
+    .dok-item:hover img{transform:scale(1.05)}
+    .dok-badge{
+        position:absolute;top:12px;left:12px;z-index:2;
+        padding:4px 11px;border-radius:999px;
+        background:var(--kn);color:var(--ht);
+        font-size:.7rem;font-weight:800;letter-spacing:.4px;
+        box-shadow:0 4px 12px rgba(0,0,0,.35)}
+    .dok-caption{
+        position:absolute;left:0;right:0;bottom:0;z-index:2;
+        padding:34px 16px 14px;
+        background:linear-gradient(to top,rgba(2,13,8,.94) 0%,rgba(2,13,8,.72) 62%,transparent 100%);
+        color:#fff;text-align:left}
+    .dok-caption h6{margin:0 0 2px;color:#ffe08a;font-weight:800;font-size:.96rem;line-height:1.3}
+    .dok-caption small{display:block;color:#a7f3d0;font-size:.76rem;font-weight:600;margin-bottom:3px}
+    .dok-caption p{margin:0;color:#e5f3eb;font-size:.8rem;line-height:1.45}
+    @keyframes dokJalan{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @media(max-width:575.98px){.dok-item{width:310px;height:225px}}
+
     .nominal-btn{border:1.5px solid #d1d5db;background:#fff;font-weight:700;border-radius:20px;padding:8px;cursor:pointer;transition:.2s}
     .nominal-btn:hover,.nominal-btn.active{border-color:var(--hj);background:var(--hj);color:#fff}
     #form-donatur .card{box-shadow:var(--bayang)!important}
-    .bank-card{border-radius:14px;border:1.5px dashed var(--hj);background:#fff;transition:.25s}.bank-card:hover{transform:translateX(6px);background:#fffaea}
     #tentang-kami,#testimoni{background-color:var(--tua)!important}
     .sosmed-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:30px;font-weight:700;font-size:.86rem;color:#fff;transition:.2s}
     .sosmed-btn:hover{transform:translateY(-3px);color:#fff;text-decoration:none}
-    .form-line-input{border:0;border-bottom:1.5px solid #9ca3af;border-radius:0;padding-left:4px;background:transparent}
-    .form-line-input:focus{box-shadow:none;border-bottom-color:var(--hj);background:transparent}
+
+    /* Animasi Scroll & Koin */
+    .muncul{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+    .muncul.tampil{opacity:1;transform:none}
+    .koin{position:fixed;top:-24px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc107 60%,#b87900);box-shadow:0 0 10px rgba(255,193,7,.65);pointer-events:none;z-index:60;animation:jatuh 2.8s linear forwards}
+
     @keyframes naik{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
     @keyframes geser{to{background-position:560px 280px}}
     @keyframes kilau{to{background-position:200%}}
@@ -101,68 +140,51 @@
     /* ===== Kartu ayat ===== */
     .mihrab{position:relative;padding:4px;border-radius:190px 190px 28px 28px;overflow:hidden;box-shadow:0 0 50px rgba(255,193,7,.25),0 30px 60px rgba(0,0,0,.55);animation:naik 1s .3s both,apung 6s 1.4s ease-in-out infinite}
     .cincin{position:absolute;top:50%;left:50%;width:1200px;height:1200px;margin:-600px;background:conic-gradient(#ffc107,#00351f 20%,#12d27a 40%,#00351f 60%,#ffe08a 80%,#ffc107);animation:putar 8s linear infinite}
-    .dalam{position:relative;overflow:hidden;border-radius:187px 187px 25px 25px;background:linear-gradient(165deg,#0a5c36,#032416 55%,#020805);padding:42px 30px 26px;text-align:center;color:#fff}
+    .dalam{position:relative;overflow:hidden;border-radius:187px 187px 25px 25px;background:linear-gradient(165deg,#0a5c36,#032416 55%,#020805);padding:36px 30px 26px;text-align:center;color:#fff}
     .dalam>.pola{position:absolute;inset:0;animation:geser 25s linear infinite}
     .dalam>*:not(.pola){position:relative}
-    .bintang8{width:64px;height:64px;margin:0 auto 22px}
-    .bintang8 i{position:absolute;inset:8px;border:2px solid #ffc107;border-radius:8px;animation:putar 12s linear infinite}
-    .bintang8 i+i{animation:putar2 12s linear infinite}
-    .bintang8 b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffc107;font-size:1.5rem}
-    .dalam .arab{font-size:1.75rem;color:#ffe08a;min-height:105px;display:flex;align-items:center;justify-content:center;text-shadow:0 0 18px rgba(255,193,7,.55)}
-    .dalam #arti{color:#d9efe3;min-height:72px;font-size:.95rem;margin:10px 0}
-    .dalam #surat{color:#ffc107;letter-spacing:.5px}
-    .waktu{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin:18px 0;overflow:hidden}
+    .dalam .arab{font-size:1.45rem;color:#ffe08a;min-height:92px;display:flex;align-items:center;justify-content:center;text-shadow:0 0 18px rgba(255,193,7,.55)}
+    .waktu{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin:12px 0;overflow:hidden}
     .waktu i{display:block;height:100%;background:linear-gradient(90deg,#12d27a,#ffc107);animation:jalan 7s linear infinite}
     .layanan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
     .layanan span{border:1px solid rgba(255,193,7,.5);background:rgba(255,255,255,.07);border-radius:30px;padding:6px 14px;font-size:.8rem;font-weight:700}
 
-    /* ===== Latar gradasi hitam hijau =====
-       Catatan: #faq-section (FAQ publik) sengaja TIDAK dimasukkan karena punya gaya sendiri
-       di front/faq-public.blade.php. Section media sosial memakai id #media-sosial. */
-    .malam,#katalog-donasi,#kalkulator-zakat,#form-donatur,#pengurus,#berita,#galeri,#media-sosial{
+    /* ===== Latar gradasi hitam hijau ===== */
+    .malam,#katalog-donasi,#form-donatur,#pengurus,#berita,#galeri,#media-sosial{
         position:relative;overflow:hidden;border:0!important;
         background:linear-gradient(135deg,#020604,#062a1a,#0a5c36,#041a10,#010302)!important;
         background-size:300% 300%!important;animation:aurora 16s ease infinite}
-    #kalkulator-zakat,#berita,#media-sosial{animation-delay:-8s}
-    .malam:before,#katalog-donasi:before,#kalkulator-zakat:before,#form-donatur:before{
+    #berita,#media-sosial{animation-delay:-8s}
+    .malam:before,#katalog-donasi:before,#form-donatur:before,#berita:before{
         content:"";position:absolute;inset:0;pointer-events:none;
         background:radial-gradient(circle at 12% 20%,rgba(18,210,122,.22),transparent 32%),radial-gradient(circle at 88% 75%,rgba(255,193,7,.16),transparent 30%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffc107' stroke-opacity='.09'%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Cpath d='M40 12l28 28-28 28-28-28z'/%3E%3C/g%3E%3C/svg%3E")}
     .malam:after{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(#020604,transparent);pointer-events:none}
-    .malam>*,#katalog-donasi>.container,#kalkulator-zakat>.container,#form-donatur>.container{position:relative;z-index:1}
-    .hero-lz .ombak{background:#020604}
-    .hero-lz{background:radial-gradient(circle at 80% 15%,#0b8a4b 0,#00512d 35%,transparent 72%),#020d08}
+    .malam>*,#katalog-donasi>.container,#form-donatur>.container,#berita>.wrap{position:relative;z-index:1}
+    #berita{scroll-margin-top:90px}
+    #berita .judul-lz h2{color:#fff!important}
+    #berita .judul-lz p{color:#bcd8ca!important}
     .malam .angka{margin-top:0;padding-top:10px}
     .malam .angka div,.asnaf article{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,193,7,.25);border-bottom:5px solid #ffc107;color:#e5f3eb;backdrop-filter:blur(6px)}
     .malam .angka b,.asnaf h6{color:#ffc107!important}
     .asnaf p{color:#cfe6da!important}
     .asnaf article:hover{background:linear-gradient(160deg,#0a7a46,#03150d)!important;box-shadow:0 0 30px rgba(255,193,7,.35)}
-    .malam .judul-lz h2,#katalog-donasi h2,#kalkulator-zakat .text-center h2{color:#fff!important}
-    .malam .judul-lz p,#katalog-donasi .text-center p,#kalkulator-zakat .text-center p{color:#bcd8ca!important}
+    .malam .judul-lz h2,#katalog-donasi h2{color:#fff!important}
+    .malam .judul-lz p,#katalog-donasi .text-center p{color:#bcd8ca!important}
     .malam .judul-lz .arab{color:#ffe08a;text-shadow:0 0 16px rgba(255,193,7,.5)}
     #katalog-donasi .filter-btn{border-radius:30px;border:1px solid #ffc107!important;color:#ffe08a!important;background:transparent!important}
     #katalog-donasi .filter-btn.active,#katalog-donasi .filter-btn:hover{background:#ffc107!important;color:#0f1713!important}
-    #kalkulator-zakat .card{background:#f7fbf9!important;box-shadow:0 0 40px rgba(18,210,122,.25)!important}
     #media-sosial h5{color:#ffc107!important}
     .bintang-naik{position:fixed;bottom:-20px;color:#ffc107;pointer-events:none;z-index:50;opacity:0;animation:terbang linear infinite}
 
     @keyframes aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
     @keyframes putar{to{transform:rotate(360deg)}}
-    @keyframes putar2{from{transform:rotate(45deg)}to{transform:rotate(-315deg)}}
     @keyframes apung{50%{transform:translateY(-12px)}}
     @keyframes jalan{from{width:0}to{width:100%}}
     @keyframes terbang{10%{opacity:.8}90%{opacity:.5}100%{transform:translate(60px,-105vh) rotate(360deg);opacity:0}}
 
-    .dalam{padding-top:36px}
     .kop small{display:block;letter-spacing:7px;color:#d9efe3;font-weight:700}
     .kop strong{display:block;font-size:2.1rem;line-height:1.2;font-weight:800;color:#ffc107;text-shadow:0 3px 0 #6b4c00,0 0 22px rgba(255,193,7,.45)}
-    .ilus{display:block;width:100%;max-width:330px;max-height:232px;object-fit:contain;margin:8px auto}
-    .karung{animation:angkat 3s ease-in-out infinite}
-    .koin2 circle{animation:angkat 2.2s ease-in-out infinite}.koin2 circle+circle{animation-delay:-.8s}
     .takaran{display:inline-block;background:linear-gradient(90deg,#ffd54a,#e5a100);color:#0f1713;border-radius:30px;padding:6px 18px;margin-bottom:12px}
-    .dalam #ayat-kotak{border-top:1px solid rgba(255,193,7,.35);padding-top:8px}
-    .dalam .arab{font-size:1.45rem;min-height:92px}
-    .dalam #arti{min-height:58px;margin:4px 0 8px;font-size:.88rem}
-    .waktu{margin:12px 0}
     @keyframes angkat{50%{transform:translateY(-7px)}}
     .foto3d{display:block;width:100%;height:300px;object-fit:cover;border-radius:18px;margin:12px 0;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 2px rgba(255,193,7,.6);animation:angkat 5s ease-in-out infinite}
 
@@ -190,92 +212,70 @@
     .khas-btn.garis:hover{background:var(--kn);color:var(--ht)}
     @media(max-width:575px){.khas-card{border-radius:60px 60px 18px 18px}}
 
-    /* ===== Kalkulator Zakat: tampilan 3 langkah, ringkas supaya hasil langsung terlihat tanpa scroll ===== */
-    #kalkulator-zakat{padding-top:24px!important;padding-bottom:26px!important}
-    #kalkulator-zakat .row.mb-3{margin-bottom:.6rem!important}
-    #kalkulator-zakat .text-center h2{font-size:1.6rem;margin-bottom:.25rem}
-    #kalkulator-zakat .text-center p{margin-bottom:.4rem}
-    #kalkulator-zakat .zk-langkah{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
-    #kalkulator-zakat .zk-langkah span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,193,7,.4);color:#ffe08a;font-weight:700;font-size:.78rem}
-    #kalkulator-zakat .zk-langkah b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--kn);color:var(--ht);font-size:.72rem}
-    #kalkulator-zakat .zk-wrap{max-width:1060px;margin:0 auto}
-    #kalkulator-zakat .zk-shell{background:#fff;color:#1f2937;border-radius:20px;overflow:hidden;border-top:5px solid var(--kn);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px rgba(18,210,122,.18)}
-
-    /* Langkah 1: pilihan jenis zakat */
-    #kalkulator-zakat .zk-top{padding:10px 18px 12px;background:linear-gradient(135deg,#00351f,#007a3d)}
-    #kalkulator-zakat .zk-top-label{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:#ffe08a;font-weight:800;font-size:.84rem;letter-spacing:.3px}
-    #kalkulator-zakat .zk-top-label b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--kn);color:var(--ht);font-size:.78rem}
-    #kalkulator-zakat .zk-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0;padding:0}
-    #kalkulator-zakat .zk-tabs .list-group-item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;min-height:42px;padding:5px 10px;margin:0;text-align:left;border:2px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:.76rem;line-height:1.2;cursor:pointer;transition:.2s}
-    #kalkulator-zakat .zk-tabs .list-group-item:hover{background:rgba(255,255,255,.16);border-color:var(--kn);transform:translateY(-2px)}
-    #kalkulator-zakat .zk-tabs .list-group-item.active{background:var(--kn);border-color:var(--kn);color:var(--ht);padding:5px 10px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
-    #kalkulator-zakat .zk-ico{font-size:1.15rem;line-height:1;flex-shrink:0}
-
-    /* Isi panel */
-    #kalkulator-zakat .zk-body{padding:14px 20px 12px}
-    #kalkulator-zakat .zk-judul{margin:0 0 3px;font-weight:800;font-size:1.1rem;color:#00351f}
-    #kalkulator-zakat .zk-desc{margin:0 0 7px;color:#4b5563;font-size:.8rem;line-height:1.5}
-    #kalkulator-zakat .zk-chips{display:flex;flex-wrap:wrap;gap:6px}
-    #kalkulator-zakat .zk-chip{padding:3px 10px;border-radius:30px;background:#fff6d6;border:1px solid #f3dd8b;color:#6b4c00;font-size:.72rem;font-weight:600}
-    #kalkulator-zakat .zk-chip b{font-weight:800}
-    #kalkulator-zakat .zk-step{display:flex;align-items:center;gap:8px;margin:10px 0 7px;color:#00351f;font-weight:800;font-size:.88rem}
-    #kalkulator-zakat .zk-step b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#00351f;color:var(--kn);font-size:.76rem;flex-shrink:0}
-
-    /* Kolom isian */
-    #kalkulator-zakat .zk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px}
-    #kalkulator-zakat .zk-full{grid-column:1/-1}
-    #kalkulator-zakat .zk-label{display:block;margin:0 0 3px;color:#111827;font-weight:800;font-size:.78rem}
-    #kalkulator-zakat .zk-field{display:flex;align-items:stretch;border:2px solid #c9d6cf;border-radius:10px;background:#fff;overflow:hidden;transition:.2s}
-    #kalkulator-zakat .zk-field:focus-within{border-color:var(--hj);box-shadow:0 0 0 3px rgba(0,122,61,.16)}
-    #kalkulator-zakat .zk-unit{display:flex;align-items:center;padding:0 10px;background:#ecfdf5;color:#00552a;font-weight:800;font-size:.82rem;white-space:nowrap}
-    #kalkulator-zakat .zk-input{flex:1;min-width:0;width:100%;height:38px!important;padding:0 10px!important;border:0!important;border-radius:0!important;outline:0;box-shadow:none!important;background:#fff!important;color:#111827;font-size:.92rem!important;font-weight:700}
-    #kalkulator-zakat .zk-input::placeholder{color:#9ca3af;font-weight:600}
-    #kalkulator-zakat .zk-input[readonly]{background:#f3f4f6!important;color:#374151}
-    #kalkulator-zakat .zk-help{display:block;margin-top:2px;color:#6b7280;font-size:.68rem;line-height:1.3}
-
-    /* Kartu hasil */
-    #kalkulator-zakat .zk-hasil{padding:11px 14px;border-radius:14px;border:2px solid var(--kn);background:linear-gradient(135deg,#00351f,#007a3d);color:#fff}
-    #kalkulator-zakat .zk-hasil-label{display:block;margin-bottom:2px;color:#ffe08a;font-weight:800;font-size:.72rem;letter-spacing:1px;text-transform:uppercase}
-    #kalkulator-zakat .zk-hasil-angka{display:block;width:100%;height:auto!important;padding:0!important;border:0!important;outline:0;box-shadow:none!important;background:transparent!important;color:var(--kn)!important;font-size:1.6rem!important;font-weight:800;line-height:1.25}
-    #kalkulator-zakat .zk-hasil-status{display:block;margin-top:4px;color:#d9efe3!important;font-size:.74rem;line-height:1.4}
-    #kalkulator-zakat .zk-teks .zk-hasil-angka{font-size:.95rem!important;line-height:1.5;color:#fff!important}
-
-    /* Tombol utama */
-    #kalkulator-zakat .zk-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#ffd54a,#ffb300);color:var(--ht);font-weight:800;font-size:.9rem;text-transform:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,179,0,.35);transition:.25s}
-    #kalkulator-zakat .zk-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,179,0,.5)}
-
-    /* Kotak bantuan */
-    #kalkulator-zakat .zk-bantu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 14px;border:1.5px dashed #9bc9b0;border-radius:12px;background:#f4f9f6}
-    #kalkulator-zakat .zk-bantu strong{display:block;color:#00351f;font-size:.86rem}
-    #kalkulator-zakat .zk-bantu span{display:block;color:#4b5563;font-size:.76rem;line-height:1.4}
-    #kalkulator-zakat .zk-wa{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:#16a34a;color:#fff;font-weight:800;font-size:.82rem;text-decoration:none;transition:.2s}
-    #kalkulator-zakat .zk-wa:hover{background:#15803d;color:#fff;text-decoration:none;transform:translateY(-2px)}
-
-    /* Isian di kiri, hasil di kanan (mulai tablet ke atas) supaya hasil langsung terlihat tanpa scroll */
-    #kalkulator-zakat .zk-kanan{margin-top:10px;padding:12px;border:1px solid #dbe7e0;border-radius:16px;background:#f4f9f6}
-    #kalkulator-zakat .zk-kanan .zk-step{margin-top:0}
-    @media(min-width:768px){
-        #kalkulator-zakat .calc-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 20px;align-items:start}
-        #kalkulator-zakat .zk-kanan{margin-top:0;position:sticky;top:90px}
+    /* ===== KALKULATOR ZAKAT ===== */
+    #kalkulator-zakat{
+        position:relative;padding:72px 0 80px!important;border:0!important;overflow:visible;
+        background:#f3f6f3!important;animation:none!important;color:#1f2937}
+    #kalkulator-zakat:before,#kalkulator-zakat:after{display:none!important}
+    #kalkulator-zakat .kz-wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+    #kalkulator-zakat .kz-head{max-width:620px;margin:0 0 28px}
+    #kalkulator-zakat .kz-title{margin:0 0 8px;color:#0f1713;font-size:2rem;font-weight:800;line-height:1.2}
+    #kalkulator-zakat .kz-lead{margin:0;color:#52605a;font-size:1rem;line-height:1.7}
+    #kalkulator-zakat .kz-shell{background:#fff;border:1px solid #dde5df;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,19,.04),0 12px 32px rgba(15,23,19,.06)}
+    #kalkulator-zakat .kz-tabs{display:flex;gap:0;margin:0;padding:0 12px;overflow-x:auto;background:#fafcfb;border-bottom:1px solid #dde5df;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #kalkulator-zakat .kz-tabs::-webkit-scrollbar{display:none}
+    #kalkulator-zakat .kz-tabs .kz-tab{flex:0 0 auto;position:relative;margin:0;padding:16px 16px 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#5b6962;font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
+    #kalkulator-zakat .kz-tabs .kz-tab:hover{color:#00351f;background:transparent}
+    #kalkulator-zakat .kz-tabs .kz-tab.active{background:transparent;color:#00351f;font-weight:800;border-bottom-color:#007a3d}
+    #kalkulator-zakat .kz-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+    #kalkulator-zakat .kz-panel.d-none{display:none!important}
+    #kalkulator-zakat .kz-form{padding:32px 36px 36px}
+    #kalkulator-zakat .kz-judul{margin:0 0 6px;color:#0f1713;font-size:1.35rem;font-weight:800;line-height:1.3}
+    #kalkulator-zakat .kz-desc{margin:0 0 6px;color:#52605a;font-size:.95rem;line-height:1.7}
+    #kalkulator-zakat .kz-info{margin:0 0 26px;color:#007a3d;font-size:.88rem;font-weight:700;line-height:1.6}
+    #kalkulator-zakat .kz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    #kalkulator-zakat .kz-full{grid-column:1/-1}
+    #kalkulator-zakat .kz-field label{display:block;margin:0 0 6px;color:#1f2937;font-size:.9rem;font-weight:700}
+    #kalkulator-zakat .kz-box{display:flex;align-items:stretch;border:1px solid #c5d0c9;border-radius:8px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+    #kalkulator-zakat .kz-box:focus-within{border-color:#007a3d;box-shadow:0 0 0 3px rgba(0,122,61,.14)}
+    #kalkulator-zakat .kz-aff{display:flex;align-items:center;padding:0 14px;background:#f3f6f3;color:#3f4f47;font-size:.9rem;font-weight:700;white-space:nowrap}
+    #kalkulator-zakat .kz-aff.pre{border-right:1px solid #dde5df}
+    #kalkulator-zakat .kz-aff.suf{border-left:1px solid #dde5df}
+    #kalkulator-zakat .kz-input{flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0 14px;border:0;border-radius:0;outline:0;box-shadow:none;background:#fff;color:#111827;font-family:inherit;font-size:1rem;font-weight:600}
+    #kalkulator-zakat .kz-input::placeholder{color:#9aa6a0;font-weight:500}
+    #kalkulator-zakat .kz-input[readonly]{background:#f6f8f7;color:#374151}
+    #kalkulator-zakat select.kz-input{cursor:pointer}
+    #kalkulator-zakat .kz-field small{display:block;margin-top:6px;color:#6b7872;font-size:.8rem;line-height:1.5}
+    #kalkulator-zakat .kz-result{display:flex;flex-direction:column;padding:32px 32px 36px;background:#f6f9f7;border-left:1px solid #dde5df}
+    #kalkulator-zakat .kz-r-label{display:block;margin:0 0 10px;color:#52605a;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    #kalkulator-zakat .kz-amount{display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;background:transparent;color:#00351f;font-family:inherit;font-size:2.4rem;font-weight:800;line-height:1.15;word-break:break-word}
+    #kalkulator-zakat .kz-result.kz-text .kz-amount{font-size:1.1rem;font-weight:700;line-height:1.65}
+    #kalkulator-zakat .kz-status{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #dde5df;color:#52605a;font-size:.9rem;line-height:1.65}
+    #kalkulator-zakat .kz-cta{display:block;width:100%;margin:24px 0 0;padding:14px 18px;border:0;border-radius:8px;background:#ffc107;color:#0f1713;font-family:inherit;font-size:.95rem;font-weight:800;text-align:center;cursor:pointer;transition:background .15s}
+    #kalkulator-zakat .kz-cta:hover{background:#f0b400}
+    #kalkulator-zakat .kz-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:16px 36px;border-top:1px solid #dde5df;background:#fafcfb;color:#52605a;font-size:.88rem}
+    #kalkulator-zakat .kz-foot a{color:#007a3d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    #kalkulator-zakat .kz-foot a:hover{color:#00351f}
+    @media(max-width:991.98px){
+        #kalkulator-zakat{padding:56px 0 60px!important}
+        #kalkulator-zakat .kz-panel{grid-template-columns:1fr}
+        #kalkulator-zakat .kz-result{border-left:0;border-top:1px solid #dde5df;padding:26px 24px 30px}
+        #kalkulator-zakat .kz-form{padding:26px 24px 28px}
+        #kalkulator-zakat .kz-foot{padding:14px 24px}
+    }
+    @media(max-width:575.98px){
+        #kalkulator-zakat{padding:44px 0 48px!important}
+        #kalkulator-zakat .kz-wrap{padding:0 12px}
+        #kalkulator-zakat .kz-title{font-size:1.55rem}
+        #kalkulator-zakat .kz-tabs{padding:0 4px}
+        #kalkulator-zakat .kz-tabs .kz-tab{padding:14px 12px 12px;font-size:.85rem}
+        #kalkulator-zakat .kz-form,#kalkulator-zakat .kz-result{padding:22px 16px 26px}
+        #kalkulator-zakat .kz-grid{grid-template-columns:1fr;gap:16px}
+        #kalkulator-zakat .kz-amount{font-size:2rem}
+        #kalkulator-zakat .kz-foot{padding:14px 16px}
     }
 
-    @media(max-width:767px){
-        #kalkulator-zakat{padding-top:18px!important;padding-bottom:20px!important}
-        #kalkulator-zakat .zk-top{padding:10px 12px 10px}
-        #kalkulator-zakat .zk-tabs{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-        #kalkulator-zakat .zk-tabs .list-group-item{flex:0 0 auto;min-width:150px}
-        #kalkulator-zakat .zk-body{padding:12px 12px}
-        #kalkulator-zakat .zk-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-        #kalkulator-zakat .zk-help{display:none}
-        #kalkulator-zakat .zk-judul{font-size:1.05rem}
-        #kalkulator-zakat .zk-hasil-angka{font-size:1.45rem!important}
-        #kalkulator-zakat .zk-wa{width:100%;justify-content:center}
-    }
-    @media(max-width:420px){
-        #kalkulator-zakat .zk-grid{grid-template-columns:1fr}
-    }
-
-    /* ===== Formulir Donasi: profesional, tegas, selaras dengan brosur ===== */
+    /* ===== Formulir Donasi ===== */
     #form-donatur{padding-top:56px!important;padding-bottom:56px!important}
     #form-donatur .fd-head{max-width:720px;margin:0 auto 30px}
     #form-donatur .fd-head h2{color:#fff;font-weight:800;font-size:1.9rem;margin-bottom:6px}
@@ -332,10 +332,8 @@
     #form-donatur .fd-pay-label{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#00351f;font-weight:800;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
     #form-donatur .fd-pay-label:after{content:"";flex:1;height:2px;background:#e5efe9}
     #form-donatur .fd-qris{display:flex;flex-direction:column;align-items:center;margin-bottom:20px;padding:16px;border:2px solid #dbe7e0;border-radius:14px;background:#f4f9f6}
-    /* Kotak QRIS mengikuti bentuk & ukuran gambar yang diunggah (poster tegak maupun persegi) */
     #form-donatur .fd-qris-box{display:flex;align-items:center;justify-content:center;width:100%;max-width:300px;border-radius:12px;background:#fff;border:2px dashed #9bc9b0;overflow:hidden;text-align:center;color:#6b7280;font-size:.8rem;font-weight:700;line-height:1.5}
     #form-donatur .fd-qris-box img{display:block;width:100%;height:auto}
-    /* Saat QRIS belum diunggah: tampilkan kotak persegi sebagai penanda */
     #form-donatur .fd-qris-box.kosong{max-width:230px;aspect-ratio:1/1}
     #form-donatur .fd-qris-box em{font-style:normal;padding:12px}
     #form-donatur .fd-qris-box em b{display:block;margin-bottom:4px;color:#00351f;font-size:1.05rem}
@@ -392,9 +390,13 @@
 
 @section('content')
 
-<!-- 1. HERO SECTION -->
 @php
-    $konten = \Illuminate\Support\Facades\Schema::hasTable('contents') ? \App\Models\Content::latest()->get()->groupBy('type') : collect();
+    // Ambil konten dari controller atau fallback query langsung bila dibuka lewat route lain
+    $konten = $konten ?? (
+        \Illuminate\Support\Facades\Schema::hasTable('contents')
+            ? \App\Models\Content::orderByDesc('id')->get()->groupBy('type')
+            : collect()
+    );
 
     // Harga & nishab dari Pengaturan admin (nilai awal dipakai bila belum diisi)
     $pengaturan = $setting ?? null;
@@ -403,17 +405,17 @@
     $nisabEmas  = (int) optional($pengaturan)->nisab_gold_gram   ?: 85;
     $nisabPerak = (int) optional($pengaturan)->nisab_silver_gram ?: 595;
 
-    // Rekening, kontak, dan gambar dari Pengaturan admin (nilai awal dipakai bila belum diisi)
+    // Rekening, kontak, dan gambar dari Pengaturan admin
     $isi = fn ($nilai, $awal) => filled($nilai) ? $nilai : $awal;
-    $briNo    = $isi(optional($pengaturan)->bri_account, '0049-01-016226-53-3');
-    $bsiNo    = $isi(optional($pengaturan)->bsi_account, '7776555651');
-    $briAn    = $isi(optional($pengaturan)->bri_holder, 'LAZISNU MAGETAN');
-    $bsiAn    = $isi(optional($pengaturan)->bsi_holder, 'UPZIS LAZISNU KABUPATEN MAGETAN');
-    $cpHanif  = $isi(optional($pengaturan)->cp_hanif, '0813-3369-3523');
-    $cpKholis = $isi(optional($pengaturan)->cp_kholis, '0857-3266-6747');
+    $briNo     = $isi(optional($pengaturan)->bri_account, '0049-01-016226-53-3');
+    $bsiNo     = $isi(optional($pengaturan)->bsi_account, '7776555651');
+    $briAn     = $isi(optional($pengaturan)->bri_holder, 'LAZISNU MAGETAN');
+    $bsiAn     = $isi(optional($pengaturan)->bsi_holder, 'UPZIS LAZISNU KABUPATEN MAGETAN');
+    $cpHanif   = $isi(optional($pengaturan)->cp_hanif, '0813-3369-3523');
+    $cpKholis  = $isi(optional($pengaturan)->cp_kholis, '0857-3266-6747');
     $alamatSek = $isi(optional($pengaturan)->secretariat, 'Jl. MT Haryono Permai IX, No. 09 Kab. Magetan, 63311, Jawa Timur');
 
-    // Nomor WhatsApp admin (dari CP Hanif) dalam format internasional untuk tautan wa.me
+    // Nomor WhatsApp admin (dari CP Hanif) dalam format internasional
     $digitWa = preg_replace('/\D/', '', $cpHanif);
     $waAdmin = str_starts_with($digitWa, '0') ? '62' . substr($digitWa, 1) : $digitWa;
 
@@ -423,7 +425,88 @@
     $heroUrl = filled(optional($pengaturan)->hero_image)
         ? asset('storage/' . $pengaturan->hero_image)
         : (file_exists(public_path('images/zakat.png')) ? asset('images/zakat.png') : null);
+
+    // Helper pencari foto di public/front/images/ (dan fallback public/images/)
+    $cariFotoLokal = function (array $prefixes) {
+        $hasil = [];
+        $folderList = ['front/images', 'images'];
+        foreach ($prefixes as $prefix) {
+            foreach ($folderList as $folder) {
+                $matches = glob(public_path($folder . '/' . $prefix . '*')) ?: [];
+                usort($matches, fn ($a, $b) => strlen($a) <=> strlen($b));
+                foreach ($matches as $fullPath) {
+                    if (is_file($fullPath)) {
+                        $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
+                        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+                            $hasil[] = asset($folder . '/' . basename($fullPath));
+                            break 2;
+                        }
+                    }
+                }
+            }
+        }
+        return array_values(array_unique($hasil));
+    };
+
+    // Pemetaan foto asli untuk masing-masing 5 Pilar Program
+    $fotoPilarLokal = [
+        'kemanusiaan' => $cariFotoLokal(['IMG_0508', 'IMG_0509', 'IMG_0515', 'IMG_0519']),
+        'cerdas'      => $cariFotoLokal(['nu-carecerdas', 'nu-carecerdas2', 'IMG_0547']),
+        'sehat'       => $cariFotoLokal(['IMG_0512', 'IMG_0513']),
+        'berdaya'     => $cariFotoLokal(['IMG_0520', 'IMG_0514']),
+        'hijau'       => $cariFotoLokal(['IMG_0510', 'IMG_0516', 'IMG_0517']),
+    ];
+
+    // Gabungkan Galeri dari Super Admin (urutan paling depan + keterangan) & foto dokumentasi lokal
+    $daftarGaleri = collect();
+
+    if ($konten->has('galeri')) {
+        foreach ($konten['galeri'] as $itemGaleri) {
+            $imgGaleri = filled($itemGaleri->image)
+                ? asset('storage/' . $itemGaleri->image)
+                : asset('images/logo1.png');
+
+            $daftarGaleri->push([
+                'img'      => $imgGaleri,
+                'title'    => $itemGaleri->title,
+                'subtitle' => $itemGaleri->subtitle,
+                'body'     => $itemGaleri->body,
+                'is_admin' => true,
+            ]);
+        }
+    }
+
+    $sudahAdaFoto = $daftarGaleri->pluck('img')->all();
+    foreach (['front/images', 'images'] as $folderDok) {
+        $filesDok = glob(public_path($folderDok . '/*')) ?: [];
+        natsort($filesDok);
+        foreach ($filesDok as $fileDok) {
+            if (!is_file($fileDok)) {
+                continue;
+            }
+            $namaFile = basename($fileDok);
+            if (!preg_match('/^(img_|nu-care|dok|kegiatan|galeri)/i', $namaFile)) {
+                continue;
+            }
+            $ext = strtolower(pathinfo($fileDok, PATHINFO_EXTENSION));
+            if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+                continue;
+            }
+            $urlDok = asset($folderDok . '/' . $namaFile);
+            if (!in_array($urlDok, $sudahAdaFoto, true)) {
+                $sudahAdaFoto[] = $urlDok;
+                $daftarGaleri->push([
+                    'img'      => $urlDok,
+                    'title'    => null,
+                    'subtitle' => null,
+                    'body'     => null,
+                    'is_admin' => false,
+                ]);
+            }
+        }
+    }
 @endphp
+
 @php
     $heroList = collect($heroSlides ?? [])->map(fn ($s) => [
         'theme'  => $s->theme,
@@ -444,7 +527,6 @@
         'chips'  => $s->chip_list,
     ])->values();
 
-    // Belum ada slide di database: tampilkan slide Zakat Fitrah bawaan
     if ($heroList->isEmpty()) {
         $heroList = collect([[
             'theme'  => 'zakat',
@@ -467,14 +549,16 @@
     }
     $jumlahSlide = $heroList->count();
 @endphp
+
+<!-- 1. HERO SECTION -->
 <section class="hero-lz {{ $jumlahSlide < 2 ? 'hs-single' : '' }}" aria-roledescription="carousel" aria-label="Banner utama">
     <div class="pola"></div>
     <div class="bulan"></div>
     <div class="lentera" style="left:4%"></div>
     <div class="lentera" style="left:52%;height:45px;animation-delay:-2s"></div>
-    <span class="bintang" style="top:12%;left:30%">✦</span>
-    <span class="bintang" style="top:22%;right:24%;font-size:22px;animation-delay:-1s">✦</span>
-    <span class="bintang" style="bottom:22%;left:46%;animation-delay:-1.6s">✦</span>
+    <span class="bintang" style="top:12%;left:30%">&#10022;</span>
+    <span class="bintang" style="top:22%;right:24%;font-size:22px;animation-delay:-1s">&#10022;</span>
+    <span class="bintang" style="bottom:22%;left:46%;animation-delay:-1.6s">&#10022;</span>
 
     <div class="wrap hs" id="heroSlider" style="--hs-dur:8s">
         <div class="hs-track">
@@ -546,7 +630,7 @@
         </div>
         <div class="asnaf">
             <article class="muncul"><i><span>1</span></i><h6 class="font-weight-bold">Fakir</h6><p class="text-muted">Hampir tidak punya harta maupun penghasilan.</p></article>
-            <article class="muncul"><i><span>2</span></i><h6 class="font-weight-bold">Miskin</h6><p class="text-muted">Punya penghasilan, tetapi belum mencukupi kebutuhan.</p></article>
+            <article class="muncul"><i><span>2</span></i><h6 class="font-weight-bold">Miskin</h6><p class="text-muted">Punya penghasilan, tetapi belum mencupi kebutuhan.</p></article>
             <article class="muncul"><i><span>3</span></i><h6 class="font-weight-bold">Amil</h6><p class="text-muted">Petugas yang menghimpun dan menyalurkan zakat.</p></article>
             <article class="muncul"><i><span>4</span></i><h6 class="font-weight-bold">Muallaf</h6><p class="text-muted">Orang yang dikuatkan hatinya dalam Islam.</p></article>
             <article class="muncul"><i><span>5</span></i><h6 class="font-weight-bold">Riqab</h6><p class="text-muted">Pembebasan dari perbudakan.</p></article>
@@ -557,7 +641,7 @@
     </div>
 </div>
 
-<!-- 2. KATALOG 5 PILAR PROGRAM KAMI + FILTER -->
+<!-- 2. KATALOG 5 PILAR PROGRAM KAMI -->
 <section class="section py-5" id="katalog-donasi">
     <div class="container">
         <div class="row justify-content-center text-center mb-4">
@@ -587,15 +671,36 @@
             ];
             $daftarProgram = $programs ?? collect();
         @endphp
-        <div class="row" id="campaign-list">
+        <div class="campaign-grid" id="campaign-list">
             @forelse($daftarProgram as $p)
                 @php
                     $meta = $pilar[$p->pilar_code] ?? [strtoupper($p->pilar_code), 'badge-secondary', 'service-1'];
-                    $gambar = $p->image ? asset('storage/'.$p->image) : asset('front/images/service/'.$meta[2].'.jpg');
+                    $fotoSlideKartu = [];
+                    if (!empty($p->image)) {
+                        $fotoSlideKartu[] = asset('storage/' . $p->image);
+                    }
+                    $fotoLokalPilar = $fotoPilarLokal[$p->pilar_code] ?? ($fotoPilarLokal['kemanusiaan'] ?? []);
+                    $fotoSlideKartu = array_values(array_unique(array_merge($fotoSlideKartu, $fotoLokalPilar)));
+                    if (empty($fotoSlideKartu)) {
+                        $fotoSlideKartu[] = asset('front/images/service/' . $meta[2] . '.jpg');
+                    }
                 @endphp
-                <div class="col-lg-4 col-md-6 mb-4 campaign-item" data-category="{{ $p->pilar_code }}">
+                <div class="campaign-item" data-category="{{ $p->pilar_code }}">
                     <div class="card h-100 shadow-sm campaign-card bg-white">
-                        <img src="{{ $gambar }}" class="card-img-top" alt="{{ $p->title }}" style="height: 200px; object-fit: cover;">
+                        <div class="campaign-media" data-autoslide>
+                            @foreach($fotoSlideKartu as $idxFoto => $srcFoto)
+                                <div class="media-frame {{ $idxFoto === 0 ? 'aktif' : '' }}">
+                                    <img src="{{ $srcFoto }}" alt="{{ $p->title }}" loading="lazy">
+                                </div>
+                            @endforeach
+                            @if(count($fotoSlideKartu) > 1)
+                                <div class="media-dots">
+                                    @foreach($fotoSlideKartu as $idxFoto => $srcFoto)
+                                        <button type="button" class="media-dot {{ $idxFoto === 0 ? 'aktif' : '' }}" data-slide-to="{{ $idxFoto }}" aria-label="Foto {{ $idxFoto + 1 }}"></button>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
                         <div class="card-body d-flex flex-column">
                             <span class="badge {{ $meta[1] }} mb-2" style="width: fit-content;">{{ $meta[0] }}</span>
                             <h5 class="card-title font-weight-bold text-dark">{{ $p->title }}</h5>
@@ -610,19 +715,66 @@
                                     <div class="progress-bar progress-bar-nu" style="width: {{ $p->progress_percent }}%;"></div>
                                 </div>
                                 <div class="small text-muted mb-3">Target: Rp {{ number_format($p->target_amount, 0, ',', '.') }}</div>
-                                <a href="#form-donatur" onclick='pilihProgram({{ $p->id }}, @js($p->title))' class="btn btn-main-2 btn-block btn-sm py-2">Donasi Program Ini</a>
+                                <a href="#form-donatur" onclick='pilihProgram({{ $p->id }}, @js($p->title))' class="btn btn-main-2 btn-block py-2">Donasi Program Ini</a>
                             </div>
                         </div>
                     </div>
                 </div>
             @empty
-                <div class="col-12 text-center py-4" style="color:#bcd8ca">
+                <div class="text-center py-4" style="grid-column:1/-1;color:#bcd8ca">
                     Program donasi akan segera ditampilkan. Sementara itu Anda tetap dapat berdonasi lewat formulir di bawah.
                 </div>
             @endforelse
         </div>
     </div>
 </section>
+
+<!-- 2A. DOKUMENTASI KEGIATAN BERJALAN OTOMATIS (TARGET NAVBAR 06. GALERI DOKUMENTASI) -->
+<div id="galeri" style="scroll-margin-top:90px"></div>
+@if($daftarGaleri->isNotEmpty())
+<section id="dokumentasi-kegiatan" aria-label="Dokumentasi Kegiatan LAZISNU Magetan">
+    <div class="dok-head">
+        <div class="gold-ribbon mb-3">GALERI DOKUMENTASI</div>
+        <h2>Jejak Pentasyarufan &amp; Aksi Nyata</h2>
+        <p>Dokumentasi penyaluran amanah zakat, infak, dan sedekah kepada masyarakat Kabupaten Magetan.</p>
+    </div>
+
+    <div class="dok-marquee">
+        <div class="dok-track">
+            @foreach($daftarGaleri as $dok)
+                <div class="dok-item">
+                    @if($dok['is_admin'])
+                        <span class="dok-badge">BARU</span>
+                    @endif
+                    <img src="{{ $dok['img'] }}" alt="{{ $dok['title'] ?? 'Dokumentasi Kegiatan LAZISNU Magetan' }}" loading="lazy">
+                    @if($dok['title'] || $dok['subtitle'] || $dok['body'])
+                        <div class="dok-caption">
+                            @if($dok['title'])<h6>{{ $dok['title'] }}</h6>@endif
+                            @if($dok['subtitle'])<small>{{ $dok['subtitle'] }}</small>@endif
+                            @if($dok['body'])<p>{{ \Illuminate\Support\Str::limit($dok['body'], 110) }}</p>@endif
+                        </div>
+                    @endif
+                </div>
+            @endforeach
+            @foreach($daftarGaleri as $dok)
+                <div class="dok-item" aria-hidden="true">
+                    @if($dok['is_admin'])
+                        <span class="dok-badge">BARU</span>
+                    @endif
+                    <img src="{{ $dok['img'] }}" alt="" loading="lazy">
+                    @if($dok['title'] || $dok['subtitle'] || $dok['body'])
+                        <div class="dok-caption">
+                            @if($dok['title'])<h6>{{ $dok['title'] }}</h6>@endif
+                            @if($dok['subtitle'])<small>{{ $dok['subtitle'] }}</small>@endif
+                            @if($dok['body'])<p>{{ \Illuminate\Support\Str::limit($dok['body'], 110) }}</p>@endif
+                        </div>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <!-- 2B. PROGRAM KHAS & LAYANAN JEMPUT ZAKAT -->
 @php
@@ -661,7 +813,9 @@
                     <span class="khas-sub">Zakat, Infak, dan Sedekah</span>
                     <p>Tim amil siap menjemput zakat, infak, atau sedekah langsung ke rumah maupun kantor Anda.</p>
                     <div class="khas-aksi">
-                        <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanJemput) }}" target="_blank" rel="noopener" class="khas-btn"><i class="icofont-whatsapp mr-1"></i> Minta Dijemput</a>
+                        <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanJemput) }}" target="_blank" rel="noopener noreferrer" class="khas-btn">
+                            <i class="icofont-whatsapp mr-1"></i> Minta Dijemput
+                        </a>
                     </div>
                 </article>
             </div>
@@ -675,7 +829,9 @@
                     <p>Layanan konsultasi perhitungan zakat maal, zakat profesi, maupun zakat pertanian.</p>
                     <div class="khas-aksi">
                         <a href="#kalkulator-zakat" class="khas-btn">Hitung Zakat</a>
-                        <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasi) }}" target="_blank" rel="noopener" class="khas-btn garis"><i class="icofont-whatsapp mr-1"></i> Konsultasi</a>
+                        <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasi) }}" target="_blank" rel="noopener noreferrer" class="khas-btn garis">
+                            <i class="icofont-whatsapp mr-1"></i> Konsultasi
+                        </a>
                     </div>
                 </article>
             </div>
@@ -687,82 +843,6 @@
 @php
     $pesanKonsultasiKz = "Assalamu'alaikum Admin NU CARE - LAZISNU PCNU Magetan. Saya ingin berkonsultasi mengenai perhitungan zakat. Mohon bantuannya. Terima kasih.";
 @endphp
-
-@push('styles')
-<style>
-/* ===== KALKULATOR ZAKAT ===== */
-#kalkulator-zakat{
-    position:relative;padding:72px 0 80px!important;border:0!important;overflow:visible;
-    background:#f3f6f3!important;animation:none!important;color:#1f2937}
-#kalkulator-zakat:before,#kalkulator-zakat:after{display:none!important}
-#kalkulator-zakat .kz-wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-
-#kalkulator-zakat .kz-head{max-width:620px;margin:0 0 28px}
-#kalkulator-zakat .kz-title{margin:0 0 8px;color:#0f1713;font-size:2rem;font-weight:800;line-height:1.2}
-#kalkulator-zakat .kz-lead{margin:0;color:#52605a;font-size:1rem;line-height:1.7}
-
-#kalkulator-zakat .kz-shell{background:#fff;border:1px solid #dde5df;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,19,.04),0 12px 32px rgba(15,23,19,.06)}
-
-#kalkulator-zakat .kz-tabs{display:flex;gap:0;margin:0;padding:0 12px;overflow-x:auto;background:#fafcfb;border-bottom:1px solid #dde5df;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#kalkulator-zakat .kz-tabs::-webkit-scrollbar{display:none}
-#kalkulator-zakat .kz-tabs .kz-tab{flex:0 0 auto;position:relative;margin:0;padding:16px 16px 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#5b6962;font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
-#kalkulator-zakat .kz-tabs .kz-tab:hover{color:#00351f;background:transparent}
-#kalkulator-zakat .kz-tabs .kz-tab.active{background:transparent;color:#00351f;font-weight:800;border-bottom-color:#007a3d}
-
-#kalkulator-zakat .kz-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-#kalkulator-zakat .kz-panel.d-none{display:none!important}
-#kalkulator-zakat .kz-form{padding:32px 36px 36px}
-#kalkulator-zakat .kz-judul{margin:0 0 6px;color:#0f1713;font-size:1.35rem;font-weight:800;line-height:1.3}
-#kalkulator-zakat .kz-desc{margin:0 0 6px;color:#52605a;font-size:.95rem;line-height:1.7}
-#kalkulator-zakat .kz-info{margin:0 0 26px;color:#007a3d;font-size:.88rem;font-weight:700;line-height:1.6}
-
-#kalkulator-zakat .kz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#kalkulator-zakat .kz-full{grid-column:1/-1}
-#kalkulator-zakat .kz-field label{display:block;margin:0 0 6px;color:#1f2937;font-size:.9rem;font-weight:700}
-#kalkulator-zakat .kz-box{display:flex;align-items:stretch;border:1px solid #c5d0c9;border-radius:8px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-#kalkulator-zakat .kz-box:focus-within{border-color:#007a3d;box-shadow:0 0 0 3px rgba(0,122,61,.14)}
-#kalkulator-zakat .kz-aff{display:flex;align-items:center;padding:0 14px;background:#f3f6f3;color:#3f4f47;font-size:.9rem;font-weight:700;white-space:nowrap}
-#kalkulator-zakat .kz-aff.pre{border-right:1px solid #dde5df}
-#kalkulator-zakat .kz-aff.suf{border-left:1px solid #dde5df}
-#kalkulator-zakat .kz-input{flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0 14px;border:0;border-radius:0;outline:0;box-shadow:none;background:#fff;color:#111827;font-family:inherit;font-size:1rem;font-weight:600}
-#kalkulator-zakat .kz-input::placeholder{color:#9aa6a0;font-weight:500}
-#kalkulator-zakat .kz-input[readonly]{background:#f6f8f7;color:#374151}
-#kalkulator-zakat select.kz-input{cursor:pointer}
-#kalkulator-zakat .kz-field small{display:block;margin-top:6px;color:#6b7872;font-size:.8rem;line-height:1.5}
-
-#kalkulator-zakat .kz-result{display:flex;flex-direction:column;padding:32px 32px 36px;background:#f6f9f7;border-left:1px solid #dde5df}
-#kalkulator-zakat .kz-r-label{display:block;margin:0 0 10px;color:#52605a;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-#kalkulator-zakat .kz-amount{display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;background:transparent;color:#00351f;font-family:inherit;font-size:2.4rem;font-weight:800;line-height:1.15;word-break:break-word}
-#kalkulator-zakat .kz-result.kz-text .kz-amount{font-size:1.1rem;font-weight:700;line-height:1.65}
-#kalkulator-zakat .kz-status{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #dde5df;color:#52605a;font-size:.9rem;line-height:1.65}
-#kalkulator-zakat .kz-cta{display:block;width:100%;margin:24px 0 0;padding:14px 18px;border:0;border-radius:8px;background:#ffc107;color:#0f1713;font-family:inherit;font-size:.95rem;font-weight:800;text-align:center;cursor:pointer;transition:background .15s}
-#kalkulator-zakat .kz-cta:hover{background:#f0b400}
-
-#kalkulator-zakat .kz-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:16px 36px;border-top:1px solid #dde5df;background:#fafcfb;color:#52605a;font-size:.88rem}
-#kalkulator-zakat .kz-foot a{color:#007a3d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-#kalkulator-zakat .kz-foot a:hover{color:#00351f}
-
-@media(max-width:991.98px){
-    #kalkulator-zakat{padding:56px 0 60px!important}
-    #kalkulator-zakat .kz-panel{grid-template-columns:1fr}
-    #kalkulator-zakat .kz-result{border-left:0;border-top:1px solid #dde5df;padding:26px 24px 30px}
-    #kalkulator-zakat .kz-form{padding:26px 24px 28px}
-    #kalkulator-zakat .kz-foot{padding:14px 24px}
-}
-@media(max-width:575.98px){
-    #kalkulator-zakat{padding:44px 0 48px!important}
-    #kalkulator-zakat .kz-wrap{padding:0 12px}
-    #kalkulator-zakat .kz-title{font-size:1.55rem}
-    #kalkulator-zakat .kz-tabs{padding:0 4px}
-    #kalkulator-zakat .kz-tabs .kz-tab{padding:14px 12px 12px;font-size:.85rem}
-    #kalkulator-zakat .kz-form,#kalkulator-zakat .kz-result{padding:22px 16px 26px}
-    #kalkulator-zakat .kz-grid{grid-template-columns:1fr;gap:16px}
-    #kalkulator-zakat .kz-amount{font-size:2rem}
-    #kalkulator-zakat .kz-foot{padding:14px 16px}
-}
-</style>
-@endpush
-
 <section id="kalkulator-zakat">
     <div class="kz-wrap">
         <div class="kz-head">
@@ -1023,15 +1103,16 @@
 
             <div class="kz-foot">
                 <span>Hasil di atas berupa estimasi. Masih bingung cara mengisi?</span>
-                <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasiKz) }}" target="_blank" rel="noopener"><i class="icofont-whatsapp"></i> Tanya tim amil via WhatsApp</a>
+                <a href="https://wa.me/{{ $waAdmin }}?text={{ rawurlencode($pesanKonsultasiKz) }}" target="_blank" rel="noopener noreferrer">
+                    <i class="icofont-whatsapp"></i> Tanya tim amil via WhatsApp
+                </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. TENTANG KAMI, VISI & MISI (Visi & Misi dikelola dari menu admin: Profil, Visi & Misi) -->
+<!-- 4. TENTANG KAMI, VISI & MISI -->
 @php
-    // Ambil Visi & Misi dari dashboard admin (tipe 'profil'). Bila belum diisi, pakai teks bawaan.
     $profilData = $konten->get('profil', collect());
     $cariProfil = fn ($awalan) => $profilData->first(fn ($c) => \Illuminate\Support\Str::startsWith(\Illuminate\Support\Str::lower(trim($c->title)), $awalan));
 
@@ -1073,10 +1154,10 @@
             </div>
 
             <div class="col-lg-6" id="visi-misi">
-                <div class="gold-ribbon mb-3">VISI & MISI</div>
+                <div class="gold-ribbon mb-3">VISI &amp; MISI</div>
                 <div class="p-3 rounded mb-3" style="background: rgba(255,255,255,0.08); border-left: 4px solid #FBBF24;">
                     <h6 class="text-warning font-weight-bold mb-1">VISI</h6>
-                    <p class="small mb-0 text-white" style="white-space: pre-line;">“{{ $visiTeks }}”</p>
+                    <p class="small mb-0 text-white" style="white-space: pre-line;">&ldquo;{{ $visiTeks }}&rdquo;</p>
                 </div>
                 <h6 class="text-warning font-weight-bold mb-2">MISI</h6>
                 <ul class="list-unstyled small text-white" style="line-height: 1.8; opacity: 0.92;">
@@ -1089,7 +1170,7 @@
     </div>
 </section>
 
-<!-- 4B. STRUKTUR ORGANISASI & PENGURUS (bagan + foto pengurus, dikelola dari menu admin Bagan Struktur & Struktur Pengurus) -->
+<!-- 4B. STRUKTUR ORGANISASI & PENGURUS -->
 @includeFirst(['front.partials.struktur-organisasi', 'admin.partials.struktur-organisasi'])
 
 <!-- 5. FORMULIR CALON DONATUR & REKENING RESMI -->
@@ -1176,7 +1257,7 @@
                         <p id="fd-pesan" class="fd-pesan" role="status"></p>
                     </form>
 
-                    <div class="fd-mail">✉ nucare.lazisnumagetan@gmail.com</div>
+                    <div class="fd-mail">&#9993; nucare.lazisnumagetan@gmail.com</div>
                 </div>
             </div>
 
@@ -1188,7 +1269,6 @@
                         <p>Rekening &amp; QRIS NU CARE - LAZISNU PCNU Magetan</p>
                     </div>
                     <div class="fd-pay-body">
-                        <!-- QRIS: diunggah admin lewat Pengaturan (QR Code Donasi). Kotak mengikuti ukuran gambar. -->
                         <div class="fd-pay-label">QRIS</div>
                         <div class="fd-qris">
                             <div class="fd-qris-box {{ $qrUrl ? '' : 'kosong' }}">
@@ -1236,27 +1316,37 @@
     </div>
 </section>
 
-<!-- KONTEN DARI SUPER ADMIN -->
-{{-- 'pengurus' sekarang tampil di section Struktur Organisasi di atas --}}
-@foreach(['berita' => 'Berita & Kegiatan', 'galeri' => 'Galeri Dokumentasi'] as $tipe => $judul)
-    @if($konten->has($tipe))
-    <section class="py-5" id="{{ $tipe }}" style="background:#f4f9f6">
-        <div class="wrap">
-            <div class="judul-lz"><div class="gold-ribbon">{{ strtoupper($judul) }}</div></div>
+<!-- BERITA & KEGIATAN DARI SUPER ADMIN (TARGET NAVBAR 05. BERITA & KEGIATAN) -->
+<section class="py-5" id="berita">
+    <div class="wrap">
+        <div class="judul-lz text-center mb-4">
+            <div class="gold-ribbon mb-2">BERITA &amp; KEGIATAN</div>
+            <h2 class="font-weight-bold">Kabar Terbaru LAZISNU Magetan</h2>
+            <p>Informasi kegiatan, liputan lapangan, dan laporan penyaluran program.</p>
+        </div>
+
+        @if($konten->has('berita') && $konten['berita']->isNotEmpty())
             <div class="kotak">
-                @foreach($konten[$tipe] as $c)
+                @foreach($konten['berita'] as $c)
                     <article class="muncul">
-                        @if($c->image)<img src="{{ asset('storage/'.$c->image) }}" alt="{{ $c->title }}">@endif
-                        <div class="badan"><h6 class="font-weight-bold">{{ $c->title }}</h6><small class="text-muted">{{ $c->subtitle }}</small><p class="small mb-0 mt-2">{{ $c->body }}</p></div>
+                        @if($c->image)
+                            <img src="{{ asset('storage/' . $c->image) }}" alt="{{ $c->title }}" loading="lazy">
+                        @endif
+                        <div class="badan">
+                            <h6 class="font-weight-bold">{{ $c->title }}</h6>
+                            @if($c->subtitle)<small class="text-muted d-block">{{ $c->subtitle }}</small>@endif
+                            <p class="small mb-0 mt-2">{{ $c->body }}</p>
+                        </div>
                     </article>
                 @endforeach
             </div>
-        </div>
-    </section>
-    @endif
-@endforeach
+        @else
+            <p class="text-center mb-0" style="color:#bcd8ca">Belum ada berita kegiatan yang dipublikasikan.</p>
+        @endif
+    </div>
+</section>
 
-<!-- 6. TANYA JAWAB PILIHAN (diambil dari FAQ yang sudah dijawab admin) -->
+<!-- 6. TANYA JAWAB PILIHAN -->
 @php $tanyaJawab = $konten->get('faq', collect())->take(6); @endphp
 <section class="section py-5 bg-nu-dark text-white" id="testimoni">
     <style>
@@ -1294,15 +1384,15 @@
     </div>
 </section>
 
-<!-- 7. FAQ PUBLIK (daftar FAQ + form tanya langsung, terhubung ke dashboard admin) -->
+<!-- 7. FAQ PUBLIK -->
 @include('front.faq-public')
 
 <!-- 8. MEDIA SOSIAL -->
 <section class="py-4 bg-white border-bottom" id="media-sosial">
     <div class="container text-center">
-        <h5 class="font-weight-bold text-nu mb-3">Media Sosial & Kanal Resmi NU CARE - LAZISNU Magetan</h5>
+        <h5 class="font-weight-bold text-nu mb-3">Media Sosial &amp; Kanal Resmi NU CARE - LAZISNU Magetan</h5>
         <div class="d-flex flex-wrap justify-content-center" style="gap: 10px;">
-            <a href="https://wa.me/{{ $waAdmin }}" target="_blank" class="sosmed-btn" style="background: #25D366;">
+            <a href="https://wa.me/{{ $waAdmin }}" target="_blank" rel="noopener noreferrer" class="sosmed-btn" style="background: #25D366;">
                 <i class="icofont-whatsapp"></i> WhatsApp
             </a>
             <a href="mailto:nucare.lazisnumagetan@gmail.com" class="sosmed-btn" style="background: #007A3D;">
@@ -1315,14 +1405,42 @@
     </div>
 </section>
 
-{{-- Bilah melayang "Kembali ke Halaman Super Admin" + Logout (hanya tampil bila sedang login sebagai admin) --}}
+{{-- Bilah melayang "Kembali ke Halaman Super Admin" + Logout --}}
 @includeIf('admin.partials.admin-return')
 
 @endsection
 
 @push('scripts')
 <script>
+    // Pergantian foto otomatis + klik titik indikator di dalam masing-masing kartu 5 Pilar Program
+    document.querySelectorAll('[data-autoslide]').forEach((box, boxIdx) => {
+        const frames = box.querySelectorAll('.media-frame');
+        const dots = box.querySelectorAll('.media-dot');
+        if (frames.length <= 1) return;
+        let idx = 0;
+
+        const pindahFoto = (targetIdx) => {
+            frames[idx].classList.remove('aktif');
+            if (dots[idx]) dots[idx].classList.remove('aktif');
+            idx = targetIdx % frames.length;
+            frames[idx].classList.add('aktif');
+            if (dots[idx]) dots[idx].classList.add('aktif');
+        };
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                pindahFoto(Number(dot.dataset.slideTo));
+            });
+        });
+
+        setTimeout(() => {
+            setInterval(() => pindahFoto(idx + 1), 3800);
+        }, boxIdx * 500);
+    });
+
     // Filter 5 Pilar Program
+    const campaignGrid = document.getElementById('campaign-list');
     document.querySelectorAll('.filter-btn').forEach(button => {
         button.addEventListener('click', function () {
             document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1333,9 +1451,22 @@
             this.classList.add('btn-nu', 'active');
 
             const filter = this.getAttribute('data-filter');
-            document.querySelectorAll('.campaign-item').forEach(item => {
-                item.style.display = (filter === 'all' || item.getAttribute('data-category') === filter) ? 'block' : 'none';
+            const items = [...document.querySelectorAll('.campaign-item')];
+            const cocok = [];
+
+            items.forEach(item => {
+                item.classList.remove('single-match');
+                const tampil = (filter === 'all' || item.getAttribute('data-category') === filter);
+                item.style.display = tampil ? 'block' : 'none';
+                if (tampil) cocok.push(item);
             });
+
+            if (campaignGrid) {
+                campaignGrid.classList.toggle('is-filtered', filter !== 'all');
+                if (filter !== 'all' && cocok.length === 1) {
+                    cocok[0].classList.add('single-match');
+                }
+            }
         });
     });
 
@@ -1379,7 +1510,7 @@
         rawEmasNominal = Math.round(totalRp);
         document.getElementById('hasil_emas_rp').value = formatRupiah(rawEmasNominal);
 
-        let catatan = [];
+        const catatan = [];
         catatan.push(emasGr >= NISAB_EMAS ? `Emas memenuhi nishab (>= ${NISAB_EMAS}g)` : `Emas belum mencapai nishab (${NISAB_EMAS}g)`);
         catatan.push(perakGr >= NISAB_PERAK ? `Perak memenuhi nishab (>= ${NISAB_PERAK}g)` : `Perak belum mencapai nishab (${NISAB_PERAK}g)`);
         document.getElementById('status_emas').innerText = catatan.join(' • ');
@@ -1466,7 +1597,7 @@
 
     // 4. Hitung Zakat Hewan Ternak (Kambing)
     function hitungTernak() {
-        const ekor = parseInt(document.getElementById('ternak_ekor').value) || 0;
+        const ekor = parseInt(document.getElementById('ternak_ekor').value, 10) || 0;
         const el = document.getElementById('hasil_ternak_info');
         if (ekor < 40) {
             el.innerText = 'Belum mencapai nishab zakat kambing (minimal 40 ekor).';
@@ -1502,13 +1633,12 @@
     }
 
     // Pilih program dari card
-    // Dipanggil dari kartu program: pilihProgram(id, 'Judul Program')
     function pilihProgram(id, namaProgram) {
         document.getElementById('program_id').value = id;
         document.getElementById('selected_program').value = namaProgram;
     }
 
-    // Pilih jenis donasi dari kartu Program Khas (contoh: Koin NU)
+    // Pilih jenis donasi dari kartu Program Khas
     function pilihJenisDonasi(idCheckbox) {
         document.querySelectorAll('.jenis-cb').forEach(cb => { cb.checked = false; });
         const target = document.getElementById(idCheckbox);
@@ -1524,7 +1654,6 @@
         });
     });
 
-    // Nominal: tombol "Lainnya" memfokuskan kolom isian, dan tombol aktif mengikuti angka yang diketik
     function sinkronNominal() {
         const nilai = String(document.getElementById('donor_amount').value);
         let cocok = false;
@@ -1543,13 +1672,11 @@
     });
     document.getElementById('donor_amount').addEventListener('input', sinkronNominal);
 
-    // Tanggal pengisian otomatis (mengikuti tanggal perangkat pengisi)
     function tanggalHariIni() {
         return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
     }
     document.getElementById('tanggal-isi').textContent = tanggalHariIni();
 
-    // Salin rekening
     function copyRek(nomor, btnElement) {
         navigator.clipboard.writeText(nomor);
         const original = btnElement.innerText;
@@ -1557,13 +1684,17 @@
         setTimeout(() => { btnElement.innerText = original; }, 2000);
     }
 
-    // Kirim form: simpan ke database (tampil di admin), lalu buka WhatsApp admin
+    // Kirim form: simpan ke database, lalu buka WhatsApp admin
     document.getElementById('donasiForm').addEventListener('submit', async function (e) {
         e.preventDefault();
         const form = this;
         const pesanEl = document.getElementById('fd-pesan');
         const tombol = form.querySelector('.fd-submit');
-        const tampil = (teks, jenis) => { pesanEl.textContent = teks; pesanEl.className = 'fd-pesan ' + jenis; pesanEl.style.display = 'block'; };
+        const tampil = (teks, jenis) => {
+            pesanEl.textContent = teks;
+            pesanEl.className = 'fd-pesan ' + jenis;
+            pesanEl.style.display = 'block';
+        };
 
         const nama = document.getElementById('donor_name').value.trim();
         const wa = document.getElementById('donor_wa').value.trim();
@@ -1601,7 +1732,6 @@
         const urlWa = 'https://wa.me/{{ $waAdmin }}?text=' + encodeURIComponent(pesan);
 
         tombol.disabled = true;
-        // Jendela dibuka dulu (saat klik) supaya tidak diblokir browser, lalu diarahkan ke WhatsApp setelah data tersimpan
         const jendelaWa = window.open('', '_blank');
         let tersimpan = false;
         try {
@@ -1628,7 +1758,11 @@
             tersimpan = false;
         }
 
-        if (jendelaWa) { jendelaWa.location.href = urlWa; } else { window.location.href = urlWa; }
+        if (jendelaWa) {
+            jendelaWa.location.href = urlWa;
+        } else {
+            window.location.href = urlWa;
+        }
 
         if (tersimpan) {
             tampil('Data donasi tersimpan. Lanjutkan konfirmasi lewat WhatsApp yang terbuka.', 'ok');
@@ -1649,7 +1783,6 @@
         const dots = [...root.querySelectorAll('.hs-dot')];
         let i = 0;
 
-        // Tombol utama: pilih jenis donasi sesuai tema slide, lalu hujan koin
         root.addEventListener('click', e => {
             const a = e.target.closest('.js-tombol-utama');
             if (!a) return;
@@ -1674,19 +1807,17 @@
         root.querySelectorAll('.hs-nav').forEach(b => b.addEventListener('click', () => tampil(i + Number(b.dataset.arah))));
         dots.forEach(d => d.addEventListener('click', () => tampil(Number(d.dataset.ke))));
 
-        // Pindah otomatis saat garis waktu slide aktif selesai (tidak jalan bila perangkat memilih mengurangi animasi)
         root.addEventListener('animationend', e => {
             if (e.animationName === 'jalan' && e.target.closest('.hs-slide.aktif')) tampil(i + 1);
         });
 
-        // Jeda saat kursor di atas banner
         root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hero.classList.add('hs-paused'); });
         root.addEventListener('pointerleave', () => hero.classList.remove('hs-paused'));
 
-        // Geser di layar sentuh
         let x0 = null, y0 = 0;
         root.addEventListener('touchstart', e => {
-            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+            x0 = e.touches[0].clientX;
+            y0 = e.touches[0].clientY;
             hero.classList.add('hs-paused');
         }, { passive: true });
         root.addEventListener('touchend', e => {
@@ -1701,15 +1832,28 @@
 
     // Muncul saat di-scroll
     const pengamat = new IntersectionObserver(list => list.forEach(x => {
-        if (x.isIntersecting) { x.target.classList.add('tampil'); pengamat.unobserve(x.target); }
+        if (x.isIntersecting) {
+            x.target.classList.add('tampil');
+            pengamat.unobserve(x.target);
+        }
     }), { threshold: 0.12 });
-    document.querySelectorAll('.muncul, .campaign-item').forEach(el => { el.classList.add('muncul'); pengamat.observe(el); });
+    document.querySelectorAll('.muncul, .campaign-item').forEach(el => {
+        el.classList.add('muncul');
+        pengamat.observe(el);
+    });
 
     // Angka berhitung
     document.querySelectorAll('[data-hitung]').forEach(el => {
         const target = Number(el.dataset.hitung);
         let n = 0;
-        const t = setInterval(() => { n += Math.max(1, Math.round(target / 30)); if (n >= target) { n = target; clearInterval(t); } el.textContent = n; }, 40);
+        const t = setInterval(() => {
+            n += Math.max(1, Math.round(target / 30));
+            if (n >= target) {
+                n = target;
+                clearInterval(t);
+            }
+            el.textContent = n;
+        }, 40);
     });
 
     // Hujan koin

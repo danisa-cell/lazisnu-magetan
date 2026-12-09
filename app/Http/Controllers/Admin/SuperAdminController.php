@@ -226,6 +226,45 @@ class SuperAdminController extends Controller
         return back()->with('success', 'Donasi atas nama ' . $donation->donor_name . ' ditandai ditolak.');
     }
 
+    /** Batalkan verifikasi atau penolakan: status kembali ke Pending */
+    public function unverifyDonation(Donation $donation)
+    {
+        if ($donation->status === Donation::STATUS_PENDING) {
+            return back()->with('success', 'Donasi atas nama ' . $donation->donor_name . ' sudah berstatus Pending.');
+        }
+
+        DB::transaction(function () use ($donation) {
+            $donation->update([
+                'status'         => Donation::STATUS_PENDING,
+                'verified_at'    => null,
+                'verified_by'    => null,
+                'rejection_note' => null,
+            ]);
+
+            // Angka Terkumpul program ikut turun bila sebelumnya terverifikasi
+            $this->syncProgramTotal($donation);
+        });
+
+        return back()->with('success', 'Status donasi atas nama ' . $donation->donor_name . ' dikembalikan ke Pending.');
+    }
+
+    /** Hapus data donasi */
+    public function destroyDonation(Donation $donation)
+    {
+        $nama = $donation->donor_name;
+
+        DB::transaction(function () use ($donation) {
+            $programId = $donation->program_id;
+            $donation->delete();
+
+            if ($programId && $program = Program::find($programId)) {
+                $program->refreshCollectedAmount();
+            }
+        });
+
+        return back()->with('success', 'Data donasi atas nama ' . $nama . ' berhasil dihapus.');
+    }
+
     /** Hitung ulang angka Terkumpul program yang terkait dengan donasi ini */
     private function syncProgramTotal(Donation $donation): void
     {

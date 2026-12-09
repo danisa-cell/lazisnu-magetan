@@ -1,15 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\SuperAdminController;
 use App\Http\Controllers\FaqQuestionController;
 use App\Http\Controllers\FrontController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\HeroSlideController;
 
-Route::resource('hero-slides', HeroSlideController::class)->only(['store', 'update', 'destroy']);
 Route::get('/', [FrontController::class, 'index'])->name('home');
 Route::post('/donasi/simpan', [FrontController::class, 'storeDonation'])
     ->middleware('throttle:10,1') // dibatasi karena sekarang bisa upload bukti transfer
@@ -71,15 +71,23 @@ Route::middleware(['auth', 'superadmin'])
             ->whereIn('field', ['hero_image', 'logo_image', 'qr_image'])
             ->name('settings.image.destroy');
 
+        // Donasi: verifikasi, tolak, batal verifikasi, hapus
         Route::patch('/donations/{donation}/verify', [SuperAdminController::class, 'verifyDonation'])->name('donations.verify');
         Route::patch('/donations/{donation}/reject', [SuperAdminController::class, 'rejectDonation'])->name('donations.reject');
+        Route::patch('/donations/{donation}/unverify', [SuperAdminController::class, 'unverifyDonation'])->name('donations.unverify');
+        Route::delete('/donations/{donation}', [SuperAdminController::class, 'destroyDonation'])->name('donations.destroy');
 
+       
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+        Route::get('/laporan/pdf', [LaporanController::class, 'exportPdf'])->name('laporan.pdf');
+        Route::get('/laporan/excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
+        Route::get('/laporan/{donation}/bukti', [LaporanController::class, 'cetakBukti'])->name('laporan.bukti');
         // Company Profile: profil, pengurus, berita, galeri, testimoni, FAQ
         Route::post('/contents', [ContentController::class, 'store'])->name('contents.store');
         Route::put('/contents/{content}', [ContentController::class, 'update'])->name('contents.update');
         Route::delete('/contents/{content}', [ContentController::class, 'destroy'])->name('contents.destroy');
 
-                // Banner Hero: slide beranda
+        // Banner Hero: slide beranda
         Route::post('/hero-slides', [HeroSlideController::class, 'store'])->name('hero-slides.store');
         Route::put('/hero-slides/{heroSlide}', [HeroSlideController::class, 'update'])->name('hero-slides.update');
         Route::delete('/hero-slides/{heroSlide}', [HeroSlideController::class, 'destroy'])->name('hero-slides.destroy');
