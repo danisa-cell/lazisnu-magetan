@@ -275,7 +275,7 @@
             <div>Magetan, {{ $waktuCetak->locale('id')->translatedFormat('d F Y') }}</div>
             <div class="jabatan">Pengurus Cabang LAZISNU Magetan</div>
             <div class="ruang-ttd"></div>
-            <div class="nama-pejabat">Hanif Nur Aziz</div>
+            <div class="nama-pejabat">Hanif Nur Azis</div>
             <div>Ketua PC LAZISNU Magetan</div>
         </div>
     </div>

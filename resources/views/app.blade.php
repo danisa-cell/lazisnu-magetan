@@ -374,6 +374,29 @@
             display: block;
         }
 
+        /* ===== NAVBAR LAYAR LEBAR: beri ruang agar tombol Donasi tidak terpotong ===== */
+        @media (min-width: 1200px) {
+            .header-top-bar > .container,
+            .main-nav-nu > .container {
+                max-width: 1320px;
+            }
+
+            .main-nav-nu .navbar-nav .nav-link {
+                padding: 0.55rem 0.6rem !important;
+            }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1399.98px) {
+            .main-nav-nu .navbar-nav .nav-link {
+                font-size: 0.84rem;
+                padding: 0.5rem 0.4rem !important;
+            }
+
+            .brand-logo-plate img {
+                height: 54px;
+            }
+        }
+
         /* ===== RESPONSIF ===== */
         @media (max-width: 1199.98px) {
             .main-nav-nu .navbar-toggler {

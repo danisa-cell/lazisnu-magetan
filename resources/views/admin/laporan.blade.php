@@ -13,6 +13,7 @@
     --emas:#d4a72c;--emas2:#bf9421;--bg:#f4f6f5;--garis:#e4e9e6;--garis2:#d3dbd7;
     --teks:#14231b;--teks2:#5c6b63;--teks3:#8a978f;--merah:#b42318;--sw:248px;
     --bayang:0 1px 2px rgba(16,24,20,.05),0 4px 14px rgba(16,24,20,.05);
+    --bayang2:0 2px 4px rgba(16,24,20,.06),0 12px 28px rgba(16,24,20,.09);
     --radius:12px;
     --pola-admin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23d4a72c' stroke-opacity='.18'%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Cpath d='M40 12l28 28-28 28-28-28z'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -129,6 +130,90 @@ form.satu{display:inline}
     .aksi-cetak{margin-left:0;width:100%}
 }
 @media(max-width:420px){.g4{grid-template-columns:1fr}}
+
+/* ===== TEMA TEGAS (sama seperti dashboard; sengaja paling bawah) ===== */
+
+/* Topbar gelap + garis emas */
+.top{background:#07160e;border-bottom:3px solid var(--emas);backdrop-filter:none}
+.top .judul{color:#fff;font-weight:800}
+.top .tgl{color:rgba(255,255,255,.72)}
+.user{color:#fff;border-left-color:rgba(255,255,255,.22)}
+.avatar{background:var(--emas);color:#1c1503}
+.lonceng{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.lonceng:hover{background:rgba(255,255,255,.16);color:var(--emas)}
+.lonceng b{border-color:#07160e}
+#toggle{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+#toggle:hover{background:rgba(255,255,255,.16)}
+
+/* Sidebar: judul grup bar hitam, menu kotak penuh */
+.grup{background:transparent;border:0;padding:0;margin-bottom:16px}
+.grup h6{background:#000;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;padding:10px 12px;margin:0 0 8px;border:0;border-left:4px solid var(--emas);border-radius:6px}
+.grup a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.grup a:hover{background:rgba(255,255,255,.16)}
+.grup a.aktif{background:#0b7a3e;border-color:#16a85a}
+
+/* Kartu & judul kartu */
+.card{border:1px solid #cdd7d1;box-shadow:0 2px 6px rgba(16,24,20,.08)}
+.card>h3{background:#0a2f22;color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.01em;padding:14px 20px;border-bottom:0}
+.card>h3:before{background:var(--emas);width:5px;height:18px}
+
+/* Kartu statistik: aksen warna di kiri, angka besar berwarna */
+.card.stat{position:relative;display:block;padding:18px 20px 16px;border-left:5px solid var(--hijau);transition:box-shadow .2s,transform .2s}
+.card.stat:hover{transform:translateY(-2px);box-shadow:var(--bayang2)}
+.card.stat div{font-size:.9rem;font-weight:700;color:var(--teks);padding-right:46px}
+.card.stat b{font-size:2rem;font-weight:800;line-height:1.15;margin:8px 0 4px;color:var(--hijau)}
+.card.stat .sub{display:block;font-size:.76rem;font-weight:600;color:var(--teks2)}
+.card.stat i{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;font-size:.95rem;background:#e3f3ea;color:var(--hijau)}
+.card.stat.b{border-left-color:#2563eb}
+.card.stat.b b{color:#2563eb}
+.card.stat.b i{background:#e5edfd;color:#2563eb}
+.card.stat.o{border-left-color:#ea580c}
+.card.stat.o b{color:#ea580c}
+.card.stat.o i{background:#fde9dc;color:#ea580c}
+.card.stat.m{border-left-color:var(--merah)}
+.card.stat.m b{color:var(--merah)}
+.card.stat.m i{background:#fdecea;color:var(--merah)}
+.card.stat.h{background:#fff;border-color:#cdd7d1;border-left:5px solid #b8860b;color:var(--teks)}
+.card.stat.h div{color:var(--teks)}
+.card.stat.h b{color:#8a6508;font-size:1.6rem}
+.card.stat.h .sub{color:var(--teks2)}
+.card.stat.h i{background:#fbf3dc;color:#8a6508}
+
+/* Tombol & label lebih tegas */
+.btn{font-weight:700}
+.btn.h{border:1.5px solid #9fb0a7;color:var(--teks)}
+.pill{font-weight:800;border-width:1.5px}
+input,select{border:1.5px solid #9fb0a7}
+input:focus,select:focus{border-color:var(--hijau)}
+
+/* Tabel berpembatas: header gelap, garis antar baris & kolom, kolom ringkas */
+.tabel table{border:1px solid #8fa198;border-left:0;border-right:0;font-size:.84rem}
+.tabel th{background:var(--tua);color:#fff;border:1px solid #21503c;padding:10px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em}
+.tabel td{padding:9px 10px;border:1px solid #c3cfc8;font-size:.84rem;line-height:1.4;background:#fff}
+.tabel tr:last-child>td{border-bottom:1px solid #c3cfc8}
+.tabel tr>*:first-child{border-left:0}
+.tabel tr>*:last-child{border-right:0}
+.tabel tr:nth-child(even)>td{background:#f8faf9}
+.tabel tr:hover>td{background:#eef6f1}
+.tabel tr.total>td{background:#e3f3ea;color:var(--tua);font-weight:800}
+.tabel td.kosong{text-align:center;color:var(--teks3);padding:32px;background:#fff}
+.tabel td strong{font-weight:700}
+#tRincian{min-width:1000px}
+#tRincian td.c{text-align:center}
+#tRincian th.c{text-align:center}
+
+/* Aksi berupa ikon */
+.btn.bukti.ib{width:32px;height:32px;min-height:32px;padding:0;gap:0;border-radius:7px;font-size:.82rem;border-width:1.5px}
+
+/* Filter laporan & filter jenis */
+.rtool{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;background:#fff;border-bottom:1px solid var(--garis)}
+.rtool select{min-width:220px;font-weight:600;font-size:.84rem;padding:8px 12px;min-height:38px;cursor:pointer}
+.rtool .catatan{margin-left:auto}
+@media(max-width:760px){.rtool select{width:100%}.rtool .catatan{margin-left:0}.card.stat b{font-size:1.5rem}}
+
+/* ===== SKALA TAMPILAN: di layar komputer, 100% browser = tampilan 80% ===== */
+@media(min-width:761px){html{zoom:.8}}
+@media print{html{zoom:1}}
 </style>
 </head>
 <body>
@@ -148,7 +233,7 @@ form.satu{display:inline}
     ];
     $pendingSemua = \App\Models\Donation::where('status', 'pending')->count();
 
-    // Untuk tombol filter jenis
+    // Untuk filter jenis
     $namaJenis  = $rekap->pluck('jenis');
     $punyaJenis = fn ($d, $j) => str_contains(mb_strtolower($d->donation_types ?? ''), mb_strtolower($j));
 @endphp
@@ -193,10 +278,10 @@ form.satu{display:inline}
     @if($errors->any())<div class="alert m">{{ $errors->first() }}</div>@endif
 
     <div class="grid g4">
-        <div class="card stat"><div>Total Form<b>{{ $total['jumlah'] }}</b></div><i class="fas fa-envelope"></i></div>
-        <div class="card stat h"><div>Terverifikasi<b>{{ $rp($total['terverifikasi']) }}</b></div><i class="fas fa-wallet"></i></div>
-        <div class="card stat k"><div>Pending<b>{{ $rp($total['pending']) }}</b></div><i class="fas fa-hourglass-half"></i></div>
-        <div class="card stat m"><div>Ditolak<b>{{ $total['ditolak'] }} form</b></div><i class="fas fa-times-circle"></i></div>
+        <div class="card stat b"><div>Total Form<b>{{ $total['jumlah'] }}</b><span class="sub">Seluruh formulir yang masuk</span></div><i class="fas fa-envelope"></i></div>
+        <div class="card stat h"><div>Terverifikasi<b>{{ $rp($total['terverifikasi']) }}</b><span class="sub">Total dana yang sudah masuk</span></div><i class="fas fa-wallet"></i></div>
+        <div class="card stat o"><div>Pending<b>{{ $rp($total['pending']) }}</b><span class="sub">Menunggu verifikasi</span></div><i class="fas fa-hourglass-half"></i></div>
+        <div class="card stat m"><div>Ditolak<b>{{ $total['ditolak'] }} form</b><span class="sub">Formulir tidak valid</span></div><i class="fas fa-times-circle"></i></div>
     </div>
 
     <div class="card"><h3>Filter Laporan</h3><div class="isi">
@@ -243,19 +328,19 @@ form.satu{display:inline}
         <div class="isi" style="padding-top:12px"><span class="catatan">Jika satu form memilih lebih dari satu jenis, nominalnya terhitung di tiap jenis. Gunakan baris TOTAL untuk angka yang tidak dobel.</span></div>
     </div>
 
-    {{-- Filter jenis untuk tabel rincian --}}
-    <div class="menu-jenis">
-        <button type="button" class="btn kecil fj" data-jenis="">Semua ({{ $donations->count() }})</button>
-        @foreach($namaJenis as $j)
-            @php $n = $donations->filter(fn ($d) => $punyaJenis($d, $j))->count(); @endphp
-            <button type="button" class="btn h kecil fj" data-jenis="{{ mb_strtolower($j) }}">{{ $j }} ({{ $n }})</button>
-        @endforeach
-    </div>
-
-    {{-- Satu tabel rincian semua donasi --}}
+    {{-- Satu tabel rincian semua donasi, dengan filter jenis berupa dropdown --}}
     <div class="card"><h3><span id="judulRincian">Rincian Donasi: Semua Jenis</span><span class="pill" id="jmlBaris">{{ $donations->count() }} form</span></h3>
+        <div class="rtool">
+            <select id="fJenisRincian" aria-label="Filter jenis donasi">
+                <option value="" data-nama="Semua Jenis">Semua Jenis ({{ $donations->count() }})</option>
+                @foreach($namaJenis as $j)
+                    @php $n = $donations->filter(fn ($d) => $punyaJenis($d, $j))->count(); @endphp
+                    <option value="{{ mb_strtolower($j) }}" data-nama="{{ $j }}">{{ $j }} ({{ $n }})</option>
+                @endforeach
+            </select>
+        </div>
         <div class="tabel"><table id="tRincian">
-            <tr><th>Tanggal</th><th>Kode</th><th>Donatur</th><th>No WhatsApp</th><th>Jenis</th><th>Program</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr>
+            <tr><th>Tanggal</th><th>Kode</th><th>Donatur</th><th>No WhatsApp</th><th>Jenis</th><th>Program</th><th>Nominal</th><th>Status</th><th class="c">Aksi</th></tr>
             @forelse($donations as $d)
                 <tr data-jenis="{{ mb_strtolower($d->donation_types ?? '') }}">
                     <td class="nw">{{ $d->created_at?->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td>
@@ -269,9 +354,9 @@ form.satu{display:inline}
                         <span class="pill {{ $cls($d->status) }}">{{ $lbl($d->status) }}</span>
                         @if($d->status === 'rejected' && $d->rejection_note)<br><small>Alasan: {{ $d->rejection_note }}</small>@endif
                     </td>
-                    <td class="nw">
-                        <a href="{{ route('admin.laporan.bukti', $d) }}" target="_blank" class="btn bukti" title="Cetak Bukti Donasi {{ $d->donor_name }}">
-                            <i class="fas fa-print"></i>Cetak Bukti
+                    <td class="nw c">
+                        <a href="{{ route('admin.laporan.bukti', $d) }}" target="_blank" class="btn bukti ib" title="Cetak Bukti Donasi {{ $d->donor_name }}" aria-label="Cetak Bukti Donasi {{ $d->donor_name }}">
+                            <i class="fas fa-print"></i>
                         </a>
                     </td>
                 </tr>
@@ -297,23 +382,21 @@ form.satu{display:inline}
     };
 
     // Filter jenis pada tabel rincian
-    const tombol = document.querySelectorAll('.fj');
-    tombol.forEach(b => b.addEventListener('click', () => {
-        const j = b.dataset.jenis;
-        tombol.forEach(x => x.classList.add('h'));
-        b.classList.remove('h');
+    const sel = document.getElementById('fJenisRincian');
+    sel.addEventListener('change', () => {
+        const j = sel.value;
         let n = 0;
         document.querySelectorAll('#tRincian tr[data-jenis]').forEach(r => {
             const ok = !j || r.dataset.jenis.includes(j);
             r.style.display = ok ? '' : 'none';
             if (ok) n++;
         });
-        const nama = b.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        const nama = sel.options[sel.selectedIndex].dataset.nama;
         document.getElementById('judulRincian').textContent = 'Rincian Donasi: ' + (j ? nama : 'Semua Jenis');
         document.getElementById('jmlBaris').textContent = n + ' form';
         const k = document.getElementById('barisKosong');
         if (k) k.style.display = n === 0 ? '' : 'none';
-    }));
+    });
 })();
 </script>
 </body>

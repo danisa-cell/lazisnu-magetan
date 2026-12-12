@@ -307,6 +307,7 @@
     #form-donatur .fd-tile input:checked+span{border-color:var(--hj);background:#ecfdf5;color:#00351f}
     #form-donatur .fd-tile input:checked+span:before{border-color:var(--hj);background:var(--hj) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
     #form-donatur .fd-tile input:focus-visible+span{box-shadow:0 0 0 4px rgba(0,122,61,.2)}
+    #form-donatur .fd-tile input[type=radio]+span:before{border-radius:50%}
     #form-donatur .fd-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
     #form-donatur .fd-presets .nominal-btn{height:44px;padding:0 8px;border:2px solid #c9d6cf;border-radius:10px;background:#fff;color:#1f2937;font-weight:800;font-size:.9rem;cursor:pointer;transition:.2s}
     #form-donatur .fd-presets .nominal-btn:hover,#form-donatur .fd-presets .nominal-btn.active{border-color:var(--hj);background:var(--hj);color:#fff}
@@ -715,7 +716,11 @@
                                     <div class="progress-bar progress-bar-nu" style="width: {{ $p->progress_percent }}%;"></div>
                                 </div>
                                 <div class="small text-muted mb-3">Target: Rp {{ number_format($p->target_amount, 0, ',', '.') }}</div>
-                                <a href="#form-donatur" onclick='pilihProgram({{ $p->id }}, @js($p->title))' class="btn btn-main-2 btn-block py-2">Donasi Program Ini</a>
+                                <a href="#form-donatur"
+                                   class="btn btn-main-2 btn-block py-2"
+                                   data-program-id="{{ $p->id }}"
+                                   data-program-title="{{ $p->title }}"
+                                   onclick="pilihProgram(this.dataset.programId, this.dataset.programTitle)">Donasi Program Ini</a>
                             </div>
                         </div>
                     </div>
@@ -1212,14 +1217,14 @@
                             </div>
                         </div>
 
-                        <!-- 02 Jenis donasi -->
+                        <!-- 02 Jenis donasi (hanya boleh memilih satu) -->
                         <div class="fd-blok">
                             <div class="fd-sec"><b>02</b> Jenis Donasi</div>
                             <div class="fd-tiles">
-                                <label class="fd-tile"><input type="checkbox" class="jenis-cb" id="cbZakatMal" value="[Zakat Mal]"><span>Zakat Mal</span></label>
-                                <label class="fd-tile"><input type="checkbox" class="jenis-cb" id="cbInfak" value="[Infak]"><span>Infak</span></label>
-                                <label class="fd-tile"><input type="checkbox" class="jenis-cb" id="cbSedekah" value="[Sedekah]"><span>Sedekah</span></label>
-                                <label class="fd-tile"><input type="checkbox" class="jenis-cb" id="cbKoinNU" value="[Koin NU]"><span>Koin NU</span></label>
+                                <label class="fd-tile"><input type="radio" name="jenis_donasi" class="jenis-cb" id="cbZakatMal" value="[Zakat Mal]"><span>Zakat Mal</span></label>
+                                <label class="fd-tile"><input type="radio" name="jenis_donasi" class="jenis-cb" id="cbInfak" value="[Infak]"><span>Infak</span></label>
+                                <label class="fd-tile"><input type="radio" name="jenis_donasi" class="jenis-cb" id="cbSedekah" value="[Sedekah]"><span>Sedekah</span></label>
+                                <label class="fd-tile"><input type="radio" name="jenis_donasi" class="jenis-cb" id="cbKoinNU" value="[Koin NU]"><span>Koin NU</span></label>
                             </div>
                         </div>
 
@@ -1705,7 +1710,7 @@
         const dipilih = [];
         document.querySelectorAll('.jenis-cb:checked').forEach(cb => dipilih.push(cb.value));
         if (!dipilih.length) {
-            tampil('Pilih minimal satu jenis donasi.', 'err');
+            tampil('Pilih salah satu jenis donasi.', 'err');
             document.querySelector('#form-donatur .fd-tiles').scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }

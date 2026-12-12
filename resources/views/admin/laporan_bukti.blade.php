@@ -316,7 +316,7 @@
                 <div>Magetan, {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d F Y') }}</div>
                 <div class="jabatan">Pengurus Cabang LAZISNU Magetan</div>
                 <div class="ruang"></div>
-                <div class="nama">Hanif Nur Aziz</div>
+                <div class="nama">Hanif Nur Azis</div>
                 <div>Ketua PC LAZISNU Magetan</div>
             </div>
         </div>

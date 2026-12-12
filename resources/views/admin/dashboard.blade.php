@@ -172,18 +172,18 @@ details form{margin-top:10px}
 .donat small{color:var(--teks2)}
 .legenda{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--garis)}
 
-/* ===== DATA DONATUR ===== */
-.toolbar{display:flex;gap:10px;align-items:center;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
-.toolbar .ig{flex:1;margin:0}
+/* ===== DATA DONATUR (toolbar & filter; gaya tabel ada di blok paling bawah) ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
+.toolbar .ig{flex:1 1 280px;margin:0}
 #cari{margin:0}
-#tdonatur{min-width:640px}
-#tdonatur td strong{color:var(--teks);font-weight:700}
-#tdonatur td a:not(.btn){color:var(--hijau);font-weight:600;display:inline-flex;gap:5px;align-items:center;font-size:.86rem}
-#tdonatur td a:not(.btn):hover{text-decoration:underline}
-#tdonatur td a:not(.btn):before{content:"\f232";font-family:"Font Awesome 5 Brands";font-weight:400;color:#25d366}
-#tdonatur td .nom{display:inline-block;margin-top:2px;color:var(--tua);font-size:1rem}
-#tdonatur th:nth-child(1){width:28%}#tdonatur th:nth-child(2){width:24%}#tdonatur th:nth-child(3){width:18%}#tdonatur th:last-child{width:30%}
-#tdonatur th:last-child,#tdonatur td:last-child{text-align:left;white-space:nowrap}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:8px;border:1px solid var(--garis2);background:#fff;color:var(--teks2);cursor:pointer;transition:.15s;line-height:1.2}
+.fchip b{min-width:22px;padding:1px 7px;border-radius:999px;background:#eef2ef;color:var(--teks2);font-size:.72rem;font-weight:800;text-align:center}
+.fchip:hover{border-color:var(--hijau);color:var(--hijau)}
+.fchip.aktif{background:var(--tua);border-color:var(--tua);color:#fff}
+.fchip.aktif b{background:rgba(255,255,255,.2);color:#fff}
+.tdkada{display:none;text-align:center;color:var(--teks3);padding:32px}
+.tdkada.tampil{display:block}
 
 /* ===== PENGATURAN ===== */
 input[type=file]{padding:7px;background:#fff;cursor:pointer}
@@ -239,13 +239,11 @@ input[type=file]::file-selector-button:hover{background:var(--hijau)}
 .faq-kosong{text-align:center;color:var(--teks3);padding:32px 10px}
 .faq-kosong i{display:block;font-size:2rem;color:#b6c6bc;margin-bottom:8px}
 
-.aksi-d{display:inline-flex;gap:8px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
-.aksi-d .btn{padding:7px 12px;min-height:34px;font-size:.82rem}
 .btn.wa{background:#fff;color:#0f7a43;border-color:#b9dfc9}
 .btn.wa:hover{background:#0f7a43;color:#fff;border-color:#0f7a43}
 .sudah{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:var(--muda);border:1px solid #bfe0cd;color:#0a5a30;font-weight:700;font-size:.8rem;white-space:nowrap}
 .sudah.tolak{background:#fdecea;border-color:#f3c6c1;color:#a1241a}
-small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-space:normal;max-width:240px}
+small.alasan{display:block;margin-top:6px;color:#a1241a;font-weight:600;font-size:.76rem;line-height:1.45;white-space:normal;max-width:240px}
 
 /* ===== DIALOG KONFIRMASI ===== */
 .dlg-back{position:fixed;inset:0;z-index:100;background:rgba(10,24,17,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease}
@@ -258,6 +256,7 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
 .dlg-info{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:#f6f9f7;border:1px solid var(--garis);text-align:left}
 .dlg-info small{display:block;color:var(--teks2);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
 .dlg-info b{display:block;color:var(--teks)}
+.dlg-info[hidden],#dlgInfo[hidden]{display:none!important}
 .dlg textarea{margin-bottom:4px}
 .dlg-hit{display:block;text-align:right;color:var(--teks2);font-size:.76rem;margin-bottom:10px}
 .dlg-aksi{display:flex;gap:10px;justify-content:center;margin-top:8px}
@@ -296,18 +295,6 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
     .set-hero .ikon{width:44px;height:44px;font-size:1.15rem}
     .toolbar{padding:12px}
     .faq-item .jawab{padding:14px}
-
-    /* tabel donatur menjadi kartu */
-    #tdonatur{min-width:0}
-    #tdonatur thead{display:none}
-    #tdonatur,#tdonatur tbody{display:block}
-    #tdonatur tbody tr{display:block;margin:12px;border:1px solid var(--garis);border-left:4px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:var(--bayang);overflow:hidden}
-    #tdonatur tbody tr:hover td{background:transparent}
-    #tdonatur td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border-bottom:1px dashed var(--garis);background:transparent;text-align:right!important;white-space:normal!important}
-    #tdonatur td:last-child{border-bottom:0;background:#f6f9f7}
-    #tdonatur td:before{content:attr(data-label);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none;padding-top:2px}
-    #tdonatur td.kosong{display:block;text-align:center!important}
-    #tdonatur td.kosong:before{content:none}
 }
 @media(max-width:420px){
     .g4{grid-template-columns:1fr}
@@ -352,25 +339,300 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
 .hero h1{color:#fff!important}
 .ayat{border-top:1px solid rgba(255,255,255,.25)!important}
 
-/* ===== AKSI DONATUR: satu baris sejajar, tombol ringkas (hanya layar lebar) ===== */
-@media(min-width:761px){
-    #tdonatur{min-width:860px}
-    #tdonatur th:nth-child(1){width:20%}
-    #tdonatur th:nth-child(2){width:18%}
-    #tdonatur th:nth-child(3){width:14%}
-    #tdonatur th:last-child{width:48%}
-    #tdonatur td:last-child{white-space:nowrap}
-    #tdonatur .aksi-d{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}
-    #tdonatur .aksi-d form.satu{display:inline-flex;margin:0}
-    #tdonatur .aksi-d .btn{padding:5px 10px;min-height:30px;font-size:.76rem;gap:5px;border-radius:8px;white-space:nowrap;flex:none}
-    #tdonatur .aksi-d .btn i{font-size:.74rem}
-    #tdonatur .aksi-d .sudah{padding:4px 9px;font-size:.74rem;flex:none}
-    #tdonatur .aksi-d form[data-konfirmasi="hapus"] .btn{padding:5px 9px;min-width:30px}
+/* ===== TEMA TEGAS (sengaja paling bawah) ===== */
+
+/* Topbar gelap + garis emas */
+.top{background:#07160e;border-bottom:3px solid var(--emas);backdrop-filter:none}
+.top .judul{color:#fff;font-weight:800}
+.top .tgl{color:rgba(255,255,255,.72)}
+.user{color:#fff;border-left-color:rgba(255,255,255,.22)}
+.avatar{background:var(--emas);color:#1c1503}
+.lonceng{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.lonceng:hover{background:rgba(255,255,255,.16);color:var(--emas)}
+.lonceng b{border-color:#07160e}
+#toggle{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+#toggle:hover{background:rgba(255,255,255,.16);box-shadow:none}
+
+/* Sidebar: judul grup berupa bar hitam, menu berupa kotak penuh */
+.grup{background:transparent!important;border:0!important;padding:0!important;margin-bottom:16px!important}
+.grup h6{background:#000!important;color:#fff!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.1em!important;padding:10px 12px!important;margin:0 0 8px!important;border:0!important;border-left:4px solid var(--emas)!important;border-radius:6px!important}
+.grup a{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.08)!important;margin-bottom:6px!important}
+.grup a:hover{background:rgba(255,255,255,.16)!important}
+.grup a.aktif{background:#0b7a3e!important;border-color:#16a85a!important}
+
+/* Kartu & judul kartu */
+.card{border:1px solid #cdd7d1;box-shadow:0 2px 6px rgba(16,24,20,.08)}
+.card>h3{background:#0a2f22;color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.01em;padding:14px 20px;border-bottom:0}
+.card>h3:before{background:var(--emas);width:5px;height:18px}
+
+/* Kartu statistik: aksen warna di kiri, angka besar berwarna */
+.card.stat{position:relative;display:block;padding:18px 20px 16px;border-left:5px solid var(--hijau);transform:none}
+.card.stat:hover{transform:translateY(-2px);box-shadow:var(--bayang2)}
+.card.stat div{font-size:.9rem;font-weight:700;color:var(--teks);padding-right:46px}
+.card.stat b{font-size:2rem;font-weight:800;line-height:1.15;margin:8px 0 4px;color:var(--hijau)}
+.card.stat .sub{display:block;font-size:.76rem;font-weight:600;color:var(--teks2)}
+.card.stat i{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;font-size:.95rem;background:#e3f3ea;color:var(--hijau)}
+.card.stat.b{border-left-color:#2563eb}
+.card.stat.b b{color:#2563eb}
+.card.stat.b i{background:#e5edfd;color:#2563eb}
+.card.stat.o{border-left-color:#ea580c}
+.card.stat.o b{color:#ea580c}
+.card.stat.o i{background:#fde9dc;color:#ea580c}
+.card.stat.m{border-left-color:var(--merah)}
+.card.stat.m b{color:var(--merah)}
+.card.stat.m i{background:#fdecea;color:var(--merah)}
+.card.stat.h{background:#fff;border-color:#cdd7d1;border-left:5px solid #b8860b;color:var(--teks)}
+.card.stat.h div{color:var(--teks)}
+.card.stat.h b{color:#8a6508;font-size:1.6rem}
+.card.stat.h .sub{color:var(--teks2)}
+.card.stat.h i{background:#fbf3dc;color:#8a6508}
+
+/* Tabel: header tegas, garis jelas */
+th{background:#eef3f0;color:var(--tua);font-weight:800;font-size:.72rem;border-bottom:2px solid var(--tua)}
+td{border-bottom:1px solid #dbe3de}
+tr:hover>td{background:#f4f9f6}
+
+/* Tombol & label lebih tegas */
+.btn{font-weight:700}
+.btn.h{border:1.5px solid #9fb0a7;color:var(--teks)}
+.btn.m{border-width:1.5px}
+.btn.wa{border-width:1.5px;border-color:#7fc4a0}
+.pill{font-weight:800;border-width:1.5px}
+
+/* Kepala halaman Data Donatur */
+.ph{padding:22px 24px 16px;background:linear-gradient(180deg,#f4f8f6,#fff);border-bottom:1px solid var(--garis)}
+.ph h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--tua)}
+.ph p{margin-top:4px;color:var(--teks2);font-weight:600;font-size:.9rem}
+.toolbar{background:#fff;border-bottom:1px solid var(--garis)}
+.toolbar .btn-refresh{margin-left:auto;min-height:38px}
+.fchip{border-width:1.5px}
+#cari{border:1.5px solid #9fb0a7}
+@media(max-width:760px){
+    .ph{padding:16px 14px 12px}
+    .ph h2{font-size:1.25rem}
+    .toolbar .btn-refresh{width:100%;margin-left:0}
+    .card.stat b{font-size:1.5rem}
+    .card.stat.h b{font-size:1.2rem}
 }
+
+/* ===== TABEL BERPEMBATAS: semua tabel punya garis antar baris & kolom (sengaja paling bawah) ===== */
+.tabel table{border:1px solid #b9c7bf;border-left:0;border-right:0}
+.tabel table th,.tabel table td{border:1px solid var(--garis2)}
+.tabel table th{border-bottom:2px solid var(--tua)}
+.tabel table tr:last-child>td{border-bottom:1px solid var(--garis2)}
+.tabel table tr>*:first-child{border-left:0}
+.tabel table tr>*:last-child{border-right:0}
+
+/* ===== DATA DONATUR: kartu statistik, filter, tabel ringkas berpembatas, aksi ikon (sengaja paling bawah) ===== */
+.toolbar select{width:auto;min-width:176px;margin:0;padding:9px 12px;border:1.5px solid #9fb0a7;border-radius:9px;font-size:.84rem;font-weight:600;color:var(--teks);cursor:pointer}
+.toolbar select:focus{border-color:var(--hijau)}
+.tbox{padding:16px 20px 20px}
+
+#tdonatur{width:100%;min-width:1040px;table-layout:fixed;border:1px solid #8fa198;font-size:.84rem}
+#tdonatur th{background:var(--tua);color:#fff;border:1px solid #21503c;padding:10px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-align:left;white-space:nowrap}
+#tdonatur td{padding:9px 10px;border:1px solid #c3cfc8;vertical-align:middle;font-size:.84rem;line-height:1.4;background:#fff}
+#tdonatur tbody tr:nth-child(even) td{background:#f8faf9}
+#tdonatur tbody tr:hover td{background:#eef6f1}
+#tdonatur th:nth-child(1){width:46px;text-align:center}
+#tdonatur th:nth-child(2){width:17%}
+#tdonatur th:nth-child(3){width:140px}
+#tdonatur th:nth-child(4){width:15%}
+#tdonatur th:nth-child(5){width:17%}
+#tdonatur th:nth-child(6){width:122px;text-align:right}
+#tdonatur th:nth-child(7){width:118px}
+#tdonatur th:nth-child(8){width:168px;text-align:center}
+#tdonatur td.c{text-align:center}
+#tdonatur td.r{text-align:right}
+#tdonatur td strong{display:block;color:var(--teks);font-weight:700;font-size:.88rem}
+#tdonatur .wkt{display:block;margin-top:2px;color:var(--teks3);font-size:.72rem;font-weight:500}
+#tdonatur .wa-link{color:var(--hijau);font-weight:600;display:inline-flex;gap:6px;align-items:center;font-size:.82rem}
+#tdonatur .wa-link:before{content:"\f232";font-family:"Font Awesome 5 Brands";font-weight:400;color:#25d366;font-size:.95rem}
+#tdonatur .wa-link:hover{text-decoration:underline}
+#tdonatur .urut{font-weight:700;color:var(--teks2)}
+#tdonatur .jenis-tag{display:inline-block;padding:1px 8px;margin:0 4px 3px 0;border-radius:6px;background:var(--muda);border:1px solid #cfe5d8;color:var(--hijau2);font-size:.72rem;font-weight:700;line-height:1.5}
+#tdonatur .prog{color:var(--teks);font-weight:600;font-size:.82rem}
+#tdonatur .nom{color:var(--tua);font-size:.9rem;font-weight:800;white-space:nowrap}
+#tdonatur .strip{color:var(--teks3)}
+#tdonatur .pill{padding:3px 10px}
+#tdonatur .pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+#tdonatur small.alasan{max-width:none;font-size:.72rem;margin-top:5px}
+#tdonatur tbody tr td:first-child{box-shadow:inset 3px 0 0 transparent}
+#tdonatur tbody tr[data-status=verified] td:first-child{box-shadow:inset 3px 0 0 var(--hijau)}
+#tdonatur tbody tr[data-status=pending] td:first-child{box-shadow:inset 3px 0 0 var(--emas)}
+#tdonatur tbody tr[data-status=rejected] td:first-child{box-shadow:inset 3px 0 0 var(--merah)}
+#tdonatur td.kosong{text-align:center;color:var(--teks3);padding:32px}
+
+/* Aksi berupa ikon saja */
+#tdonatur .aksi-d{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center}
+#tdonatur .aksi-d form.satu{display:inline-flex;margin:0}
+#tdonatur .aksi-d .btn{width:32px;height:32px;min-height:32px;padding:0;gap:0;border-radius:7px;font-size:.8rem;flex:none}
+#tdonatur .aksi-d .btn i{font-size:.82rem;margin:0}
+
+/* HP: tabel menjadi kartu, ikon aksi lebih besar */
+@media(max-width:760px){
+    .tbox{padding:0}
+    #tdonatur{min-width:0;border:0;table-layout:auto}
+    #tdonatur thead{display:none}
+    #tdonatur,#tdonatur tbody{display:block}
+    #tdonatur tbody tr{display:block;margin:12px;border:1px solid var(--garis);border-left:4px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:var(--bayang);overflow:hidden}
+    #tdonatur tbody tr[data-status=pending]{border-left-color:var(--emas)}
+    #tdonatur tbody tr[data-status=rejected]{border-left-color:var(--merah)}
+    #tdonatur tbody tr td:first-child{box-shadow:none!important}
+    #tdonatur tbody tr:nth-child(even) td,#tdonatur tbody tr:hover td{background:transparent}
+    #tdonatur td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border:0;border-bottom:1px dashed var(--garis);text-align:right!important;white-space:normal!important}
+    #tdonatur td:before{content:attr(data-label);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none;padding-top:2px}
+    #tdonatur td[data-label="No"]{display:none}
+    #tdonatur tbody tr td:last-child{display:block;border-bottom:0;background:#f6f9f7;text-align:left!important;padding:12px 14px}
+    #tdonatur td:last-child:before{display:none}
+    #tdonatur .aksi-d{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+    #tdonatur .aksi-d .btn{width:42px;height:42px;min-height:42px}
+    #tdonatur td.kosong{display:block;text-align:center!important}
+    #tdonatur td.kosong:before{content:none}
+    .toolbar .fchips{width:100%}
+    .toolbar .fchip{flex:1 1 auto;justify-content:center}
+    .toolbar select{width:100%;flex:1 1 100%}
+}
+
+/* ===== PROGRAM DONASI: tabel ringkas berpembatas, aksi ikon (sengaja paling bawah) ===== */
+.card.stat b.rp{font-size:1.5rem}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.fgrid>.full{grid-column:1/-1}
+.fgrid>*{min-width:0}
+
+#tprogram{width:100%;min-width:980px;table-layout:fixed;border:1px solid #8fa198;font-size:.84rem}
+#tprogram th{background:var(--tua);color:#fff;border:1px solid #21503c;padding:10px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-align:left;white-space:nowrap}
+#tprogram td{padding:9px 10px;border:1px solid #c3cfc8;vertical-align:middle;font-size:.84rem;line-height:1.4;background:#fff}
+#tprogram tbody tr:hover td{background:#eef6f1}
+#tprogram th:nth-child(1){width:46px;text-align:center}
+#tprogram th:nth-child(2){width:84px;text-align:center}
+#tprogram th:nth-child(4){width:15%}
+#tprogram th:nth-child(5){width:128px;text-align:right}
+#tprogram th:nth-child(6){width:128px;text-align:right}
+#tprogram th:nth-child(7){width:140px}
+#tprogram th:nth-child(8){width:104px;text-align:center}
+#tprogram td.c{text-align:center}
+#tprogram td.r{text-align:right}
+#tprogram td strong{display:block;color:var(--teks);font-weight:700;font-size:.88rem}
+#tprogram .wkt{display:block;margin-top:2px;color:var(--teks3);font-size:.72rem;font-weight:500}
+#tprogram .urut{font-weight:700;color:var(--teks2)}
+#tprogram .thumb{width:60px;height:44px;display:block;margin:0 auto}
+#tprogram .strip{color:var(--teks3)}
+#tprogram .jenis-tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--muda);border:1px solid #cfe5d8;color:var(--hijau2);font-size:.72rem;font-weight:700;line-height:1.5}
+#tprogram .nom{color:var(--tua);font-size:.88rem;font-weight:800;white-space:nowrap}
+#tprogram .prg{display:block}
+#tprogram .bar{display:block;margin:0 0 4px}
+#tprogram .prg small{font-weight:800;color:var(--hijau);font-size:.76rem}
+#tprogram td.kosong{text-align:center;color:var(--teks3);padding:32px}
+#tprogram .aksi-d{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center}
+#tprogram .aksi-d form.satu{display:inline-flex;margin:0}
+#tprogram .aksi-d .btn{width:32px;height:32px;min-height:32px;padding:0;gap:0;border-radius:7px;font-size:.8rem;flex:none}
+#tprogram .aksi-d .btn i{font-size:.82rem;margin:0}
+#tprogram tr[hidden]{display:none!important}
+#tprogram tr.edit-row td{background:#f6f9f7;padding:16px 18px}
+#tprogram tr.edit-row:hover td{background:#f6f9f7}
+.ef label{margin-bottom:5px}
+.ef input{margin-bottom:12px}
+.ef-aksi{display:flex;gap:8px}
+
+@media(max-width:760px){
+    .fgrid{grid-template-columns:1fr}
+    #tprogram{min-width:0;border:0;table-layout:auto}
+    #tprogram thead{display:none}
+    #tprogram,#tprogram tbody{display:block}
+    #tprogram tbody tr{display:block;margin:12px;border:1px solid var(--garis);border-left:4px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:var(--bayang);overflow:hidden}
+    #tprogram tbody tr:hover td{background:transparent}
+    #tprogram td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 14px;border:0;border-bottom:1px dashed var(--garis);text-align:right!important;white-space:normal!important}
+    #tprogram td:before{content:attr(data-label);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none}
+    #tprogram td[data-label="No"]{display:none}
+    #tprogram .thumb{margin:0}
+    #tprogram .prg{width:60%}
+    #tprogram tbody tr td:last-child{display:block;border-bottom:0;background:#f6f9f7;text-align:left!important;padding:12px 14px}
+    #tprogram td:last-child:before{display:none}
+    #tprogram .aksi-d{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+    #tprogram .aksi-d .btn{width:42px;height:42px;min-height:42px}
+    #tprogram tbody tr.edit-row td{display:block;text-align:left!important;border:0}
+    #tprogram tbody tr.edit-row td:before{content:none}
+    #tprogram td.kosong{display:block;text-align:center!important}
+    #tprogram td.kosong:before{content:none}
+}
+
+/* ===== PROGRAM DONASI: tabel berpembatas, aksi ikon, modal mengambang (sengaja paling bawah) ===== */
+#tprogram{width:100%;min-width:900px;table-layout:fixed;border:1px solid #8fa198;font-size:.84rem}
+#tprogram th{background:var(--tua);color:#fff;border:1px solid #21503c;padding:10px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-align:left;white-space:nowrap}
+#tprogram td{padding:9px 10px;border:1px solid #c3cfc8;vertical-align:middle;font-size:.84rem;line-height:1.4;background:#fff}
+#tprogram tbody tr:nth-child(even) td{background:#f8faf9}
+#tprogram tbody tr:hover td{background:#eef6f1}
+#tprogram th:nth-child(1){width:46px;text-align:center}
+#tprogram th:nth-child(2){width:84px;text-align:center}
+#tprogram th:nth-child(4){width:15%}
+#tprogram th:nth-child(5),#tprogram th:nth-child(6){width:130px;text-align:right}
+#tprogram th:nth-child(7){width:120px}
+#tprogram th:nth-child(8){width:100px;text-align:center}
+#tprogram td.c{text-align:center}
+#tprogram td.r{text-align:right}
+#tprogram td strong{display:block;color:var(--teks);font-weight:700;font-size:.88rem}
+#tprogram .ind{display:block;margin-top:2px;color:var(--teks3);font-size:.74rem;font-weight:500}
+#tprogram .thumb{width:60px;height:44px;border-radius:6px;display:inline-block;vertical-align:middle}
+#tprogram .nom{color:var(--tua);font-weight:800;white-space:nowrap}
+#tprogram .urut{font-weight:700;color:var(--teks2)}
+#tprogram .strip{color:var(--teks3)}
+#tprogram .pill{padding:3px 10px;white-space:normal}
+#tprogram .prg{display:block}
+#tprogram .prg .bar{display:block;margin:0 0 4px;height:7px}
+#tprogram .prg small{font-weight:800;color:var(--hijau);font-size:.76rem}
+#tprogram td.kosong{text-align:center;color:var(--teks3);padding:32px}
+#tprogram .aksi-d{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center}
+#tprogram .aksi-d form.satu{display:inline-flex;margin:0}
+#tprogram .aksi-d .btn{width:32px;height:32px;min-height:32px;padding:0;gap:0;border-radius:7px;font-size:.8rem;flex:none}
+#tprogram .aksi-d .btn i{font-size:.82rem;margin:0}
+
+/* Modal mengambang */
+.mdl-back{position:fixed;inset:0;z-index:90;background:rgba(10,24,17,.58);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease}
+.mdl-back[hidden]{display:none}
+.mdl{width:100%;max-width:560px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:dlgNaik .2s ease}
+.mdl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:var(--tua);border-bottom:3px solid var(--emas);flex:none}
+.mdl-head h4{display:flex;align-items:center;gap:10px;margin:0;color:#fff;font-size:1rem;font-weight:800}
+.mdl-head h4 i{color:var(--emas)}
+.mdl-x{width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:background .15s}
+.mdl-x:hover{background:rgba(255,255,255,.22)}
+.mdl form{display:flex;flex-direction:column;min-height:0;margin:0}
+.mdl-body{padding:18px 20px 6px;overflow-y:auto}
+.mdl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.mdl-full{grid-column:1/-1}
+.mdl label{margin-bottom:5px;font-size:.8rem;font-weight:700}
+.mdl input,.mdl select,.mdl textarea{margin-bottom:0;padding:9px 12px;border:1.5px solid #9fb0a7;font-size:.9rem}
+.mdl input[type=file]{padding:6px}
+.mdl-hint{margin:12px 0 8px;padding:9px 12px;border-radius:8px;background:#fbf6e6;border:1px solid #efe0ac;color:#6b5409;font-size:.8rem;line-height:1.5}
+.mdl-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--garis);background:#fafcfb;flex:none}
+@media(max-width:560px){.mdl-grid{grid-template-columns:1fr}.mdl-foot{flex-direction:column-reverse}.mdl-foot .btn{width:100%}}
+
+/* HP: tabel program menjadi kartu */
+@media(max-width:760px){
+    #tprogram{min-width:0;border:0;table-layout:auto}
+    #tprogram thead{display:none}
+    #tprogram,#tprogram tbody{display:block}
+    #tprogram tbody tr{display:block;margin:12px;border:1px solid var(--garis);border-left:4px solid var(--hijau);border-radius:12px;background:#fff;box-shadow:var(--bayang);overflow:hidden}
+    #tprogram tbody tr:nth-child(even) td,#tprogram tbody tr:hover td{background:transparent}
+    #tprogram td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border:0;border-bottom:1px dashed var(--garis);text-align:right!important;white-space:normal!important}
+    #tprogram td:before{content:attr(data-label);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teks2);text-align:left;flex:none;padding-top:2px}
+    #tprogram td[data-label="No"]{display:none}
+    #tprogram .prg{min-width:110px}
+    #tprogram tbody tr td:last-child{display:block;border-bottom:0;background:#f6f9f7;text-align:left!important;padding:12px 14px}
+    #tprogram td:last-child:before{display:none}
+    #tprogram .aksi-d{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+    #tprogram .aksi-d .btn{width:42px;height:42px;min-height:42px}
+    #tprogram td.kosong{display:block;text-align:center!important}
+    #tprogram td.kosong:before{content:none}
+}
+
+/* ===== SKALA TAMPILAN: di layar komputer, 100% browser = tampilan 80% (sengaja paling bawah) ===== */
+@media(min-width:761px){html{zoom:.8}}
+@media print{html{zoom:1}}
 </style>
 </head>
 <body>
 @php
+    session()->forget('dari_admin'); // tombol "Kembali ke Halaman Super Admin" di web publik hanya muncul setelah klik Lihat Website
     // Menu 'testimoni' dihapus: bagian Testimoni di beranda publik sekarang diambil dari FAQ
     $jenis = [
         'profil'    => ['Profil, Visi & Misi', 'fa-mosque', 'Judul (mis. Visi atau Misi)', 'Keterangan singkat'],
@@ -415,7 +677,7 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
     <div><div class="judul" id="judul">Beranda</div><div class="tgl" id="tanggal"></div></div>
     <div class="kanan">
         <a href="#donatur" class="lonceng" title="Menunggu verifikasi"><i class="fas fa-bell"></i>@if($stats['pending_count'] > 0)<b>{{ $stats['pending_count'] }}</b>@endif</a>
-        <a href="{{ route('home') }}" target="_blank" class="btn k"><i class="fas fa-globe"></i><span class="teks">Lihat Website</span></a>
+        <a href="{{ route('home', ['dari' => 'admin']) }}" target="_blank" class="btn k"><i class="fas fa-globe"></i><span class="teks">Lihat Website</span></a>
         <form method="POST" action="{{ route('admin.logout') }}" class="satu" data-konfirmasi="logout">@csrf<button type="submit" class="btn h"><i class="fas fa-sign-out-alt"></i><span class="teks">Logout</span></button></form>
         <div class="user"><div class="avatar">{{ strtoupper(substr($nama, 0, 1)) }}</div><span>{{ $nama }}</span></div>
     </div>
@@ -436,10 +698,10 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
             </div>
         </div>
         <div class="grid g4">
-            <div class="card stat"><div>Total Program<b>{{ $stats['total_programs'] }}</b></div><i class="fas fa-seedling"></i></div>
-            <div class="card stat k"><div>Form Masuk<b>{{ $stats['total_donations'] }}</b></div><i class="fas fa-envelope"></i></div>
-            <div class="card stat k"><div>Menunggu Verifikasi<b>{{ $stats['pending_count'] }}</b></div><i class="fas fa-hourglass-half"></i></div>
-            <div class="card stat h"><div>Donasi Terverifikasi<b>Rp {{ number_format($stats['verified_amount'], 0, ',', '.') }}</b></div><i class="fas fa-wallet"></i></div>
+            <div class="card stat"><div>Total Program<b>{{ $stats['total_programs'] }}</b><span class="sub">Program donasi aktif</span></div><i class="fas fa-seedling"></i></div>
+            <div class="card stat b"><div>Form Masuk<b>{{ $stats['total_donations'] }}</b><span class="sub">Seluruh formulir dari website</span></div><i class="fas fa-envelope"></i></div>
+            <div class="card stat o"><div>Menunggu Verifikasi<b>{{ $stats['pending_count'] }}</b><span class="sub">Perlu segera diperiksa</span></div><i class="fas fa-hourglass-half"></i></div>
+            <div class="card stat h"><div>Donasi Terverifikasi<b>Rp {{ number_format($stats['verified_amount'], 0, ',', '.') }}</b><span class="sub">Total dana yang sudah masuk</span></div><i class="fas fa-wallet"></i></div>
         </div>
         @php
             $bulanan = collect(range(5, 0))->map(function ($i) use ($donations) {
@@ -499,81 +761,143 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
     </section>
 
     <section class="hal" id="donatur" data-judul="Data Donatur">
-        <div class="card"><h3>Formulir Calon Donatur</h3>
-            <div class="toolbar"><div class="ig"><i class="fas fa-search"></i><input type="search" id="cari" placeholder="Cari nama, nomor WA, atau jenis donasi..."></div></div>
-            <div class="tabel"><table id="tdonatur">
-                <thead><tr><th>Donatur</th><th>Jenis & Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
+        @php
+            $nSemuaDon = $donations->count();
+            $nOkDon = $donations->where('status', 'verified')->count();
+            $nTolakDon = $donations->where('status', 'rejected')->count();
+            $nPendDon = $nSemuaDon - $nOkDon - $nTolakDon;
+            $nominalOkDon = $donations->where('status', 'verified')->sum('amount');
+
+            // Pilihan untuk filter Program & Jenis Donasi
+            // Program: hanya dari data Program Donasi (nilai filter = ID program)
+            $daftarProgram = collect($programs)->values();
+            // Jenis donasi: daftar tetap
+            $daftarJenis = collect(['Zakat Mal', 'Infak', 'Sedekah', 'Koin NU']);
+        @endphp
+
+        {{-- Kartu ringkasan --}}
+        <div class="grid g4">
+            <div class="card stat b"><div>Total Formulir<b>{{ $nSemuaDon }}</b><span class="sub">Seluruh formulir yang masuk</span></div><i class="fas fa-envelope"></i></div>
+            <div class="card stat o"><div>Pending<b>{{ $nPendDon }}</b><span class="sub">Menunggu diperiksa</span></div><i class="fas fa-hourglass-half"></i></div>
+            <div class="card stat"><div>Terverifikasi<b>{{ $nOkDon }}</b><span class="sub">Rp {{ number_format($nominalOkDon, 0, ',', '.') }}</span></div><i class="fas fa-check-circle"></i></div>
+            <div class="card stat m"><div>Ditolak<b>{{ $nTolakDon }}</b><span class="sub">Formulir tidak valid</span></div><i class="fas fa-times-circle"></i></div>
+        </div>
+
+        <div class="card">
+            <div class="ph"><h2>Formulir Calon Donatur</h2><p>Periksa, hubungi, lalu verifikasi atau tolak donasi yang masuk dari website</p></div>
+            <div class="toolbar">
+                <div class="ig"><i class="fas fa-search"></i><input type="search" id="cari" placeholder="Cari nama, nomor WA, atau jenis donasi..."></div>
+                <select id="fProgram" aria-label="Filter program">
+                    <option value="">Semua Program</option>
+                    @foreach($daftarProgram as $pg)<option value="{{ $pg->id }}">{{ $pg->title }}</option>@endforeach
+                    <option value="umum">Donasi Umum (di luar program)</option>
+                </select>
+                <select id="fJenis" aria-label="Filter jenis donasi">
+                    <option value="">Semua Jenis Donasi</option>
+                    @foreach($daftarJenis as $jn)<option value="{{ mb_strtolower($jn) }}">{{ $jn }}</option>@endforeach
+                </select>
+                <select id="fStatus" aria-label="Filter status">
+                    <option value="">Semua Status ({{ $nSemuaDon }})</option>
+                    <option value="pending">Pending ({{ $nPendDon }})</option>
+                    <option value="verified">Terverifikasi ({{ $nOkDon }})</option>
+                    <option value="rejected">Ditolak ({{ $nTolakDon }})</option>
+                </select>
+                <button type="button" class="btn h btn-refresh" onclick="location.reload()"><i class="fas fa-sync-alt"></i>Refresh</button>
+            </div>
+            <div class="tabel tbox"><table id="tdonatur">
+                <thead><tr><th>No</th><th>Donatur</th><th>WhatsApp</th><th>Jenis Donasi</th><th>Program</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody>
                 @forelse($donations as $d)
-                    @php $wa = preg_replace('/^0/', '62', preg_replace('/\D/', '', $d->whatsapp)); @endphp
-                    <tr>
-                        <td data-label="Donatur"><span><strong>{{ $d->donor_name }}</strong><br><a href="https://wa.me/{{ $wa }}" target="_blank">{{ $d->whatsapp }}</a></span></td>
-                        <td data-label="Jenis & Nominal"><span>{{ $d->donation_types }}<br><strong class="nom">Rp {{ number_format($d->amount, 0, ',', '.') }}</strong></span></td>
+                    @php
+                        $wa = preg_replace('/^0/', '62', preg_replace('/\D/', '', $d->whatsapp));
+                        $stDon = in_array($d->status, ['verified', 'rejected'], true) ? $d->status : 'pending';
+                        $jenisDon = collect(explode(',', str_replace(['[', ']'], '', (string) $d->donation_types)))->map(fn ($x) => trim($x))->filter()->values();
+                    @endphp
+                    <tr data-status="{{ $stDon }}" data-program="{{ $d->program_id ?: 'umum' }}" data-jenis="{{ $jenisDon->map(fn ($x) => mb_strtolower($x))->implode('|') }}">
+                        <td data-label="No" class="c"><span class="urut">{{ $loop->iteration }}</span></td>
+                        <td data-label="Donatur"><span><strong>{{ $d->donor_name }}</strong>@if($d->created_at)<span class="wkt">{{ $d->created_at->copy()->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i') }} WIB</span>@endif</span></td>
+                        <td data-label="WhatsApp"><span><a class="wa-link" href="https://wa.me/{{ $wa }}" target="_blank">{{ $d->whatsapp }}</a></span></td>
+                        <td data-label="Jenis Donasi"><span>@forelse($jenisDon as $jd)<span class="jenis-tag">{{ $jd }}</span>@empty<span class="strip">-</span>@endforelse</span></td>
+                        <td data-label="Program"><span class="prog">@if(!empty($d->program_name)){{ $d->program_name }}@else<span class="strip">-</span>@endif</span></td>
+                        <td data-label="Nominal" class="r"><span class="nom">Rp {{ number_format($d->amount, 0, ',', '.') }}</span></td>
                         <td data-label="Status"><span><span class="pill {{ $d->status === 'verified' ? '' : ($d->status === 'rejected' ? 'm' : 'k') }}">{{ $d->status === 'verified' ? 'Terverifikasi' : ($d->status === 'rejected' ? 'Ditolak' : 'Pending') }}</span>@if($d->status === 'rejected' && $d->rejection_note)<small class="alasan">Alasan: {{ $d->rejection_note }}</small>@endif</span></td>
-                        <td data-label="Aksi"><span class="aksi-d"><a href="https://wa.me/{{ $wa }}" target="_blank" class="btn wa"><i class="fab fa-whatsapp"></i>Hubungi</a>
+                        <td data-label="Aksi"><span class="aksi-d"><a href="https://wa.me/{{ $wa }}" target="_blank" class="btn wa" title="Hubungi via WhatsApp" aria-label="Hubungi via WhatsApp"><i class="fab fa-whatsapp"></i></a>
                             @if($d->status === 'verified')
-                                <span class="sudah"><i class="fas fa-check-circle"></i>Selesai</span>
-                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Verifikasi dibatalkan dan status kembali ke Pending. Nominal ini keluar dari angka Terkumpul program.">@csrf @method('PATCH')<button class="btn h"><i class="fas fa-undo"></i>Batal Verifikasi</button></form>
+                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Verifikasi dibatalkan dan status kembali ke Pending. Nominal ini keluar dari angka Terkumpul program.">@csrf @method('PATCH')<button class="btn h" title="Batal verifikasi" aria-label="Batal verifikasi"><i class="fas fa-undo"></i></button></form>
                             @elseif($d->status === 'rejected')
-                                <span class="sudah tolak"><i class="fas fa-times-circle"></i>Ditolak</span>
-                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Penolakan dibatalkan dan status kembali ke Pending, sehingga bisa diverifikasi lagi.">@csrf @method('PATCH')<button class="btn h"><i class="fas fa-undo"></i>Buka Lagi</button></form>
+                                <form method="POST" action="{{ route('admin.donations.unverify', $d->id) }}" class="satu" data-konfirmasi="batal" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="Penolakan dibatalkan dan status kembali ke Pending, sehingga bisa diverifikasi lagi.">@csrf @method('PATCH')<button class="btn h" title="Buka lagi" aria-label="Buka lagi"><i class="fas fa-undo"></i></button></form>
                             @else
-                                <form method="POST" action="{{ route('admin.donations.verify', $d->id) }}" class="satu" data-konfirmasi="verif" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<button class="btn"><i class="fas fa-check"></i>Verifikasi</button></form>
+                                <form method="POST" action="{{ route('admin.donations.verify', $d->id) }}" class="satu" data-konfirmasi="verif" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<button class="btn" title="Verifikasi" aria-label="Verifikasi"><i class="fas fa-check"></i></button></form>
                                 @if(\Illuminate\Support\Facades\Route::has('admin.donations.reject'))
-                                <form method="POST" action="{{ route('admin.donations.reject', $d->id) }}" class="satu" data-konfirmasi="tolak" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<input type="hidden" name="rejection_note" value=""><button class="btn m"><i class="fas fa-times"></i>Tolak</button></form>
+                                <form method="POST" action="{{ route('admin.donations.reject', $d->id) }}" class="satu" data-konfirmasi="tolak" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}">@csrf @method('PATCH')<input type="hidden" name="rejection_note" value=""><button class="btn m" title="Tolak" aria-label="Tolak"><i class="fas fa-times"></i></button></form>
                                 @endif
                             @endif
-                            <form method="POST" action="{{ route('admin.donations.destroy', $d->id) }}" class="satu" data-konfirmasi="hapus" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="{{ $d->status === 'verified' ? 'Donasi ini sudah terverifikasi. Menghapusnya akan mengurangi angka Terkumpul program dan tidak bisa dikembalikan.' : 'Data donasi ini akan dihapus permanen dan tidak bisa dikembalikan.' }}">@csrf @method('DELETE')<button class="btn m" title="Hapus data"><i class="fas fa-trash"></i></button></form>
+                            <form method="POST" action="{{ route('admin.donations.destroy', $d->id) }}" class="satu" data-konfirmasi="hapus" data-nama="{{ $d->donor_name }}" data-nominal="Rp {{ number_format($d->amount, 0, ',', '.') }}" data-pesan="{{ $d->status === 'verified' ? 'Donasi ini sudah terverifikasi. Menghapusnya akan mengurangi angka Terkumpul program dan tidak bisa dikembalikan.' : 'Data donasi ini akan dihapus permanen dan tidak bisa dikembalikan.' }}">@csrf @method('DELETE')<button class="btn m" title="Hapus data" aria-label="Hapus data"><i class="fas fa-trash"></i></button></form>
                         </span></td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="kosong">Belum ada formulir donatur masuk.</td></tr>
+                    <tr><td colspan="8" class="kosong">Belum ada formulir donatur masuk.</td></tr>
                 @endforelse
                 </tbody>
             </table></div>
+            <div class="tdkada" id="donTidakAda"><i class="fas fa-search"></i> Tidak ada data donatur yang cocok.</div>
         </div>
     </section>
 
     <section class="hal" id="program" data-judul="Program Donasi">
-        <div class="grid g2">
-            <div class="card"><h3>Tambah Program</h3><div class="isi">
-                <form method="POST" action="{{ route('admin.programs.store') }}" enctype="multipart/form-data">@csrf
-                    <label>Pilar Program</label>
-                    <select name="pilar_code" required>
-                        <option value="kemanusiaan">NU Peduli Kemanusiaan</option><option value="cerdas">NU Cerdas</option><option value="sehat">NU Sehat</option><option value="berdaya">NU Berdaya</option><option value="hijau">NU Hijau / Pangan</option>
-                    </select>
-                    <label>Judul Program</label><input name="title" required>
-                    <label>Indikator Manfaat</label><input name="indicator" required>
-                    <label>Deskripsi</label><textarea name="description" rows="3" required></textarea>
-                    <label>Target (Rp)</label><input type="number" name="target_amount" value="50000000" required>
-                    <p style="margin:-6px 0 14px;color:var(--teks2);font-size:.84rem">Jumlah terkumpul dihitung otomatis dari donasi yang sudah diverifikasi.</p>
-                    <label>Gambar</label><input type="file" name="image" accept="image/*">
-                    <button class="btn">Simpan Program</button>
-                </form>
-            </div></div>
-            <div class="card"><h3>Daftar Program Aktif</h3><div class="tabel"><table>
-                <tr><th>Gambar</th><th>Program</th><th>Aksi</th></tr>
+        @php
+            $namaPilar = ['kemanusiaan' => 'NU Peduli Kemanusiaan', 'cerdas' => 'NU Cerdas', 'sehat' => 'NU Sehat', 'berdaya' => 'NU Berdaya', 'hijau' => 'NU Hijau / Pangan'];
+            $nProg = collect($programs)->count();
+            $totTarget = collect($programs)->sum('target_amount');
+            $totKumpul = collect($programs)->sum('collected_amount');
+            $capaiProg = $totTarget > 0 ? min(100, round($totKumpul / $totTarget * 100)) : 0;
+            $bisaUbahProg = \Illuminate\Support\Facades\Route::has('admin.programs.update');
+        @endphp
+
+        {{-- Kartu ringkasan --}}
+        <div class="grid g4">
+            <div class="card stat"><div>Total Program<b>{{ $nProg }}</b><span class="sub">Program donasi aktif</span></div><i class="fas fa-seedling"></i></div>
+            <div class="card stat b"><div>Total Target<b>Rp {{ number_format($totTarget, 0, ',', '.') }}</b><span class="sub">Gabungan seluruh program</span></div><i class="fas fa-bullseye"></i></div>
+            <div class="card stat h"><div>Terkumpul<b>Rp {{ number_format($totKumpul, 0, ',', '.') }}</b><span class="sub">Dari donasi terverifikasi</span></div><i class="fas fa-wallet"></i></div>
+            <div class="card stat o"><div>Capaian<b>{{ $capaiProg }}%</b><span class="sub">Terkumpul dibanding target</span></div><i class="fas fa-chart-line"></i></div>
+        </div>
+
+        <div class="card">
+            <div class="ph"><h2>Daftar Program Donasi</h2><p>Kelola program yang tampil di website publik. Jumlah terkumpul dihitung otomatis dari donasi yang sudah diverifikasi.</p></div>
+            <div class="toolbar">
+                <div class="ig"><i class="fas fa-search"></i><input type="search" id="cariProg" placeholder="Cari judul atau indikator program..."></div>
+                <select id="fPilar" aria-label="Filter pilar">
+                    <option value="">Semua Pilar</option>
+                    @foreach($namaPilar as $kode => $label)<option value="{{ $kode }}">{{ $label }}</option>@endforeach
+                </select>
+                <button type="button" class="btn k btn-refresh" data-modal="mdlTambah"><i class="fas fa-plus"></i>Tambah Program</button>
+            </div>
+            <div class="tabel tbox"><table id="tprogram">
+                <thead><tr><th>No</th><th>Gambar</th><th>Program</th><th>Pilar</th><th>Target</th><th>Terkumpul</th><th>Progres</th><th>Aksi</th></tr></thead>
+                <tbody>
                 @forelse($programs as $p)
                     @php $persen = $p->target_amount > 0 ? min(100, round($p->collected_amount / $p->target_amount * 100)) : 0; @endphp
-                    <tr>
-                        <td>@if($p->image)<img class="thumb" src="{{ asset('storage/'.$p->image) }}" alt="">@else - @endif</td>
-                        <td><strong>{{ $p->title }}</strong><div class="bar"><i style="width:{{ $persen }}%"></i></div><small>Rp {{ number_format($p->collected_amount, 0, ',', '.') }} ({{ $persen }}%)</small>
-                            @if(\Illuminate\Support\Facades\Route::has('admin.programs.update'))
-                            <details><summary>Ubah</summary>
-                                <form method="POST" action="{{ route('admin.programs.update', $p->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
-                                    <input name="title" value="{{ $p->title }}" required><input name="indicator" value="{{ $p->indicator }}" required>
-                                    <input type="number" name="target_amount" value="{{ (int) $p->target_amount }}" required>
-                                    <input type="file" name="image" accept="image/*"><button class="btn">Simpan</button>
-                                </form>
-                            </details>
+                    <tr data-pilar="{{ $p->pilar_code }}">
+                        <td data-label="No" class="c"><span class="urut">{{ $loop->iteration }}</span></td>
+                        <td data-label="Gambar" class="c">@if($p->image)<img class="thumb" src="{{ asset('storage/'.$p->image) }}" alt="">@else<span class="strip">-</span>@endif</td>
+                        <td data-label="Program"><span><strong>{{ $p->title }}</strong><span class="ind">{{ $p->indicator }}</span></span></td>
+                        <td data-label="Pilar"><span><span class="pill k">{{ $namaPilar[$p->pilar_code] ?? $p->pilar_code }}</span></span></td>
+                        <td data-label="Target" class="r"><span class="nom">Rp {{ number_format($p->target_amount, 0, ',', '.') }}</span></td>
+                        <td data-label="Terkumpul" class="r"><span class="nom">Rp {{ number_format($p->collected_amount, 0, ',', '.') }}</span></td>
+                        <td data-label="Progres"><span class="prg"><span class="bar"><i style="width:{{ $persen }}%"></i></span><small>{{ $persen }}%</small></span></td>
+                        <td data-label="Aksi"><span class="aksi-d">
+                            @if($bisaUbahProg)
+                                <button type="button" class="btn h js-ubah-prog" title="Ubah program" aria-label="Ubah program" data-action="{{ route('admin.programs.update', $p->id) }}" data-title="{{ $p->title }}" data-indicator="{{ $p->indicator }}" data-target="{{ (int) $p->target_amount }}"><i class="fas fa-edit"></i></button>
                             @endif
-                        </td>
-                        <td><form method="POST" action="{{ route('admin.programs.destroy', $p->id) }}" class="satu" data-konfirmasi="hapus" data-pesan="Hapus program ini?">@csrf @method('DELETE')<button class="btn m">Hapus</button></form></td>
+                            <form method="POST" action="{{ route('admin.programs.destroy', $p->id) }}" class="satu" data-konfirmasi="hapus" data-pesan="Program &quot;{{ $p->title }}&quot; akan dihapus. Hapus program ini?">@csrf @method('DELETE')<button class="btn m" title="Hapus program" aria-label="Hapus program"><i class="fas fa-trash"></i></button></form>
+                        </span></td>
                     </tr>
                 @empty
-                    <tr><td colspan="3" class="kosong">Belum ada program.</td></tr>
+                    <tr><td colspan="8" class="kosong">Belum ada program. Klik <b>Tambah Program</b> untuk membuat yang pertama.</td></tr>
                 @endforelse
-            </table></div></div>
+                </tbody>
+            </table></div>
+            <div class="tdkada" id="progTidakAda"><i class="fas fa-search"></i> Tidak ada program yang cocok.</div>
         </div>
     </section>
 
@@ -669,6 +993,343 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
                 <div class="faq-kosong" id="faqKosong" hidden><i class="fas fa-search"></i>Tidak ada FAQ yang cocok.</div>
             </div></div>
         </div>
+                @elseif($key === 'profil')
+            @include('admin.partials.profil-visi-misi')
+        @elseif($key === 'struktur')
+        @php $bagan = $contents->get('struktur', collect()); @endphp
+        <style>
+        #struktur .bg-atas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
+        #struktur .bg-atas p{margin:0;color:var(--teks2);font-size:.84rem;flex:1 1 260px}
+        #struktur .bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:18px 20px}
+        #struktur .bg-blok{display:flex;flex-direction:column;min-width:0;padding:12px;border:1px solid var(--garis);border-top:3px solid var(--tua);border-radius:10px;background:#fff}
+        #struktur .bg-judul h4{margin:0;font-size:.95rem;font-weight:800;color:var(--tua);overflow-wrap:anywhere}
+        #struktur .bg-judul small{display:block;margin-top:2px;color:var(--teks2);font-size:.8rem}
+        #struktur .bg-gambar{display:block;height:170px;margin-top:10px;padding:6px;border:1px solid var(--garis);border-radius:8px;background:#f8faf9}
+        #struktur .bg-gambar img{display:block;width:100%;height:100%;object-fit:contain}
+        #struktur .bg-isi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:10px 0 0;font-size:.84rem;line-height:1.6;overflow-wrap:anywhere}
+        #struktur .bg-aksi{display:flex;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:12px}
+        #struktur .bg-aksi form{display:inline-flex;margin:0}
+        #struktur .bg-kosong{grid-column:1/-1;padding:18px;text-align:center;color:var(--teks3)}
+        </style>
+
+        <div class="card"><h3>{{ $j[0] }}</h3>
+            <div class="bg-atas">
+                <p>Gambar bagan yang paling baru diunggah akan tampil di bagian Struktur Organisasi pada beranda.</p>
+                <button type="button" class="btn k" data-modal="mdlBaganTambah"><i class="fas fa-plus"></i>Unggah Bagan</button>
+            </div>
+
+            <div class="bg-grid">
+            @forelse($bagan as $c)
+                <div class="bg-blok">
+                    <div class="bg-judul"><h4>{{ $c->title }}</h4>@if($c->subtitle)<small>{{ $c->subtitle }}</small>@endif</div>
+                    @if($c->image)
+                        <a class="bg-gambar" href="{{ asset('storage/'.$c->image) }}" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="{{ asset('storage/'.$c->image) }}" alt="{{ $c->title }}"></a>
+                    @endif
+                    @if($c->body)<p class="bg-isi">{{ $c->body }}</p>@endif
+                    <div class="bg-aksi">
+                        <button type="button" class="btn h" data-modal="mdlBaganUbah{{ $c->id }}"><i class="fas fa-edit"></i>Ubah</button>
+                        <form method="POST" action="{{ route('admin.contents.destroy', $c->id) }}" data-konfirmasi="hapus" data-pesan="Hapus data ini?">@csrf @method('DELETE')<button class="btn m"><i class="fas fa-trash"></i>Hapus</button></form>
+                    </div>
+                </div>
+            @empty
+                <div class="bg-kosong">Belum ada bagan. Klik <b>Unggah Bagan</b> untuk menambahkan.</div>
+            @endforelse
+            </div>
+        </div>
+
+        {{-- Modal: Unggah Bagan --}}
+        <div class="mdl-back" id="mdlBaganTambah" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlBaganTambahJudul">
+                <div class="mdl-head"><h4 id="mdlBaganTambahJudul"><i class="fas fa-sitemap"></i>Unggah Bagan</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.store') }}" enctype="multipart/form-data">@csrf
+                    <input type="hidden" name="type" value="struktur">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="bgJudul">{{ $j[2] }}</label><input id="bgJudul" name="title" required></div>
+                            <div class="mdl-full"><label for="bgKet">{{ $j[3] }}</label><input id="bgKet" name="subtitle"></div>
+                            <div class="mdl-full"><label for="bgIsi">Isi / Deskripsi</label><textarea id="bgIsi" name="body" rows="4"></textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="bgGambar">Gambar Bagan Struktur (maks. 4 MB)</label><input type="file" id="bgGambar" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan</button></div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Modal: Ubah Bagan (satu per data) --}}
+        @foreach($bagan as $c)
+        <div class="mdl-back" id="mdlBaganUbah{{ $c->id }}" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlBaganUbahJudul{{ $c->id }}">
+                <div class="mdl-head"><h4 id="mdlBaganUbahJudul{{ $c->id }}"><i class="fas fa-edit"></i>Ubah Bagan</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
+                    <input type="hidden" name="type" value="struktur">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="bgJudul{{ $c->id }}">{{ $j[2] }}</label><input id="bgJudul{{ $c->id }}" name="title" value="{{ $c->title }}" required></div>
+                            <div class="mdl-full"><label for="bgKet{{ $c->id }}">{{ $j[3] }}</label><input id="bgKet{{ $c->id }}" name="subtitle" value="{{ $c->subtitle }}"></div>
+                            <div class="mdl-full"><label for="bgIsi{{ $c->id }}">Isi / Deskripsi</label><textarea id="bgIsi{{ $c->id }}" name="body" rows="4">{{ $c->body }}</textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="bgGambar{{ $c->id }}">Ganti Gambar (opsional, maks. 4 MB)</label><input type="file" id="bgGambar{{ $c->id }}" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Perubahan</button></div>
+                </form>
+            </div>
+        </div>
+        @endforeach
+        @elseif($key === 'pengurus')
+        @php $pengurus = $contents->get('pengurus', collect()); @endphp
+        <style>
+        #pengurus .pg-atas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
+        #pengurus .pg-atas p{margin:0;color:var(--teks2);font-size:.84rem;flex:1 1 260px}
+        #pengurus .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:18px 20px}
+        #pengurus .pg-blok{display:flex;flex-direction:column;align-items:center;min-width:0;padding:16px 12px 12px;border:1px solid var(--garis);border-top:3px solid var(--tua);border-radius:10px;background:#fff;text-align:center}
+        #pengurus .pg-foto{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;border:3px solid var(--emas);background:#f1f5f3;color:var(--teks3);font-size:2rem;object-fit:cover;object-position:top}
+        #pengurus .pg-blok h4{margin:12px 0 2px;max-width:100%;font-size:.95rem;font-weight:800;color:var(--tua);overflow-wrap:anywhere}
+        #pengurus .pg-jabatan{margin:0 0 8px;max-width:100%;font-size:.84rem;color:var(--teks2);overflow-wrap:anywhere}
+        #pengurus .pg-isi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:10px 0 0;font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}
+        #pengurus .pg-aksi{display:flex;gap:6px;justify-content:center;margin-top:auto;padding-top:12px}
+        #pengurus .pg-aksi form{display:inline-flex;margin:0}
+        #pengurus .pg-kosong{grid-column:1/-1;padding:18px;text-align:center;color:var(--teks3)}
+        </style>
+
+        <div class="card"><h3>{{ $j[0] }}</h3>
+            <div class="pg-atas">
+                <p>Angka urutan kecil tampil lebih dulu di website.</p>
+                <button type="button" class="btn k" data-modal="mdlPengurusTambah"><i class="fas fa-plus"></i>Tambah Pengurus</button>
+            </div>
+
+            <div class="pg-grid">
+            @forelse($pengurus as $c)
+                <div class="pg-blok">
+                    @if($c->image)
+                        <img class="pg-foto" src="{{ asset('storage/'.$c->image) }}" alt="{{ $c->title }}">
+                    @else
+                        <span class="pg-foto"><i class="fas fa-user"></i></span>
+                    @endif
+                    <h4>{{ $c->title }}</h4>
+                    @if($c->subtitle)<p class="pg-jabatan">{{ $c->subtitle }}</p>@endif
+                    <span class="pill">Urutan {{ (int) $c->sort_order }}</span>
+                    @if($c->body)<p class="pg-isi">{{ $c->body }}</p>@endif
+                    <div class="pg-aksi">
+                        <button type="button" class="btn h" data-modal="mdlPengurusUbah{{ $c->id }}"><i class="fas fa-edit"></i>Ubah</button>
+                        <form method="POST" action="{{ route('admin.contents.destroy', $c->id) }}" data-konfirmasi="hapus" data-pesan="Hapus data ini?">@csrf @method('DELETE')<button class="btn m"><i class="fas fa-trash"></i>Hapus</button></form>
+                    </div>
+                </div>
+            @empty
+                <div class="pg-kosong">Belum ada pengurus. Klik <b>Tambah Pengurus</b> untuk menambahkan.</div>
+            @endforelse
+            </div>
+        </div>
+
+        {{-- Modal: Tambah Pengurus --}}
+        <div class="mdl-back" id="mdlPengurusTambah" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlPengurusTambahJudul">
+                <div class="mdl-head"><h4 id="mdlPengurusTambahJudul"><i class="fas fa-user-tie"></i>Tambah Pengurus</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.store') }}" enctype="multipart/form-data">@csrf
+                    <input type="hidden" name="type" value="pengurus">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="pgNama">{{ $j[2] }}</label><input id="pgNama" name="title" required></div>
+                            <div><label for="pgJabatan">{{ $j[3] }}</label><input id="pgJabatan" name="subtitle"></div>
+                            <div><label for="pgUrutan">Urutan Jabatan</label><input type="number" id="pgUrutan" name="sort_order" min="0" max="9999" value="0"></div>
+                            <div class="mdl-full"><label for="pgIsi">Isi / Deskripsi</label><textarea id="pgIsi" name="body" rows="4"></textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="pgFoto">Foto Pengurus (maks. 2 MB)</label><input type="file" id="pgFoto" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan</button></div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Modal: Ubah Pengurus (satu per data) --}}
+        @foreach($pengurus as $c)
+        <div class="mdl-back" id="mdlPengurusUbah{{ $c->id }}" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlPengurusUbahJudul{{ $c->id }}">
+                <div class="mdl-head"><h4 id="mdlPengurusUbahJudul{{ $c->id }}"><i class="fas fa-edit"></i>Ubah Pengurus</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
+                    <input type="hidden" name="type" value="pengurus">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="pgNama{{ $c->id }}">{{ $j[2] }}</label><input id="pgNama{{ $c->id }}" name="title" value="{{ $c->title }}" required></div>
+                            <div><label for="pgJabatan{{ $c->id }}">{{ $j[3] }}</label><input id="pgJabatan{{ $c->id }}" name="subtitle" value="{{ $c->subtitle }}"></div>
+                            <div><label for="pgUrutan{{ $c->id }}">Urutan Jabatan</label><input type="number" id="pgUrutan{{ $c->id }}" name="sort_order" min="0" max="9999" value="{{ (int) $c->sort_order }}"></div>
+                            <div class="mdl-full"><label for="pgIsi{{ $c->id }}">Isi / Deskripsi</label><textarea id="pgIsi{{ $c->id }}" name="body" rows="4">{{ $c->body }}</textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="pgFoto{{ $c->id }}">Ganti Foto (opsional, maks. 2 MB)</label><input type="file" id="pgFoto{{ $c->id }}" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Perubahan</button></div>
+                </form>
+            </div>
+        </div>
+        @endforeach
+        @elseif($key === 'berita')
+        @php $berita = $contents->get('berita', collect()); @endphp
+        <style>
+        #berita .br-atas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
+        #berita .br-atas p{margin:0;color:var(--teks2);font-size:.84rem;flex:1 1 260px}
+        #berita .br-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:18px 20px}
+        #berita .br-blok{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--garis);border-top:3px solid var(--tua);border-radius:10px;background:#fff}
+        #berita .br-foto{display:flex;align-items:center;justify-content:center;height:150px;background:#f1f5f3;color:var(--teks3);font-size:2rem}
+        #berita .br-foto img{display:block;width:100%;height:100%;object-fit:cover}
+        #berita .br-isi{display:flex;flex:1;flex-direction:column;padding:12px 14px 14px}
+        #berita .br-isi h4{margin:0 0 4px;font-size:.95rem;font-weight:800;color:var(--tua);line-height:1.35;overflow-wrap:anywhere}
+        #berita .br-tgl{margin:0 0 8px;font-size:.78rem;font-weight:700;color:var(--teks2)}
+        #berita .br-teks{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-size:.84rem;line-height:1.6;overflow-wrap:anywhere}
+        #berita .br-aksi{display:flex;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:12px}
+        #berita .br-aksi form{display:inline-flex;margin:0}
+        #berita .br-kosong{grid-column:1/-1;padding:18px;text-align:center;color:var(--teks3)}
+        </style>
+
+        <div class="card"><h3>{{ $j[0] }}</h3>
+            <div class="br-atas">
+                <p>Berita dan kegiatan yang tampil di bagian Berita &amp; Kegiatan pada beranda website.</p>
+                <button type="button" class="btn k" data-modal="mdlBeritaTambah"><i class="fas fa-plus"></i>Tambah Berita</button>
+            </div>
+
+            <div class="br-grid">
+            @forelse($berita as $c)
+                <div class="br-blok">
+                    <div class="br-foto">
+                        @if($c->image)<img src="{{ asset('storage/'.$c->image) }}" alt="{{ $c->title }}" loading="lazy">@else<i class="fas fa-newspaper"></i>@endif
+                    </div>
+                    <div class="br-isi">
+                        <h4>{{ $c->title }}</h4>
+                        @if($c->subtitle)<p class="br-tgl"><i class="fas fa-calendar-alt"></i> {{ $c->subtitle }}</p>@endif
+                        @if($c->body)<p class="br-teks">{{ $c->body }}</p>@endif
+                        <div class="br-aksi">
+                            <button type="button" class="btn h" data-modal="mdlBeritaUbah{{ $c->id }}"><i class="fas fa-edit"></i>Ubah</button>
+                            <form method="POST" action="{{ route('admin.contents.destroy', $c->id) }}" data-konfirmasi="hapus" data-pesan="Hapus data ini?">@csrf @method('DELETE')<button class="btn m"><i class="fas fa-trash"></i>Hapus</button></form>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="br-kosong">Belum ada berita. Klik <b>Tambah Berita</b> untuk menambahkan.</div>
+            @endforelse
+            </div>
+        </div>
+
+        {{-- Modal: Tambah Berita --}}
+        <div class="mdl-back" id="mdlBeritaTambah" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlBeritaTambahJudul">
+                <div class="mdl-head"><h4 id="mdlBeritaTambahJudul"><i class="fas fa-newspaper"></i>Tambah Berita</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.store') }}" enctype="multipart/form-data">@csrf
+                    <input type="hidden" name="type" value="berita">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="brJudul">{{ $j[2] }}</label><input id="brJudul" name="title" required></div>
+                            <div class="mdl-full"><label for="brTgl">{{ $j[3] }}</label><input id="brTgl" name="subtitle"></div>
+                            <div class="mdl-full"><label for="brIsi">Isi / Deskripsi</label><textarea id="brIsi" name="body" rows="5"></textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="brFoto">Foto (maks. 2 MB)</label><input type="file" id="brFoto" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan</button></div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Modal: Ubah Berita (satu per data) --}}
+        @foreach($berita as $c)
+        <div class="mdl-back" id="mdlBeritaUbah{{ $c->id }}" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlBeritaUbahJudul{{ $c->id }}">
+                <div class="mdl-head"><h4 id="mdlBeritaUbahJudul{{ $c->id }}"><i class="fas fa-edit"></i>Ubah Berita</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
+                    <input type="hidden" name="type" value="berita">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="brJudul{{ $c->id }}">{{ $j[2] }}</label><input id="brJudul{{ $c->id }}" name="title" value="{{ $c->title }}" required></div>
+                            <div class="mdl-full"><label for="brTgl{{ $c->id }}">{{ $j[3] }}</label><input id="brTgl{{ $c->id }}" name="subtitle" value="{{ $c->subtitle }}"></div>
+                            <div class="mdl-full"><label for="brIsi{{ $c->id }}">Isi / Deskripsi</label><textarea id="brIsi{{ $c->id }}" name="body" rows="5">{{ $c->body }}</textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="brFoto{{ $c->id }}">Ganti Foto (opsional, maks. 2 MB)</label><input type="file" id="brFoto{{ $c->id }}" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Perubahan</button></div>
+                </form>
+            </div>
+        </div>
+        @endforeach
+        @elseif($key === 'galeri')
+        @php $galeri = $contents->get('galeri', collect()); @endphp
+        <style>
+        #galeri .gl-atas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#fafcfb;border-bottom:1px solid var(--garis)}
+        #galeri .gl-atas p{margin:0;color:var(--teks2);font-size:.84rem;flex:1 1 260px}
+        #galeri .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:18px 20px}
+        #galeri .gl-blok{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--garis);border-top:3px solid var(--tua);border-radius:10px;background:#fff}
+        #galeri .gl-foto{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#f1f5f3;color:var(--teks3);font-size:2rem}
+        #galeri .gl-foto img{display:block;width:100%;height:100%;object-fit:cover}
+        #galeri .gl-isi{display:flex;flex:1;flex-direction:column;padding:10px 12px 12px}
+        #galeri .gl-isi h4{margin:0 0 3px;font-size:.9rem;font-weight:800;color:var(--tua);line-height:1.35;overflow-wrap:anywhere}
+        #galeri .gl-tgl{margin:0;font-size:.76rem;font-weight:700;color:var(--teks2);overflow-wrap:anywhere}
+        #galeri .gl-aksi{display:flex;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:10px}
+        #galeri .gl-aksi form{display:inline-flex;margin:0}
+        #galeri .gl-kosong{grid-column:1/-1;padding:18px;text-align:center;color:var(--teks3)}
+        </style>
+
+        <div class="card"><h3>{{ $j[0] }}</h3>
+            <div class="gl-atas">
+                <p>Foto dokumentasi yang tampil di bagian Galeri pada beranda website.</p>
+                <button type="button" class="btn k" data-modal="mdlGaleriTambah"><i class="fas fa-plus"></i>Tambah Foto</button>
+            </div>
+
+            <div class="gl-grid">
+            @forelse($galeri as $c)
+                <div class="gl-blok">
+                    <div class="gl-foto">
+                        @if($c->image)<img src="{{ asset('storage/'.$c->image) }}" alt="{{ $c->title }}" loading="lazy">@else<i class="fas fa-image"></i>@endif
+                    </div>
+                    <div class="gl-isi">
+                        <h4>{{ $c->title }}</h4>
+                        @if($c->subtitle)<p class="gl-tgl">{{ $c->subtitle }}</p>@endif
+                        <div class="gl-aksi">
+                            <button type="button" class="btn h" data-modal="mdlGaleriUbah{{ $c->id }}"><i class="fas fa-edit"></i>Ubah</button>
+                            <form method="POST" action="{{ route('admin.contents.destroy', $c->id) }}" data-konfirmasi="hapus" data-pesan="Hapus data ini?">@csrf @method('DELETE')<button class="btn m"><i class="fas fa-trash"></i>Hapus</button></form>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="gl-kosong">Belum ada foto. Klik <b>Tambah Foto</b> untuk menambahkan.</div>
+            @endforelse
+            </div>
+        </div>
+
+        {{-- Modal: Tambah Foto Galeri --}}
+        <div class="mdl-back" id="mdlGaleriTambah" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlGaleriTambahJudul">
+                <div class="mdl-head"><h4 id="mdlGaleriTambahJudul"><i class="fas fa-images"></i>Tambah Foto</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.store') }}" enctype="multipart/form-data">@csrf
+                    <input type="hidden" name="type" value="galeri">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="glJudul">{{ $j[2] }}</label><input id="glJudul" name="title" required></div>
+                            <div class="mdl-full"><label for="glTgl">{{ $j[3] }}</label><input id="glTgl" name="subtitle"></div>
+                            <div class="mdl-full"><label for="glIsi">Isi / Deskripsi</label><textarea id="glIsi" name="body" rows="4"></textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="glFoto">Foto (maks. 2 MB)</label><input type="file" id="glFoto" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan</button></div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Modal: Ubah Foto Galeri (satu per data) --}}
+        @foreach($galeri as $c)
+        <div class="mdl-back" id="mdlGaleriUbah{{ $c->id }}" hidden>
+            <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlGaleriUbahJudul{{ $c->id }}">
+                <div class="mdl-head"><h4 id="mdlGaleriUbahJudul{{ $c->id }}"><i class="fas fa-edit"></i>Ubah Foto</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+                <form method="POST" action="{{ route('admin.contents.update', $c->id) }}" enctype="multipart/form-data">@csrf @method('PUT')
+                    <input type="hidden" name="type" value="galeri">
+                    <div class="mdl-body">
+                        <div class="mdl-grid">
+                            <div class="mdl-full"><label for="glJudul{{ $c->id }}">{{ $j[2] }}</label><input id="glJudul{{ $c->id }}" name="title" value="{{ $c->title }}" required></div>
+                            <div class="mdl-full"><label for="glTgl{{ $c->id }}">{{ $j[3] }}</label><input id="glTgl{{ $c->id }}" name="subtitle" value="{{ $c->subtitle }}"></div>
+                            <div class="mdl-full"><label for="glIsi{{ $c->id }}">Isi / Deskripsi</label><textarea id="glIsi{{ $c->id }}" name="body" rows="4">{{ $c->body }}</textarea></div>
+                            <div class="mdl-full" style="padding-bottom:12px"><label for="glFoto{{ $c->id }}">Ganti Foto (opsional, maks. 2 MB)</label><input type="file" id="glFoto{{ $c->id }}" name="image" accept="image/*"></div>
+                        </div>
+                    </div>
+                    <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Perubahan</button></div>
+                </form>
+            </div>
+        </div>
+        @endforeach
         @else
         @php $adaFoto = $key !== 'profil'; @endphp
         <div class="grid g2">
@@ -733,6 +1394,48 @@ small.alasan{display:block;margin-top:5px;color:#a1241a;font-weight:600;white-sp
     @include('admin.partials.pengaturan')
 </main>
 
+{{-- Modal: Tambah Program --}}
+<div class="mdl-back" id="mdlTambah" hidden>
+    <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlTambahJudul">
+        <div class="mdl-head"><h4 id="mdlTambahJudul"><i class="fas fa-seedling"></i>Tambah Program</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+        <form method="POST" action="{{ route('admin.programs.store') }}" enctype="multipart/form-data">@csrf
+            <div class="mdl-body">
+                <div class="mdl-grid">
+                    <div><label for="pTambahPilar">Pilar Program</label>
+                        <select id="pTambahPilar" name="pilar_code" required>
+                            <option value="kemanusiaan">NU Peduli Kemanusiaan</option><option value="cerdas">NU Cerdas</option><option value="sehat">NU Sehat</option><option value="berdaya">NU Berdaya</option><option value="hijau">NU Hijau / Pangan</option>
+                        </select></div>
+                    <div><label for="pTambahTarget">Target (Rp)</label><input type="number" id="pTambahTarget" name="target_amount" value="50000000" min="100000" required></div>
+                    <div class="mdl-full"><label for="pTambahJudul">Judul Program</label><input id="pTambahJudul" name="title" required></div>
+                    <div class="mdl-full"><label for="pTambahInd">Indikator Manfaat</label><input id="pTambahInd" name="indicator" required></div>
+                    <div class="mdl-full"><label for="pTambahDesk">Deskripsi</label><textarea id="pTambahDesk" name="description" rows="3" required></textarea></div>
+                    <div class="mdl-full"><label for="pTambahGambar">Gambar (maks. 2 MB)</label><input type="file" id="pTambahGambar" name="image" accept="image/*"></div>
+                </div>
+                <p class="mdl-hint"><i class="fas fa-info-circle"></i> Jumlah terkumpul dihitung otomatis dari donasi yang sudah diverifikasi.</p>
+            </div>
+            <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Program</button></div>
+        </form>
+    </div>
+</div>
+
+{{-- Modal: Ubah Program --}}
+<div class="mdl-back" id="mdlUbah" hidden>
+    <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlUbahJudul">
+        <div class="mdl-head"><h4 id="mdlUbahJudul"><i class="fas fa-edit"></i>Ubah Program</h4><button type="button" class="mdl-x" data-tutup aria-label="Tutup">&times;</button></div>
+        <form method="POST" action="" id="formUbahProg" enctype="multipart/form-data">@csrf @method('PUT')
+            <div class="mdl-body">
+                <div class="mdl-grid">
+                    <div class="mdl-full"><label for="pUbahJudul">Judul Program</label><input id="pUbahJudul" name="title" required></div>
+                    <div class="mdl-full"><label for="pUbahInd">Indikator Manfaat</label><input id="pUbahInd" name="indicator" required></div>
+                    <div class="mdl-full"><label for="pUbahTarget">Target (Rp)</label><input type="number" id="pUbahTarget" name="target_amount" min="100000" required></div>
+                    <div class="mdl-full"><label for="pUbahGambar">Ganti Gambar (opsional, maks. 2 MB)</label><input type="file" id="pUbahGambar" name="image" accept="image/*"></div>
+                </div>
+            </div>
+            <div class="mdl-foot"><button type="button" class="btn h" data-tutup>Batal</button><button class="btn"><i class="fas fa-save"></i>Simpan Perubahan</button></div>
+        </form>
+    </div>
+</div>
+
 <div class="dlg-back" id="dlg" hidden>
     <div class="dlg" id="dlgKotak" role="dialog" aria-modal="true" aria-labelledby="dlgJudul" aria-describedby="dlgPesan">
         <div class="dlg-ikon" id="dlgIkon"><i class="fas fa-question"></i></div>
@@ -776,10 +1479,37 @@ document.getElementById('toggle').onclick = () => {
     const t = document.body.classList.toggle('side-tutup');
     try { localStorage.setItem('sideTutup', t ? '1' : '0'); } catch (e) {}
 };
-document.getElementById('cari').oninput = e => {
-    const q = e.target.value.toLowerCase();
-    document.querySelectorAll('#tdonatur tbody tr').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none');
-};
+// Pencarian + penyaring status, program, dan jenis donasi pada tabel Data Donatur
+(function () {
+    const q = document.getElementById('cari');
+    const kosong = document.getElementById('donTidakAda');
+    const fProgram = document.getElementById('fProgram');
+    const fJenis = document.getElementById('fJenis');
+    const fStatus = document.getElementById('fStatus');
+    function saring() {
+        const st = fStatus.value;
+        const t = q.value.toLowerCase();
+        const baris = [...document.querySelectorAll('#tdonatur tbody tr[data-status]')];
+        let n = 0;
+        baris.forEach(r => {
+            const cocok = r.textContent.toLowerCase().includes(t)
+                && (!st || r.dataset.status === st)
+                && (!fProgram.value || r.dataset.program === fProgram.value)
+                && (!fJenis.value || r.dataset.jenis.split('|').some(j => j.includes(fJenis.value)));
+            r.style.display = cocok ? '' : 'none';
+            if (cocok) {
+                n++;
+                const u = r.querySelector('.urut');
+                if (u) u.textContent = n;
+            }
+        });
+        kosong.classList.toggle('tampil', baris.length > 0 && n === 0);
+    }
+    q.addEventListener('input', saring);
+    fProgram.addEventListener('change', saring);
+    fJenis.addEventListener('change', saring);
+    fStatus.addEventListener('change', saring);
+})();
 const kini = new Date(), opsi = { day: 'numeric', month: 'long', year: 'numeric' };
 document.getElementById('tanggal').textContent =
     kini.toLocaleDateString('id-ID', { weekday: 'long', ...opsi }) + ' • ' +
@@ -866,6 +1596,7 @@ document.addEventListener('input', e => {
         $('dlgPesan').textContent = f.dataset.pesan || m.pesan;
         const adaInfo = !!f.dataset.nama;
         $('dlgInfo').hidden = !adaInfo;
+        $('dlgInfo').style.display = adaInfo ? '' : 'none';
         if (adaInfo) { $('dlgNama').textContent = f.dataset.nama; $('dlgNominal').textContent = f.dataset.nominal || '-'; }
         const tolak = f.dataset.konfirmasi === 'tolak';
         $('dlgAlasanWrap').hidden = !tolak;
@@ -910,6 +1641,79 @@ document.addEventListener('input', e => {
     });
     // Bila pengguna menekan tombol Back di browser, pastikan popup tertutup dan tombol aktif lagi
     window.addEventListener('pageshow', () => { back.hidden = true; ok.disabled = false; });
+})();
+
+// Pencarian + filter pilar + ubah inline pada tabel Program Donasi
+(function () {
+    const q = document.getElementById('cariProg'); if (!q) return;
+    const fp = document.getElementById('fPilar');
+    const kosong = document.getElementById('progTidakAda');
+    function saring() {
+        const t = q.value.toLowerCase();
+        const baris = [...document.querySelectorAll('#tprogram tbody tr[data-pilar]')];
+        let n = 0;
+        baris.forEach(r => {
+            const cocok = r.textContent.toLowerCase().includes(t) && (!fp.value || r.dataset.pilar === fp.value);
+            r.style.display = cocok ? '' : 'none';
+            const er = r.nextElementSibling;
+            if (er && er.classList.contains('edit-row')) er.style.display = cocok ? '' : 'none';
+            if (cocok) { n++; const u = r.querySelector('.urut'); if (u) u.textContent = n; }
+        });
+        kosong.classList.toggle('tampil', baris.length > 0 && n === 0);
+    }
+    q.addEventListener('input', saring);
+    fp.addEventListener('change', saring);
+    document.addEventListener('click', e => {
+        const b = e.target.closest('[data-edit]'); if (!b) return;
+        const r = document.getElementById(b.dataset.edit);
+        if (r) r.hidden = !r.hidden;
+    });
+})();
+
+// Modal Program (tambah / ubah) + pencarian & filter pilar
+(function () {
+    const buka = m => {
+        m.hidden = false;
+        document.body.style.overflow = 'hidden';
+        const f = m.querySelector('input:not([type=hidden]):not([type=file]),select,textarea');
+        if (f) f.focus();
+    };
+    const tutup = m => { m.hidden = true; document.body.style.overflow = ''; };
+    document.querySelectorAll('[data-modal]').forEach(b => b.addEventListener('click', () => buka(document.getElementById(b.dataset.modal))));
+    document.querySelectorAll('.mdl-back').forEach(m => {
+        m.addEventListener('mousedown', e => { if (e.target === m) tutup(m); });
+        m.querySelectorAll('[data-tutup]').forEach(x => x.addEventListener('click', () => tutup(m)));
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') document.querySelectorAll('.mdl-back:not([hidden])').forEach(tutup);
+    });
+    window.addEventListener('pageshow', () => { document.querySelectorAll('.mdl-back').forEach(m => { m.hidden = true; }); document.body.style.overflow = ''; });
+
+    const mdlUbah = document.getElementById('mdlUbah');
+    document.querySelectorAll('.js-ubah-prog').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('formUbahProg').action = b.dataset.action;
+        document.getElementById('pUbahJudul').value = b.dataset.title;
+        document.getElementById('pUbahInd').value = b.dataset.indicator;
+        document.getElementById('pUbahTarget').value = b.dataset.target;
+        document.getElementById('pUbahGambar').value = '';
+        buka(mdlUbah);
+    }));
+
+    const q = document.getElementById('cariProg'), fp = document.getElementById('fPilar'), kosong = document.getElementById('progTidakAda');
+    if (!q || !fp) return;
+    function saring() {
+        const t = q.value.toLowerCase();
+        const baris = [...document.querySelectorAll('#tprogram tbody tr[data-pilar]')];
+        let n = 0;
+        baris.forEach(r => {
+            const cocok = r.textContent.toLowerCase().includes(t) && (!fp.value || r.dataset.pilar === fp.value);
+            r.style.display = cocok ? '' : 'none';
+            if (cocok) { n++; const u = r.querySelector('.urut'); if (u) u.textContent = n; }
+        });
+        kosong.classList.toggle('tampil', baris.length > 0 && n === 0);
+    }
+    q.addEventListener('input', saring);
+    fp.addEventListener('change', saring);
 })();
 
 const flashAlert = document.getElementById('flashAlert');

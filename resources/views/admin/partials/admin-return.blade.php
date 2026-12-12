@@ -1,5 +1,11 @@
 {{-- Bilah melayang untuk admin yang sedang melihat web publik. Pengunjung biasa tidak melihatnya. --}}
-@auth
+@php
+    // Bilah hanya tampil jika admin masuk ke web publik lewat tombol "Lihat Website" di dashboard.
+    if (request()->query('dari') === 'admin' && auth()->check()) {
+        session(['dari_admin' => true]);
+    }
+@endphp
+@if(auth()->check() && session('dari_admin'))
     @php
         $namaRuteDashboard = collect(['admin.dashboard', 'superadmin.dashboard', 'super-admin.dashboard', 'admin.index', 'dashboard'])
             ->first(fn ($n) => \Illuminate\Support\Facades\Route::has($n));
@@ -104,4 +110,4 @@
         });
     })();
     </script>
-@endauth
+@endif

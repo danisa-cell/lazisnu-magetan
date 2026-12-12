@@ -7,6 +7,8 @@
 @php
     $bagan = \App\Models\Content::where('type', 'struktur')->latest()->first();
     $pengurusList = \App\Models\Content::where('type', 'pengurus')->orderBy('sort_order')->orderBy('id')->get();
+    // Urutan jabatan yang sama = satu baris (sejajar); angka lebih besar = baris di bawahnya
+    $pengurusBaris = $pengurusList->groupBy(fn ($p) => (int) $p->sort_order)->values();
 @endphp
 
 @push('styles')
@@ -21,11 +23,21 @@
         display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         padding: 12px 18px; background: var(--nu-green-soft); border-top: 1px solid #CFE3D7;
     }
+    #struktur-organisasi .so-bagan-img { cursor: zoom-in; }
+    .so-lb { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; background: rgba(2, 6, 4, .88); padding: 56px 16px 52px; text-align: center; }
+    .so-lb[hidden] { display: none; }
+    .so-lb img { display: inline-block; max-width: 100%; height: auto; background: #fff; border-radius: 8px; cursor: zoom-in; vertical-align: top; }
+    .so-lb.asli img { max-width: none; cursor: zoom-out; }
+    .so-lb-x { position: fixed; top: 10px; right: 14px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #00351F; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+    .so-lb-info { position: fixed; left: 0; right: 0; bottom: 12px; text-align: center; color: #fff; font-size: .82rem; pointer-events: none; }
     #struktur-organisasi .so-kosong {
         text-align: center; color: #6B7C72; padding: 36px 16px; border: 2px dashed #B7D3C3;
         border-radius: 14px; background: #F6FBF8; font-weight: 600;
     }
     #struktur-organisasi .so-sub { font-weight: 800; color: #00351F; letter-spacing: .3px; }
+    #struktur-organisasi .so-baris { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 26px; }
+    #struktur-organisasi .so-item { width: 220px; max-width: calc(50% - 11px); }
+    @media (max-width: 400px) { #struktur-organisasi .so-item { max-width: 100%; } }
     #struktur-organisasi .so-card {
         height: 100%; text-align: center; background: #FFFFFF; border: 1px solid #DCE9E1;
         border-bottom: 4px solid var(--nu-green); border-radius: 16px; overflow: hidden;
@@ -61,31 +73,22 @@
                 @if($bagan && $bagan->image)
                     <div class="so-bagan">
                         <img class="so-bagan-img" src="{{ asset('storage/' . $bagan->image) }}"
-                             alt="{{ $bagan->title }}" loading="lazy"
-                             data-toggle="modal" data-target="#modalBaganStruktur">
+                             alt="{{ $bagan->title }}" loading="lazy" id="soBaganGambar"
+                             data-penuh="{{ asset('storage/' . $bagan->image) }}">
                         <div class="so-bagan-cap">
                             <div>
                                 <strong class="text-nu">{{ $bagan->title }}</strong>
                                 @if($bagan->subtitle)<span class="text-muted small d-block">{{ $bagan->subtitle }}</span>@endif
                             </div>
-                            <button type="button" class="btn btn-outline-nu btn-sm" data-toggle="modal" data-target="#modalBaganStruktur">
-                                <i class="icofont-search-1 mr-1"></i> Perbesar
-                            </button>
+                            <small class="text-muted d-none d-sm-inline"><i class="icofont-search-1 mr-1"></i>Klik gambar untuk memperbesar</small>
                         </div>
                     </div>
 
-                    <div class="modal fade" id="modalBaganStruktur" tabindex="-1" role="dialog" aria-label="{{ $bagan->title }}" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header py-2">
-                                    <h6 class="modal-title font-weight-bold text-nu">{{ $bagan->title }}</h6>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
-                                </div>
-                                <div class="modal-body p-2 text-center">
-                                    <img src="{{ asset('storage/' . $bagan->image) }}" alt="{{ $bagan->title }}" style="max-width:100%; height:auto;">
-                                </div>
-                            </div>
-                        </div>
+                    {{-- Pembesar gambar (tanpa Bootstrap modal): klik gambar, klik lagi untuk ukuran asli, Esc / klik latar untuk menutup --}}
+                    <div class="so-lb" id="soLightbox" hidden aria-label="{{ $bagan->title }}" role="dialog" aria-modal="true">
+                        <button type="button" class="so-lb-x" id="soLbTutup" aria-label="Tutup">&times;</button>
+                        <img id="soLbGambar" src="" alt="{{ $bagan->title }}">
+                        <div class="so-lb-info"><span id="soLbInfo">Klik gambar untuk ukuran asli</span></div>
                     </div>
                 @else
                     <div class="so-kosong"><i class="icofont-sitemap d-block mb-2" style="font-size:2rem;"></i>Bagan struktur organisasi sedang disiapkan.</div>
@@ -102,25 +105,62 @@
         @if($pengurusList->isEmpty())
             <div class="so-kosong">Data pengurus sedang disiapkan.</div>
         @else
-            <div class="row justify-content-center">
-                @foreach($pengurusList as $orang)
-                    <div class="col-6 col-md-4 col-lg-3 mb-4">
-                        <div class="so-card">
-                            <div class="so-foto">
-                                @if($orang->image)
-                                    <img src="{{ asset('storage/' . $orang->image) }}" alt="{{ $orang->title }}" loading="lazy">
-                                @else
-                                    <div class="so-inisial">{{ strtoupper(mb_substr($orang->title, 0, 1)) }}</div>
-                                @endif
-                            </div>
-                            <div class="so-info">
-                                <h5 class="so-nama">{{ $orang->title }}</h5>
-                                @if($orang->subtitle)<span class="so-jabatan">{{ $orang->subtitle }}</span>@endif
+            @foreach($pengurusBaris as $baris)
+                <div class="so-baris">
+                    @foreach($baris as $orang)
+                        <div class="so-item">
+                            <div class="so-card">
+                                <div class="so-foto">
+                                    @if($orang->image)
+                                        <img src="{{ asset('storage/' . $orang->image) }}" alt="{{ $orang->title }}" loading="lazy">
+                                    @else
+                                        <div class="so-inisial">{{ strtoupper(mb_substr($orang->title, 0, 1)) }}</div>
+                                    @endif
+                                </div>
+                                <div class="so-info">
+                                    <h5 class="so-nama">{{ $orang->title }}</h5>
+                                    @if($orang->subtitle)<span class="so-jabatan">{{ $orang->subtitle }}</span>@endif
+                                </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
-            </div>
+                    @endforeach
+                </div>
+            @endforeach
         @endif
     </div>
 </section>
+
+@if($bagan && $bagan->image)
+@push('scripts')
+<script>
+(function () {
+    var kecil = document.getElementById('soBaganGambar');
+    var lb = document.getElementById('soLightbox');
+    if (!kecil || !lb) return;
+    document.body.appendChild(lb); // pindah ke body agar tidak terpotong section/zoom
+    var besar = document.getElementById('soLbGambar');
+    var info = document.getElementById('soLbInfo');
+
+    function buka() {
+        besar.src = kecil.getAttribute('data-penuh');
+        lb.classList.remove('asli');
+        info.textContent = 'Klik gambar untuk ukuran asli';
+        lb.hidden = false;
+        lb.scrollTop = 0; lb.scrollLeft = 0;
+        document.body.style.overflow = 'hidden';
+    }
+    function tutup() { lb.hidden = true; document.body.style.overflow = ''; }
+
+    kecil.addEventListener('click', buka);
+    besar.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var asli = lb.classList.toggle('asli');
+        info.textContent = asli ? 'Klik gambar untuk memperkecil' : 'Klik gambar untuk ukuran asli';
+    });
+    document.getElementById('soLbTutup').addEventListener('click', tutup);
+    lb.addEventListener('click', function (e) { if (e.target === lb) tutup(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) tutup(); });
+})();
+</script>
+@endpush
+@endif
