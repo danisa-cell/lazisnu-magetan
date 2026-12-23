@@ -625,8 +625,8 @@ tr:hover>td{background:#f4f9f6}
     #tprogram td.kosong:before{content:none}
 }
 
-/* ===== SKALA TAMPILAN: di layar komputer, 100% browser = tampilan 80% (sengaja paling bawah) ===== */
-@media(min-width:761px){html{zoom:.8}}
+@media(min-width:761px){html{zoom:.72}}
+@media(max-width:760px){input,select,textarea{font-size:16px!important}}
 @media print{html{zoom:1}}
 </style>
 </head>

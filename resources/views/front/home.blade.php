@@ -421,8 +421,8 @@
     $waAdmin = str_starts_with($digitWa, '0') ? '62' . substr($digitWa, 1) : $digitWa;
 
     $qrUrl = filled(optional($pengaturan)->qr_image)
-        ? asset('storage/' . $pengaturan->qr_image)
-        : (file_exists(public_path('images/qris.png')) ? asset('images/qris.png') : null);
+    ? asset('storage/' . $pengaturan->qr_image)
+    : (file_exists(public_path('images/qris.jpg')) ? asset('images/qris.jpg') : null);
     $heroUrl = filled(optional($pengaturan)->hero_image)
         ? asset('storage/' . $pengaturan->hero_image)
         : (file_exists(public_path('images/zakat.png')) ? asset('images/zakat.png') : null);

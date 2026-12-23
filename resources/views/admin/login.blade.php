@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
     <link rel="stylesheet" href="{{ asset('front/plugins/bootstrap/css/bootstrap.min.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --hitam: #040a07;
@@ -55,11 +56,13 @@
             position: fixed;
             left: 0;
             right: 0;
-            bottom: -4px;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.34;
-            filter: drop-shadow(0 -6px 24px rgba(18, 184, 99, 0.25));
+            opacity: 0.25;
+            filter: drop-shadow(0 -6px 24px rgba(18, 184, 99, 0.18));
         }
 
         /* Untaian benang kelap-kelip di atas */
@@ -164,7 +167,7 @@
             background: linear-gradient(145deg, #030906 0%, #002b18 52%, #074427 100%);
         }
 
-        /* Sisi kiri: Nuansa Islami & Ayat Al-Qur'an (tanpa skenario rumus) */
+        /* Sisi kiri: Nuansa Islami & Ayat Al-Qur'an */
         .panel-islami {
             padding: 38px 30px;
             display: flex;
@@ -263,7 +266,7 @@
             border-color: var(--emas);
         }
 
-        /* Sisi kanan: Kotak Form gradasi putih -> kehijauan lembut + bayangan cerah & hitam */
+        /* Sisi kanan: Kotak Form gradasi putih -> kehijauan lembut */
         .panel-form {
             background: linear-gradient(165deg, #ffffff 0%, #f1faf5 52%, #d9efe3 100%);
             color: var(--teks-gelap);
@@ -277,7 +280,7 @@
                 inset 0 2px 10px rgba(255, 255, 255, 0.95);
         }
 
-        /* Logo besar (logo1.png transparan) di atas panel form yang terang */
+        /* Logo besar di atas panel form */
         .logo-login {
             display: block;
             width: auto;
@@ -419,15 +422,301 @@
             50% { transform: rotate(-8deg) translateY(8px); }
         }
 
+        /* =========================================
+           RESPONSIVE LOGIN
+           Desktop: dua kolom
+           Tablet & HP: panel ditumpuk vertikal
+        ========================================= */
+
+        /* Laptop/desktop: skala tampilan setara zoom browser 75% */
+        @media (min-width: 992px) {
+            html {
+                zoom: 0.75;
+            }
+
+            body {
+                /* dibagi 0.75 supaya tetap setinggi layar penuh setelah di-zoom */
+                min-height: calc(100vh / 0.75);
+                background-attachment: fixed;
+            }
+        }
+
+        /* Mencegah elemen melebar keluar layar */
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+        }
+
+        .login-wrapper,
+        .kotak-gradasi,
+        .panel-dalam,
+        .panel-form {
+            min-width: 0;
+        }
+
+        /* Tablet dan layar di bawah desktop */
+        @media (max-width: 991.98px) {
+            body {
+                min-height: 100vh;
+                min-height: 100svh;
+                padding: 28px 18px;
+                align-items: center;
+            }
+
+            .login-wrapper {
+                width: 100%;
+                max-width: 620px;
+            }
+
+            /* Susun panel kiri dan kanan ke bawah */
+            .login-wrapper .panel-dalam > .row {
+                display: flex;
+                flex-direction: column;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .login-wrapper .panel-dalam > .row > .col-md-6 {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .panel-islami {
+                height: auto;
+                padding: 28px 26px;
+            }
+
+            .panel-form {
+                width: auto;
+                margin: 10px;
+                padding: 32px 28px;
+            }
+
+            .kartu-ayat {
+                margin-top: 18px !important;
+            }
+        }
+
+        /* Smartphone */
         @media (max-width: 767.98px) {
-            .panel-islami { padding: 26px 20px; }
-            .panel-form { padding: 28px 20px; margin: 10px; }
-            .arab-qurani { font-size: 1.36rem; }
-            .logo-login { height: 90px; }
-            .lentera-kiri-2, .lentera-kanan-2 { display: none; }
+            body {
+                padding: 18px 12px;
+                align-items: flex-start;
+            }
+
+            .login-wrapper {
+                width: 100%;
+                max-width: 480px;
+                margin: auto;
+            }
+
+            .kotak-gradasi {
+                border-radius: 20px;
+                padding: 2px;
+            }
+
+            .panel-dalam {
+                border-radius: 18px;
+            }
+
+            .panel-islami {
+                padding: 22px 18px;
+            }
+
+            .badge-lembaga {
+                max-width: 100%;
+                font-size: 10px;
+                padding: 6px 11px;
+                gap: 6px;
+            }
+
+            .kartu-ayat {
+                padding: 16px 13px;
+                border-radius: 14px;
+            }
+
+            .arab-qurani {
+                font-size: 1.35rem;
+                line-height: 1.9;
+            }
+
+            .nav-ayat {
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 16px;
+            }
+
+            .titik-indikator {
+                gap: 5px;
+            }
+
+            .titik-indikator button {
+                width: 20px;
+            }
+
+            .titik-indikator button.aktif {
+                width: 30px;
+            }
+
+            .btn-ganti-ayat {
+                font-size: 11px;
+                padding: 6px 11px;
+            }
+
+            .panel-form {
+                margin: 8px;
+                padding: 26px 18px;
+                border-radius: 16px;
+            }
+
+            .logo-login {
+                height: 82px;
+                margin-bottom: 10px;
+            }
+
+            .judul-login {
+                font-size: 1.22rem;
+            }
+
+            .subjudul-login {
+                font-size: 0.78rem;
+            }
+
+            .garis-pemisah-nu {
+                margin: 12px auto 20px;
+            }
+
+            .input-nu {
+                min-width: 0;
+                font-size: 16px !important;
+                padding: 12px;
+            }
+
+            .input-group {
+                width: 100%;
+                flex-wrap: nowrap;
+            }
+
+            .input-group .form-control {
+                min-width: 0;
+                width: 1%;
+                flex: 1 1 auto;
+            }
+
+            .input-group-append {
+                display: flex;
+            }
+
+            .btn-intip {
+                font-size: 12px;
+                padding: 0 11px;
+                white-space: nowrap;
+            }
+
+            .btn-masuk-nu {
+                padding: 13px;
+                font-size: 14px;
+            }
+
+            .link-beranda {
+                font-size: 11px;
+            }
+
+            .lentera-kiri-2,
+            .lentera-kanan-2,
+            .hiasan-bulan {
+                display: none;
+            }
+
+            .benang-cahaya {
+                height: 90px;
+            }
+
+            .siluet-masjid {
+                opacity: 0.2;
+            }
+        }
+
+        /* Smartphone dengan lebar sangat kecil */
+        @media (max-width: 380px) {
+            body {
+                padding: 14px 8px;
+            }
+
+            .panel-islami {
+                padding: 18px 14px;
+            }
+
+            .panel-form {
+                padding: 22px 14px;
+            }
+
+            .judul-login {
+                font-size: 1.08rem;
+            }
+
+            .logo-login {
+                height: 72px;
+            }
+
+            .arab-qurani {
+                font-size: 1.2rem;
+            }
+
+            .badge-lembaga {
+                font-size: 9px;
+            }
+
+            .nav-ayat {
+                justify-content: space-between;
+            }
+        }
+
+        /* Layar pendek agar form tetap bisa di-scroll */
+        @media (max-height: 650px) and (max-width: 991.98px) {
+            body {
+                align-items: flex-start;
+                padding-top: 14px;
+                padding-bottom: 14px;
+            }
+
+            .panel-islami {
+                padding-top: 18px;
+                padding-bottom: 18px;
+            }
+
+            .panel-form {
+                padding-top: 22px;
+                padding-bottom: 22px;
+            }
+
+            .logo-login {
+                height: 65px;
+            }
+        }
+
+        /* Hormati pengaturan pengurangan animasi perangkat */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Latar Pola Geometris -->
     <div class="bg-pola"></div>
@@ -451,14 +740,17 @@
         <div class="tali-lentera" style="height: 68px;"></div>
         <div class="badan-lentera"></div>
     </div>
+
     <div class="lentera-wrap lentera-kiri-2">
         <div class="tali-lentera" style="height: 44px;"></div>
         <div class="badan-lentera kecil"></div>
     </div>
+
     <div class="lentera-wrap lentera-kanan">
         <div class="tali-lentera" style="height: 74px;"></div>
         <div class="badan-lentera"></div>
     </div>
+
     <div class="lentera-wrap lentera-kanan-2">
         <div class="tali-lentera" style="height: 46px;"></div>
         <div class="badan-lentera kecil"></div>
@@ -471,15 +763,23 @@
     <span class="bintang-islami" style="bottom:26%; left:10%; font-size:14px; animation-delay:2s;">✦</span>
     <span class="bintang-islami" style="bottom:22%; right:12%; font-size:17px; animation-delay:2.7s;">✦</span>
 
-    <!-- Siluet Masjid di Latar Bawah -->
-    <svg class="siluet-masjid" viewBox="0 0 1440 210" preserveAspectRatio="none">
-        <path fill="#0b5e36" d="M0,210 L0,165 L90,165 L90,95 L102,65 L114,95 L114,165 L230,165 C230,115 285,82 325,52 C365,82 420,115 420,165 L560,165 C560,128 605,102 635,80 C665,102 710,128 710,165 L730,165 L730,72 L742,40 L754,72 L754,165 L890,165 C890,110 950,74 995,42 C1040,74 1100,110 1100,165 L1270,165 L1270,88 L1282,58 L1294,88 L1294,165 L1440,165 L1440,210 Z"/>
+    <!-- Siluet Masjid di Latar Bawah: tanpa balok horizontal -->
+    <svg class="siluet-masjid" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#0b5e36">
+            <path d="M90 210 V95 L102 65 L114 95 V210 Z"/>
+            <path d="M230 210 V165 C230 115 285 82 325 52 C365 82 420 115 420 165 V210 Z"/>
+            <path d="M560 210 V165 C560 128 605 102 635 80 C665 102 710 128 710 165 V210 Z"/>
+            <path d="M730 210 V72 L742 40 L754 72 V210 Z"/>
+            <path d="M890 210 V165 C890 110 950 74 995 42 C1040 74 1100 110 1100 165 V210 Z"/>
+            <path d="M1270 210 V88 L1282 58 L1294 88 V210 Z"/>
+        </g>
     </svg>
 
     <div class="login-wrapper">
         <div class="kotak-gradasi">
             <div class="panel-dalam">
                 <div class="row no-gutters align-items-stretch">
+
                     <!-- Sisi Kiri: Ayat Al-Qur'an & Identitas Lembaga -->
                     <div class="col-md-6">
                         <div class="panel-islami">
@@ -493,9 +793,11 @@
                                     <div class="arab-qurani" id="teksArab">
                                         خُذْ مِنْ اَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيْهِمْ بِهَا
                                     </div>
+
                                     <p class="mb-2 small text-center" style="color: #eef7f1; line-height: 1.7;" id="teksArti">
                                         “Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan menyucikan mereka.”
                                     </p>
+
                                     <div class="text-center">
                                         <span class="badge badge-warning text-dark px-3 py-1 font-weight-bold" id="teksSurat">
                                             QS. At-Taubah: 103
@@ -510,6 +812,7 @@
                                     <button type="button" data-index="1" aria-label="Ayat 2"></button>
                                     <button type="button" data-index="2" aria-label="Ayat 3"></button>
                                 </div>
+
                                 <button type="button" class="btn-ganti-ayat" id="btnGantiAyat">
                                     Ganti Ayat →
                                 </button>
@@ -517,11 +820,12 @@
                         </div>
                     </div>
 
-                    <!-- Sisi Kanan: Kotak Form Putih-Hijau Lembut dengan Bayangan Cerah & Hitam -->
+                    <!-- Sisi Kanan: Form Login -->
                     <div class="col-md-6 d-flex">
                         <div class="panel-form w-100 d-flex flex-column justify-content-center">
                             <div class="text-center">
                                 <img src="{{ asset('images/logo1.png') }}?v=2" alt="Logo LAZISNU" class="logo-login">
+
                                 <div class="judul-login">SUPER ADMIN LAZISNU</div>
                                 <div class="subjudul-login">PCNU Kabupaten Magetan</div>
                                 <div class="garis-pemisah-nu"></div>
@@ -535,6 +839,7 @@
 
                             <form method="POST" action="{{ route('admin.login.submit') }}">
                                 @csrf
+
                                 <div class="form-group">
                                     <label class="form-label-nu" for="emailInput">Email</label>
                                     <input
@@ -551,6 +856,7 @@
 
                                 <div class="form-group">
                                     <label class="form-label-nu" for="passwordInput">Password</label>
+
                                     <div class="input-group">
                                         <input
                                             id="passwordInput"
@@ -560,6 +866,7 @@
                                             placeholder="Masukkan password"
                                             required
                                         >
+
                                         <div class="input-group-append">
                                             <button type="button" class="btn-intip" id="togglePassword">
                                                 Lihat
@@ -571,10 +878,12 @@
                                 <div class="d-flex justify-content-between align-items-center mb-3 small">
                                     <div class="custom-control custom-checkbox">
                                         <input type="checkbox" class="custom-control-input" id="rememberMe" name="remember">
+
                                         <label class="custom-control-label" style="color: #2f4b3c;" for="rememberMe">
                                             Ingat sesi
                                         </label>
                                     </div>
+
                                     <a href="{{ url('/') }}" class="link-beranda">← Ke Beranda</a>
                                 </div>
 
@@ -584,6 +893,7 @@
                             </form>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -609,6 +919,7 @@
         ];
 
         let idxAktif = 0;
+
         const kartuAyat = document.getElementById('kartuAyat');
         const teksArab = document.getElementById('teksArab');
         const teksArti = document.getElementById('teksArti');
@@ -621,6 +932,7 @@
 
             setTimeout(() => {
                 const item = daftarAyat[idxAktif];
+
                 teksArab.textContent = item.arab;
                 teksArti.textContent = item.arti;
                 teksSurat.textContent = item.surat;
@@ -649,6 +961,7 @@
 
         const pwdInput = document.getElementById('passwordInput');
         const togglePwd = document.getElementById('togglePassword');
+
         togglePwd.addEventListener('click', () => {
             const isPwd = pwdInput.type === 'password';
             pwdInput.type = isPwd ? 'text' : 'password';

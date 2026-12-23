@@ -1,61 +1,64 @@
-{{--
-    Section Struktur Organisasi & Pengurus (beranda).
-    Pasang di resources/views/front/home.blade.php, misalnya setelah section Visi & Misi:
-        @include('front.partials.struktur-organisasi')
-    Data diambil dari admin: menu "Bagan Struktur" (gambar bagan) dan "Struktur Pengurus" (foto, nama, jabatan, urutan).
---}}
 @php
     $bagan = \App\Models\Content::where('type', 'struktur')->latest()->first();
+    $baganUrl = $bagan && $bagan->image
+        ? asset('storage/' . $bagan->image)
+        : (file_exists(public_path('images/struktur_pengurus.png')) ? asset('images/struktur_pengurus.png') : null);
+    $baganJudul = $bagan?->title ?? 'Struktur Pengurus';
     $pengurusList = \App\Models\Content::where('type', 'pengurus')->orderBy('sort_order')->orderBy('id')->get();
-    // Urutan jabatan yang sama = satu baris (sejajar); angka lebih besar = baris di bawahnya
     $pengurusBaris = $pengurusList->groupBy(fn ($p) => (int) $p->sort_order)->values();
+
+    // Dipakai bila data pengurus di admin masih kosong: [nama file, jabatan]
+    $pengurusFoto = [
+        ['Hanif Nur Azis', 'Ketua'],
+        ['Salis Saifudin', 'Sekretaris'],
+        ['Khulturika', 'Bendahara'],
+        ['Muchlas Al Amin', 'Manajer Program'],
+        ['Ida Mairawati', 'Manajer Keuangan'],
+        ['M. Hidayat Nurrohim', 'Manajer IT'],
+        ['Abdul Karim Masngudi', ''],
+        ['Syamsul Wathoni', ''],
+        ['M. Nur Nawawi', ''],
+        ['Nurkholis', ''],
+        ['Agus Riyanto', ''],
+        ['H. Sujianto', ''],
+        ['Sucipto', ''],
+    ];
 @endphp
 
 @push('styles')
 <style>
-    #struktur-organisasi { scroll-margin-top: 90px; background: #FFFFFF; }
-    #struktur-organisasi .so-bagan {
-        background: #FFFFFF; border: 1.5px solid #CFE3D7; border-top: 4px solid var(--nu-amber);
-        border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 53, 31, 0.10); overflow: hidden;
+    /* Ukuran halaman publik */
+    @media(min-width:1200px){html{zoom:.6}.small,small,.main-nav-nu .nav-link{font-size:.95rem!important}}
+    @media(max-width:767.98px){
+        input:not(#donor_amount),select,textarea{font-size:16px!important}
+        .bintang-naik{display:none}
     }
-    #struktur-organisasi .so-bagan-img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #F8FAFC; }
-    #struktur-organisasi .so-bagan-cap {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        padding: 12px 18px; background: var(--nu-green-soft); border-top: 1px solid #CFE3D7;
+    @media(max-width:575.98px){
+        .hero-lz{padding:36px 0 80px!important}
+        .hero-lz h1{font-size:1.65rem!important}
+        .hero-lz .bismillah{font-size:1.5rem!important;text-align:center!important}
+        .dalam{padding:24px 16px 20px!important}
+        .foto3d{height:220px!important}
     }
-    #struktur-organisasi .so-bagan-img { cursor: zoom-in; }
-    .so-lb { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; background: rgba(2, 6, 4, .88); padding: 56px 16px 52px; text-align: center; }
-    .so-lb[hidden] { display: none; }
-    .so-lb img { display: inline-block; max-width: 100%; height: auto; background: #fff; border-radius: 8px; cursor: zoom-in; vertical-align: top; }
-    .so-lb.asli img { max-width: none; cursor: zoom-out; }
-    .so-lb-x { position: fixed; top: 10px; right: 14px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #00351F; font-size: 1.7rem; line-height: 1; cursor: pointer; }
-    .so-lb-info { position: fixed; left: 0; right: 0; bottom: 12px; text-align: center; color: #fff; font-size: .82rem; pointer-events: none; }
-    #struktur-organisasi .so-kosong {
-        text-align: center; color: #6B7C72; padding: 36px 16px; border: 2px dashed #B7D3C3;
-        border-radius: 14px; background: #F6FBF8; font-weight: 600;
-    }
-    #struktur-organisasi .so-sub { font-weight: 800; color: #00351F; letter-spacing: .3px; }
-    #struktur-organisasi .so-baris { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 26px; }
-    #struktur-organisasi .so-item { width: 220px; max-width: calc(50% - 11px); }
-    @media (max-width: 400px) { #struktur-organisasi .so-item { max-width: 100%; } }
-    #struktur-organisasi .so-card {
-        height: 100%; text-align: center; background: #FFFFFF; border: 1px solid #DCE9E1;
-        border-bottom: 4px solid var(--nu-green); border-radius: 16px; overflow: hidden;
-        box-shadow: 0 6px 18px rgba(0, 53, 31, 0.08); transition: transform .2s ease, box-shadow .2s ease;
-    }
-    #struktur-organisasi .so-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0, 53, 31, 0.16); }
-    #struktur-organisasi .so-foto { position: relative; width: 100%; padding-top: 100%; background: linear-gradient(145deg, #00351F, #007A3D); }
-    #struktur-organisasi .so-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    #struktur-organisasi .so-inisial {
-        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-        font-size: 3rem; font-weight: 800; color: #FFC107;
-    }
-    #struktur-organisasi .so-info { padding: 14px 12px 16px; }
-    #struktur-organisasi .so-nama { font-size: .98rem; font-weight: 800; color: #0D1F16; line-height: 1.3; margin: 0 0 4px; }
-    #struktur-organisasi .so-jabatan {
-        display: inline-block; font-size: .76rem; font-weight: 800; color: #00552A; background: var(--nu-green-soft);
-        border: 1px solid #BFE0CE; border-radius: 50px; padding: 3px 12px;
-    }
+
+    /* Struktur organisasi */
+    #struktur-organisasi{scroll-margin-top:90px;background:#fff}
+    #struktur-organisasi .so-bagan{background:#fff;border:1.5px solid #CFE3D7;border-top:4px solid var(--nu-amber);border-radius:16px;box-shadow:0 10px 28px rgba(0,53,31,.1);overflow:hidden}
+    #struktur-organisasi .so-bagan-img{display:block;width:100%;height:auto;cursor:zoom-in;background:#F8FAFC}
+    #struktur-organisasi .so-cap{padding:12px 18px;background:var(--nu-green-soft);border-top:1px solid #CFE3D7}
+    #struktur-organisasi .so-kosong{text-align:center;color:#6B7C72;padding:36px 16px;border:2px dashed #B7D3C3;border-radius:14px;background:#F6FBF8;font-weight:600}
+    #struktur-organisasi .so-baris{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-bottom:26px}
+    #struktur-organisasi .so-item{width:220px;max-width:calc(50% - 11px)}
+    @media(max-width:400px){#struktur-organisasi .so-item{max-width:100%}}
+    #struktur-organisasi .so-card{height:100%;text-align:center;border:1px solid #DCE9E1;border-bottom:4px solid var(--nu-green);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,53,31,.08)}
+    #struktur-organisasi .so-foto{position:relative;padding-top:125%;background:linear-gradient(145deg,#00351F,#007A3D)}
+    #struktur-organisasi .so-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+    #struktur-organisasi .so-inisial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:800;color:#FFC107}
+    .so-lb{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:rgba(2,6,4,.9);padding:56px 16px}
+    .so-lb[hidden]{display:none}
+    .so-lb img{display:block;margin:auto;max-width:100%;background:#fff;cursor:zoom-in}
+    .so-lb.asli img{max-width:none;cursor:zoom-out}
+    .so-lb button{position:fixed;top:10px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:1.7rem;line-height:1}
 </style>
 @endpush
 
@@ -67,100 +70,82 @@
             <p class="text-muted mb-0">Bagan dan susunan pengurus NU Care - LAZISNU PCNU Kabupaten Magetan.</p>
         </div>
 
-        {{-- Bagan struktur --}}
         <div class="row justify-content-center mb-5">
             <div class="col-lg-10">
-                @if($bagan && $bagan->image)
+                @if($baganUrl)
                     <div class="so-bagan">
-                        <img class="so-bagan-img" src="{{ asset('storage/' . $bagan->image) }}"
-                             alt="{{ $bagan->title }}" loading="lazy" id="soBaganGambar"
-                             data-penuh="{{ asset('storage/' . $bagan->image) }}">
-                        <div class="so-bagan-cap">
-                            <div>
-                                <strong class="text-nu">{{ $bagan->title }}</strong>
-                                @if($bagan->subtitle)<span class="text-muted small d-block">{{ $bagan->subtitle }}</span>@endif
-                            </div>
-                            <small class="text-muted d-none d-sm-inline"><i class="icofont-search-1 mr-1"></i>Klik gambar untuk memperbesar</small>
-                        </div>
+                        <img class="so-bagan-img" id="soBagan" src="{{ $baganUrl }}" alt="{{ $baganJudul }}">
+                        <div class="so-cap"><strong class="text-nu">{{ $baganJudul }}</strong> <small class="text-muted d-block">Klik gambar untuk memperbesar</small></div>
                     </div>
-
-                    {{-- Pembesar gambar (tanpa Bootstrap modal): klik gambar, klik lagi untuk ukuran asli, Esc / klik latar untuk menutup --}}
-                    <div class="so-lb" id="soLightbox" hidden aria-label="{{ $bagan->title }}" role="dialog" aria-modal="true">
-                        <button type="button" class="so-lb-x" id="soLbTutup" aria-label="Tutup">&times;</button>
-                        <img id="soLbGambar" src="" alt="{{ $bagan->title }}">
-                        <div class="so-lb-info"><span id="soLbInfo">Klik gambar untuk ukuran asli</span></div>
+                    <div class="so-lb" id="soLb" hidden>
+                        <button type="button" aria-label="Tutup">&times;</button>
+                        <img src="{{ $baganUrl }}" alt="{{ $baganJudul }}">
                     </div>
                 @else
-                    <div class="so-kosong"><i class="icofont-sitemap d-block mb-2" style="font-size:2rem;"></i>Bagan struktur organisasi sedang disiapkan.</div>
+                    <div class="so-kosong">Bagan struktur organisasi sedang disiapkan.</div>
                 @endif
             </div>
         </div>
 
-        {{-- Pengurus --}}
-        <div class="text-center mb-4">
-            <h4 class="so-sub mb-1">Susunan Pengurus</h4>
-            <small class="text-muted">Amanah, profesional, transparan, dan berdaya guna.</small>
-        </div>
-
-        @if($pengurusList->isEmpty())
-            <div class="so-kosong">Data pengurus sedang disiapkan.</div>
-        @else
-            @foreach($pengurusBaris as $baris)
-                <div class="so-baris">
-                    @foreach($baris as $orang)
-                        <div class="so-item">
-                            <div class="so-card">
-                                <div class="so-foto">
-                                    @if($orang->image)
-                                        <img src="{{ asset('storage/' . $orang->image) }}" alt="{{ $orang->title }}" loading="lazy">
-                                    @else
-                                        <div class="so-inisial">{{ strtoupper(mb_substr($orang->title, 0, 1)) }}</div>
-                                    @endif
-                                </div>
-                                <div class="so-info">
-                                    <h5 class="so-nama">{{ $orang->title }}</h5>
-                                    @if($orang->subtitle)<span class="so-jabatan">{{ $orang->subtitle }}</span>@endif
-                                </div>
+        @forelse($pengurusBaris as $baris)
+            <div class="so-baris">
+                @foreach($baris as $orang)
+                    <div class="so-item">
+                        <div class="so-card">
+                            <div class="so-foto">
+                                @if($orang->image)
+                                    <img src="{{ asset('storage/' . $orang->image) }}" alt="{{ $orang->title }}" loading="lazy">
+                                @elseif(stripos($orang->title, 'hanif') !== false)
+                                    <img src="{{ asset('images/hanif.jpg') }}" alt="{{ $orang->title }}" loading="lazy">
+                                @else
+                                    <div class="so-inisial">{{ strtoupper(mb_substr($orang->title, 0, 1)) }}</div>
+                                @endif
+                            </div>
+                            <div class="p-3">
+                                <h6 class="font-weight-bold mb-1">{{ $orang->title }}</h6>
+                                <small class="text-nu font-weight-bold">{{ $orang->subtitle }}</small>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-            @endforeach
-        @endif
+                    </div>
+                @endforeach
+            </div>
+        @empty
+            <div class="so-baris">
+                @foreach($pengurusFoto as [$nama, $jabatan])
+                    @php $file = glob(public_path('images/' . $nama . '*'))[0] ?? null; @endphp
+                    <div class="so-item">
+                        <div class="so-card">
+                            <div class="so-foto">
+                                @if($file)
+                                    <img src="{{ asset('images/' . rawurlencode(basename($file))) }}" alt="{{ $nama }}" loading="lazy">
+                                @else
+                                    <div class="so-inisial">{{ mb_substr($nama, 0, 1) }}</div>
+                                @endif
+                            </div>
+                            <div class="p-3">
+                                <h6 class="font-weight-bold mb-1">{{ $nama }}</h6>
+                                <small class="text-nu font-weight-bold">{{ $jabatan }}</small>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endforelse
     </div>
 </section>
 
-@if($bagan && $bagan->image)
 @push('scripts')
 <script>
 (function () {
-    var kecil = document.getElementById('soBaganGambar');
-    var lb = document.getElementById('soLightbox');
+    var kecil = document.getElementById('soBagan'), lb = document.getElementById('soLb');
     if (!kecil || !lb) return;
-    document.body.appendChild(lb); // pindah ke body agar tidak terpotong section/zoom
-    var besar = document.getElementById('soLbGambar');
-    var info = document.getElementById('soLbInfo');
-
-    function buka() {
-        besar.src = kecil.getAttribute('data-penuh');
-        lb.classList.remove('asli');
-        info.textContent = 'Klik gambar untuk ukuran asli';
-        lb.hidden = false;
-        lb.scrollTop = 0; lb.scrollLeft = 0;
-        document.body.style.overflow = 'hidden';
-    }
-    function tutup() { lb.hidden = true; document.body.style.overflow = ''; }
-
-    kecil.addEventListener('click', buka);
-    besar.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var asli = lb.classList.toggle('asli');
-        info.textContent = asli ? 'Klik gambar untuk memperkecil' : 'Klik gambar untuk ukuran asli';
-    });
-    document.getElementById('soLbTutup').addEventListener('click', tutup);
-    lb.addEventListener('click', function (e) { if (e.target === lb) tutup(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) tutup(); });
+    document.body.appendChild(lb);
+    kecil.onclick = function () { lb.classList.remove('asli'); lb.hidden = false; };
+    lb.onclick = function (e) {
+        if (e.target.tagName === 'IMG') lb.classList.toggle('asli');
+        else lb.hidden = true;
+    };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
 })();
 </script>
 @endpush
-@endif

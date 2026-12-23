@@ -211,8 +211,8 @@ input:focus,select:focus{border-color:var(--hijau)}
 .rtool .catatan{margin-left:auto}
 @media(max-width:760px){.rtool select{width:100%}.rtool .catatan{margin-left:0}.card.stat b{font-size:1.5rem}}
 
-/* ===== SKALA TAMPILAN: di layar komputer, 100% browser = tampilan 80% ===== */
-@media(min-width:761px){html{zoom:.8}}
+/* ===== SKALA TAMPILAN: disamakan dengan halaman admin lainnya ===== */
+@media(min-width:761px){html{zoom:.72}}
 @media print{html{zoom:1}}
 </style>
 </head>
