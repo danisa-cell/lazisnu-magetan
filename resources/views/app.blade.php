@@ -32,7 +32,7 @@
 
         html {
             scroll-behavior: smooth;
-            zoom: 0.9;
+            zoom: 0.9 !important; /* ukuran tampilan seluruh website: 1 = 100%. Naikkan (mis. 1.05) untuk lebih besar, turunkan untuk lebih kecil */
         }
 
         body {
