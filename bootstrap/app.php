@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // agar CSS dan gambar termuat lewat link tunnel
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'superadmin' => SuperAdminMiddleware::class,
         ]);

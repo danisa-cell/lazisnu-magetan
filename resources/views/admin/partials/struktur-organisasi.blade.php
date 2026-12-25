@@ -9,10 +9,11 @@
 
     // Dipakai bila data pengurus di admin masih kosong: [nama file, jabatan]
     $pengurusFoto = [
-        ['Hanif Nur Azis', 'Ketua'],
+        ['Hanif Nur Azis', 'Ketua', 'hanif.jpeg'],
         ['Salis Saifudin', 'Sekretaris'],
         ['Khulturika', 'Bendahara'],
         ['Muchlas Al Amin', 'Manajer Program'],
+        ['Suyono', 'Manajer Fundraising'],
         ['Ida Mairawati', 'Manajer Keuangan'],
         ['M. Hidayat Nurrohim', 'Manajer IT'],
         ['Abdul Karim Masngudi', ''],
@@ -22,6 +23,7 @@
         ['Agus Riyanto', ''],
         ['H. Sujianto', ''],
         ['Sucipto', ''],
+        ['Ngifah Rizal', ''],
     ];
 @endphp
 
@@ -54,6 +56,8 @@
     #struktur-organisasi .so-foto{position:relative;padding-top:125%;background:linear-gradient(145deg,#00351F,#007A3D)}
     #struktur-organisasi .so-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
     #struktur-organisasi .so-inisial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:800;color:#FFC107}
+    #struktur-organisasi .so-utuh{padding-top:0;min-height:120px}
+    #struktur-organisasi .so-utuh img{position:static;display:block;height:auto}
     .so-lb{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:rgba(2,6,4,.9);padding:56px 16px}
     .so-lb[hidden]{display:none}
     .so-lb img{display:block;margin:auto;max-width:100%;background:#fff;cursor:zoom-in}
@@ -96,7 +100,7 @@
                                 @if($orang->image)
                                     <img src="{{ asset('storage/' . $orang->image) }}" alt="{{ $orang->title }}" loading="lazy">
                                 @elseif(stripos($orang->title, 'hanif') !== false)
-                                    <img src="{{ asset('images/hanif.jpg') }}" alt="{{ $orang->title }}" loading="lazy">
+                                    <img src="{{ asset('images/hanif.jpeg') }}" alt="{{ $orang->title }}" loading="lazy">
                                 @else
                                     <div class="so-inisial">{{ strtoupper(mb_substr($orang->title, 0, 1)) }}</div>
                                 @endif
@@ -111,20 +115,19 @@
             </div>
         @empty
             <div class="so-baris">
-                @foreach($pengurusFoto as [$nama, $jabatan])
-                    @php $file = glob(public_path('images/' . $nama . '*'))[0] ?? null; @endphp
+                @foreach($pengurusFoto as $data)
+                    @php
+                        [$nama, $jabatan] = $data;
+                        $file = glob(public_path('images/' . ($data[2] ?? $nama) . '*'))[0] ?? null;
+                    @endphp
                     <div class="so-item">
                         <div class="so-card">
-                            <div class="so-foto">
+                            <div class="so-foto so-utuh">
                                 @if($file)
                                     <img src="{{ asset('images/' . rawurlencode(basename($file))) }}" alt="{{ $nama }}" loading="lazy">
                                 @else
                                     <div class="so-inisial">{{ mb_substr($nama, 0, 1) }}</div>
                                 @endif
-                            </div>
-                            <div class="p-3">
-                                <h6 class="font-weight-bold mb-1">{{ $nama }}</h6>
-                                <small class="text-nu font-weight-bold">{{ $jabatan }}</small>
                             </div>
                         </div>
                     </div>
